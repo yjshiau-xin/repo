@@ -1,0 +1,2129 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宇宙 Universe</title>
+<style>
+  :root{
+    --bg:#0a0f24;--panel:rgba(22,31,70,.78);--line:rgba(160,180,255,.18);
+    --ink:#f2f4ff;--muted:#aab3dc;--sun:#ffd166;--radius:20px;
+    --faint:#8a93b8;--hot:#ff9a4a;--cold:#6fa8ff;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;min-height:100vh;color:var(--ink);font-size:17px;line-height:1.75;overflow-x:hidden;
+    font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, #26336f 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 25%, #1a2355 0%, transparent 55%),
+      var(--bg);
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.55;
+    background-image:
+      radial-gradient(1.2px 1.2px at 20px 30px,#fff,transparent),
+      radial-gradient(1px 1px at 140px 80px,#fff,transparent),
+      radial-gradient(1.5px 1.5px at 210px 190px,#ffeebb,transparent),
+      radial-gradient(1px 1px at 60px 220px,#fff,transparent),
+      radial-gradient(1px 1px at 180px 20px,#cfe3ff,transparent);
+    background-size:260px 260px;
+  }
+  .wrap{max-width:1280px;margin:0 auto;padding:0 20px 40px}
+  nav.top{display:flex;gap:6px;padding:8px 0;flex-wrap:wrap}
+  nav.top a{color:var(--muted);text-decoration:none;padding:4px 11px;border-radius:999px;border:1px solid var(--line);font-size:14.5px;white-space:nowrap}
+  nav.top a[aria-current]{color:#0a0f24;background:var(--sun);border-color:transparent;font-weight:700}
+  h1{font-size:34px;margin:6px 0 0;line-height:1.3}
+  h1 span{color:var(--sun)}
+  .lead-txt{color:var(--muted);margin:0 0 12px}
+  h2{font-size:23px;margin:0 0 10px;line-height:1.4}
+  h3{font-size:18px;margin:4px 0 6px;color:var(--sun)}
+  em,strong{font-style:normal;color:var(--sun);font-weight:700}
+  p{margin:0 0 10px}
+  ul,ol{padding-left:1.4em;margin:0 0 10px}
+  li{margin:4px 0}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:16px}
+  .btn{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:7px 14px;font:inherit;font-size:15px;cursor:pointer}
+  .btn:hover{background:rgba(255,255,255,.14)}
+  .btn.primary{background:var(--sun);color:#1d1a0b;border-color:transparent;font-weight:700}
+  .btn.on{outline:2px solid var(--sun)}
+  input[type=range]{accent-color:var(--sun)}
+  .card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+  .card p{margin:0}
+  .fun{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+  .two{display:grid;grid-template-columns:minmax(0,660px) minmax(0,1fr);gap:22px;align-items:start}
+  .fig{background:#03050d;border:1px solid var(--line);border-radius:16px;padding:10px}
+  canvas{display:block;width:100%;height:auto;border-radius:10px;touch-action:manipulation}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0 0}
+  .stat{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:6px 12px}
+  .stat .k{font-size:13.5px;color:var(--muted)}
+  .stat .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;font-size:15px;color:var(--muted)}
+  .row label{display:flex;gap:6px;align-items:center}
+  .note{border-left:3px solid var(--sun);padding:4px 0 4px 14px;color:var(--muted);margin:14px 0 4px}
+  .cap{color:var(--muted);font-size:13.5px;margin:6px 2px 0}
+  .steps{display:grid;gap:10px}
+  .step{cursor:pointer;transition:border-color .2s,background .2s}
+  .step:hover{background:rgba(255,255,255,.09)}
+  .step.now{border-color:var(--sun);background:rgba(255,209,102,.10)}
+  .step .no{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--sun);color:#1d1a0b;font-weight:700;margin-right:6px;font-size:15px}
+  .oneline{font-size:19px;line-height:1.8;border:2px solid var(--sun);border-radius:16px;padding:12px 16px;background:rgba(255,209,102,.08)}
+  .tl{list-style:none;padding:0;margin:0}
+  .tl li{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .tl b{color:var(--sun);font-variant-numeric:tabular-nums}
+  .lgcard{min-height:150px}
+  .lgcard h3{margin-top:0}
+  .tag{display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 10px;margin-left:6px}
+  /* 一、宇宙膨脹新版互動樣式 */
+  #expand .seg-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:center;justify-content:space-between}
+  #expand .seg-bar h2{margin:0}
+  #expand .seg-group{display:inline-flex;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+  #expand .seg-group button{border:0;background:transparent;color:var(--muted);padding:5px 14px;border-radius:999px;font:inherit;font-size:14.5px;cursor:pointer}
+  #expand .seg-group button.on{background:var(--sun);color:#1d1a0b;font-weight:700}
+  #expand .ex-grid{display:grid;grid-template-columns:minmax(0,680px) minmax(0,1fr);gap:20px;align-items:start}
+  #exCv{cursor:pointer}
+  .home-pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .h-pill{
+    background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);
+    border-radius:999px;padding:4px 11px;font:inherit;font-size:14px;cursor:pointer;transition:all .15s;
+  }
+  .h-pill:hover{background:rgba(255,255,255,.14);border-color:rgba(255,209,102,.5)}
+  .h-pill.on{background:rgba(255,209,102,.22);border-color:var(--sun);color:#fff;font-weight:700;box-shadow:0 0 0 1px var(--sun)}
+  .hub-tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+  .hub-tbl th,.hub-tbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+  .hub-tbl th{color:var(--muted);font-weight:600;font-size:13px}
+  .hub-tbl tr.is-home td{background:rgba(255,209,102,.10)}
+  .cards-stack{display:grid;gap:9px;margin-top:10px}
+  #expand .card p{margin:0;font-size:15.5px}
+  /* 四、本星系群新版互動樣式 */
+  #group .seg-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:center;justify-content:space-between}
+  #group .seg-bar h2{margin:0}
+  #group .seg-group{display:inline-flex;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+  #group .seg-group button{border:0;background:transparent;color:var(--muted);padding:5px 13px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+  #group .seg-group button.on{background:var(--sun);color:#1d1a0b;font-weight:700}
+  #group .explorer{display:grid;grid-template-columns:minmax(0,680px) minmax(0,1fr);gap:20px;align-items:start}
+  #lgCv{cursor:grab;touch-action:none}
+  #lgCv:active{cursor:grabbing}
+  #group .btn.on{border-color:var(--sun);background:rgba(255,209,102,.2);color:var(--sun);font-weight:700;outline:none}
+  .roster-group{margin-bottom:10px}
+  .roster-title{font-size:13.5px;color:var(--muted);margin-bottom:5px;font-weight:600}
+  .roster-btns{display:flex;flex-wrap:wrap;gap:6px}
+  .g-pill{
+    background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);
+    border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;transition:all .15s;
+  }
+  .g-pill:hover{background:rgba(255,255,255,.14);border-color:rgba(255,209,102,.5)}
+  .g-pill.on{background:rgba(255,209,102,.22);border-color:var(--sun);color:#fff;font-weight:700;box-shadow:0 0 0 1px var(--sun)}
+  .g-pill .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .info-card{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,209,102,.45);border-radius:16px;padding:14px 16px;margin-top:10px}
+  .info-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .info-head h3{margin:0;font-size:21px}
+  .info-head .en{font-size:13.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+  .info-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+  .ibadge{background:rgba(4,8,24,.6);border:1px solid var(--line);border-radius:10px;padding:5px 8px}
+  .ibadge .k{font-size:12px;color:var(--muted)}
+  .ibadge .v{font-size:14.5px;font-weight:700;color:var(--ink)}
+  .size-sub{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+  .size-sub h3{font-size:20px;margin:0 0 6px}
+  footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:22px}
+  @media (max-width:1040px){ .two,#group .explorer,#expand .ex-grid{grid-template-columns:1fr} }
+  @media (max-width:640px){ h1{font-size:28px} .wrap{padding:0 12px 30px} .panel{padding:14px 12px} .info-badges{grid-template-columns:1fr 1fr} }
+
+  /* === 左側可收合導覽側欄（維持原有深藍太空配色） === */
+  :root{--sb-w:264px}
+  body{padding-left:var(--sb-w);transition:padding-left .22s ease}
+  body.sb-collapsed{padding-left:0}
+  .sb-aside{
+    position:fixed;top:0;left:0;bottom:0;width:var(--sb-w);z-index:50;
+    display:flex;flex-direction:column;
+    background:rgba(10,15,36,.95);backdrop-filter:blur(12px);
+    border-right:1px solid var(--line);
+    overflow-y:auto;overscroll-behavior:contain;
+    transition:transform .22s ease;
+    scrollbar-width:thin;scrollbar-color:rgba(160,180,255,.25) transparent;
+  }
+  .sb-aside::-webkit-scrollbar{width:6px}
+  .sb-aside::-webkit-scrollbar-thumb{background:rgba(160,180,255,.22);border-radius:999px}
+  body.sb-collapsed .sb-aside{transform:translateX(-100%)}
+  .sb-brand{
+    display:flex;align-items:center;gap:12px;
+    padding:16px 16px 14px;border-bottom:1px solid var(--line);
+    text-decoration:none;color:var(--ink);
+  }
+  .sb-logo{
+    width:42px;height:42px;flex:0 0 42px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+    background:linear-gradient(135deg,#2a3b82,#151e48);
+    border:1px solid rgba(255,209,102,.35);
+    box-shadow:0 4px 12px rgba(0,0,0,.3);
+  }
+  .sb-brand-txt{min-width:0}
+  .sb-brand-title{font-size:16px;font-weight:800;line-height:1.25;color:var(--ink)}
+  .sb-brand-sub{font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
+  .sb-tools{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .sb-toggle{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:9px 13px;border-radius:12px;cursor:pointer;font:inherit;font-size:13.5px;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink);
+    transition:background .15s,border-color .15s;
+  }
+  .sb-toggle:hover{background:rgba(255,255,255,.1);border-color:rgba(255,209,102,.45)}
+  .sb-toggle .sb-t-left{display:flex;align-items:center;gap:7px;font-weight:700}
+  .sb-toggle .sb-t-right{font-size:12px;color:var(--muted)}
+  .sb-sec{padding:12px 12px 14px;border-bottom:1px solid var(--line)}
+  .sb-sec:last-child{border-bottom:none}
+  .sb-sec-title{
+    font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);
+    padding:0 6px 8px;
+  }
+  .sb-toc,.sb-series{display:flex;flex-direction:column;gap:3px}
+  .sb-toc a{
+    display:flex;align-items:flex-start;gap:9px;
+    padding:7px 10px;border-radius:11px;border:1px solid transparent;
+    text-decoration:none;color:#cfd6f8;font-size:13.5px;line-height:1.45;
+    transition:background .14s,border-color .14s,color .14s;
+  }
+  .sb-toc a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+  .sb-toc a .sb-dot{
+    width:7px;height:7px;flex:0 0 7px;border-radius:50%;margin-top:6px;
+    background:rgba(170,179,220,.45);transition:background .14s;
+  }
+  .sb-toc a.active{
+    background:rgba(255,209,102,.13);border-color:rgba(255,209,102,.42);
+    color:var(--sun,#ffd166);font-weight:700;
+  }
+  .sb-toc a.active .sb-dot{background:var(--sun,#ffd166)}
+  .sb-series a{
+    display:flex;align-items:center;gap:8px;
+    padding:7px 10px;border-radius:11px;border:1px solid transparent;
+    text-decoration:none;color:#dce2ff;font-size:14px;line-height:1.4;
+    transition:background .14s,border-color .14s,color .14s;
+  }
+  .sb-series a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+  .sb-series a .sb-num{
+    font-size:11.5px;color:var(--muted);min-width:22px;white-space:nowrap;font-variant-numeric:tabular-nums;
+  }
+  .sb-series a[aria-current="page"]{
+    background:rgba(124,200,255,.14);border-color:rgba(124,200,255,.45);
+    color:#9cd6ff;font-weight:700;
+  }
+  .sb-series a[aria-current="page"] .sb-num{color:#9cd6ff}
+  .sb-open{
+    position:fixed;top:12px;left:12px;z-index:60;
+    display:none;align-items:center;gap:7px;
+    padding:7px 13px;border-radius:999px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700;
+    background:rgba(15,22,52,.92);color:var(--ink);
+    border:1px solid rgba(255,209,102,.45);backdrop-filter:blur(8px);
+    box-shadow:0 4px 16px rgba(0,0,0,.45);
+    transition:background .15s,border-color .15s;
+  }
+  .sb-open:hover{background:rgba(28,39,88,.96);border-color:var(--sun,#ffd166)}
+  body.sb-collapsed .sb-open{display:inline-flex}
+  body.sb-collapsed .wrap{padding-top:46px}
+  .sb-backdrop{
+    display:none;position:fixed;inset:0;z-index:45;
+    background:rgba(4,7,20,.62);backdrop-filter:blur(2px);
+  }
+  .sb-ctrlbar{
+    position:sticky;top:0;z-index:25;
+    display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;
+    padding:8px 16px;margin:0 0 8px;
+    background:rgba(10,15,36,.88);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  body.sb-collapsed .sb-ctrlbar{padding-left:130px}
+  body.sb-collapsed .wrap.has-ctrlbar{padding-top:0}
+  @media (max-width:980px){
+    body,body.sb-collapsed{padding-left:0}
+    .sb-aside{transform:translateX(-100%)}
+    body.sb-mobile-open .sb-aside{transform:translateX(0)}
+    body.sb-mobile-open .sb-backdrop{display:block}
+    .sb-open{display:inline-flex}
+    body.sb-mobile-open .sb-open{display:none}
+    .wrap{padding-top:50px}
+    .wrap.has-ctrlbar{padding-top:0}
+    .sb-ctrlbar{padding-left:120px}
+  }
+</style>
+</head>
+<body>
+<button type="button" class="sb-open" id="sbOpenBtn" aria-label="展開側欄">☰ 選單</button>
+<div class="sb-backdrop" id="sbBackdrop"></div>
+<aside class="sb-aside" id="sbAside" aria-label="課程導覽側欄">
+  <a class="sb-brand" href="../moon_and_planet.html">
+    <div class="sb-logo">🌙</div>
+    <div class="sb-brand-txt">
+      <div class="sb-brand-title">兒童天文教室</div>
+      <div class="sb-brand-sub">月亮與行星・互動圖解</div>
+    </div>
+  </a>
+  <div class="sb-tools">
+    <button type="button" class="sb-toggle" id="sbCloseBtn">
+      <span class="sb-t-left">◧ 收合側欄</span>
+      <span class="sb-t-right">全寬畫布</span>
+    </button>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-sec-title">本章節導覽</div>
+    <nav class="sb-toc" id="sbToc" aria-label="本章節導覽"></nav>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-sec-title">系列選單</div>
+    <nav class="sb-series" aria-label="系列選單">
+      <a href="../moon_and_planet.html"><span>🏠 首頁</span></a>
+      <a href="01_moon-phases.html"><span class="sb-num">01</span><span>🌙 月亮</span></a>
+      <a href="tides.html"><span class="sb-num">01 延伸</span><span>🌊 潮汐</span></a>
+      <a href="02_earth-moon-orbit.html"><span class="sb-num">02</span><span>🌍 地球公轉</span></a>
+      <a href="03_eclipses.html"><span class="sb-num">03</span><span>📅 未來20年日食月食</span></a>
+      <a href="total-eclipses.html"><span class="sb-num">03 延伸</span><span>🌘 日全食月全食</span></a>
+      <a href="04_planets.html"><span class="sb-num">04</span><span>🪐 八大行星</span></a>
+      <a href="gravity.html"><span class="sb-num">04 延伸</span><span>🚀 重力與太空</span></a>
+      <a href="05_pluto.html"><span class="sb-num">05</span><span>🧊 冥王星</span></a>
+      <a href="06_milky-way.html"><span class="sb-num">06</span><span>🌌 銀河系</span></a>
+      <a href="07_universe.html" aria-current="page"><span class="sb-num">07</span><span>🌠 宇宙</span></a>
+      <a href="08_quiz.html"><span class="sb-num">08</span><span>⭐ 小測驗</span></a>
+    </nav>
+  </div>
+</aside>
+<div class="wrap">
+<h1>🌠 <span>宇宙 Universe</span>：宇宙在長大，還留著小時候的光</h1>
+  <p class="lead-txt">從月亮、太陽系一路看到銀河系，最後一章把鏡頭拉到最遠：整個宇宙。宇宙一直在變大，而且到現在，天空裡還留著它「小時候」發出的光。</p>
+
+  <!-- 一、宇宙膨脹 -->
+  <section class="panel" id="expand">
+    <div class="seg-bar">
+      <h2>🎈 一、宇宙在長大：星系都在互相遠離</h2>
+      <div class="seg-group" id="exModeGroup">
+        <button data-mode="grid" class="on">🌌 太空視角：空間格線在長大</button>
+        <button data-mode="balloon">🎈 氣球比喻：氣球上的星系貼紙</button>
+      </div>
+    </div>
+
+    <div class="ex-grid">
+      <div class="fig">
+        <canvas id="exCv" width="680" height="440" aria-label="宇宙膨脹互動圖解：比較不同距離星系隨空間膨脹遠離的格數與速度，並可切換當家星系與氣球比喻"></canvas>
+
+        <div class="row">
+          <button class="btn primary" id="exPlay">▶ 播放膨脹</button>
+          <button class="btn" id="exReset">↺ 回到 1.0 倍</button>
+          <label style="flex:1;min-width:210px">
+            <span>膨脹倍率：</span>
+            <input type="range" id="exSlider" min="100" max="200" value="100" style="flex:1" aria-label="空間膨脹倍率">
+            <strong id="exScaleTxt" style="min-width:54px;text-align:right">1.00 倍</strong>
+          </label>
+        </div>
+
+        <div class="row" style="justify-content:space-between">
+          <div class="home-pills" id="homePills">
+            <span>🏡 換誰當家看出去：</span>
+            <button class="h-pill on" data-home="mw">🏠 銀河系</button>
+            <button class="h-pill" data-home="ga">🟢 星系 A</button>
+            <button class="h-pill" data-home="gb">🔵 星系 B</button>
+            <button class="h-pill" data-home="gc">🟣 星系 C</button>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <label><input type="checkbox" id="exArrow" checked> 跑開箭頭</label>
+            <label id="waveWrap"><input type="checkbox" id="exWave" checked> 飛行光波被拉長</label>
+          </div>
+        </div>
+
+        <p class="cap" id="exCap">💡 試著把滑桿從 <em>1.0 倍拉到 2.0 倍</em>：星系圖示本身<b>完全沒有變大</b>，但原本離 1、2、3 格的星系會變成 2、4、6 格（多跑了 +1、+2、+3 格）！點任何一顆星系還能換它當家喔。</p>
+      </div>
+
+      <div>
+        <p>1929 年，天文學家<em>哈伯</em>發現：<em>離我們越遠的星系，遠離的速度越快</em>（叫做「<em>哈伯定律</em>」）。這不是星系自己長腳飛走，而是星系之間的<em>空間本身在變大</em>！</p>
+
+        <div class="card">
+          <h3>📏 站在「<span id="hubHomeName">🏠 銀河系</span>」看出去的距離變化</h3>
+          <table class="hub-tbl" aria-label="哈伯定律距離與遠離速度即時對照表">
+            <thead>
+              <tr><th>星系</th><th>原本距離</th><th>現在距離</th><th>多跑幾格（遠離速度）</th></tr>
+            </thead>
+            <tbody id="hubBody"></tbody>
+          </table>
+        </div>
+
+        <div class="cards-stack">
+          <div class="card">
+            <h3>🎈 氣球貼紙與葡萄乾麵包</h3>
+            <p>就像吹氣球時<em>貼在表面的貼紙</em>，或烤箱裡<em>發酵長大的葡萄乾麵包</em>：原本隔 1 格的變 2 格（+1），原本隔 3 格的變 6 格（+3），所以<em>離越遠、跑開越快</em>！</p>
+          </div>
+          <div class="card">
+            <h3>🎯 宇宙沒有中心！</h3>
+            <p>點左邊按鈕<em>換星系 A 或星系 B 當家</em>看看：不管你站在哪個星系，自己都不動，而四面八方的星系都在遠離你——沒有誰是特別的宇宙中心。</p>
+          </div>
+          <div class="card">
+            <h3>🧲 星系和我們自己「不會」變大</h3>
+            <p>仔細看畫面裡的旋渦星系：當格子放大成 2 倍時，<em>星系本身的大小完全沒變</em>！因為星系、太陽系和我們的身體都被引力和原子力量牢牢抓住，只有星系之間空蕩蕩的空間在長大。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 二、背景輻射的故事 -->
+  <section class="panel" id="story">
+    <h2>📜 二、宇宙膨脹 ＋ 背景輻射：同一個故事的兩面</h2>
+    <p>宇宙在膨脹，所以<em>過去比較小、比較熱</em>；<em>宇宙背景輻射</em>就是那個高溫時期留下來的光。按右邊的四個步驟，或拖動下面的時間軸，看看宇宙怎麼從一團發光的霧，變成今天的樣子。</p>
+    <div class="two">
+      <div class="fig">
+        <canvas id="stCv" width="660" height="420" aria-label="宇宙歷史動畫：發光的霧、霧散了、光被拉長"></canvas>
+        <div class="row">
+          <button class="btn" id="stBack">⏪ 倒帶</button>
+          <button class="btn primary" id="stPlay">▶ 播放</button>
+          <input type="range" id="stRange" min="0" max="1000" value="1000" style="flex:1;min-width:160px" aria-label="宇宙的時間">
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="k">大爆炸後</div><div class="v" id="sTime">138 億年</div></div>
+          <div class="stat"><div class="k">溫度</div><div class="v" id="sTemp">2.7 K</div></div>
+          <div class="stat"><div class="k">宇宙比現在小</div><div class="v" id="sSize">1 倍</div></div>
+          <div class="stat"><div class="k">這批光是</div><div class="v" id="sLight">微波</div></div>
+        </div>
+        <p class="cap">🔵 質子　🔴 電子　🟡 光　⚛️ 原子（質子＋電子）。動畫是示意圖，粒子的大小和數量都不是真的比例。</p>
+      </div>
+      <div class="steps" id="steps">
+        <div class="card step" data-step="0"><h3><span class="no">1</span>⏪ 倒帶：過去的宇宙又熱又擠</h3><p>現在星系都在彼此遠離，表示空間在膨脹。把影片倒著播回去，越早期的宇宙越擠、溫度越高。</p></div>
+        <div class="card step" data-step="1"><h3><span class="no">2</span>🌫️ 早期宇宙像一團發光的霧</h3><p>大爆炸後最初約 <em>38 萬年</em>，宇宙太熱，原子組不起來，只有帶電的質子和電子到處亂跑。光一直被電子撞來撞去，走不遠，宇宙就像一團不透明的濃霧。</p></div>
+        <div class="card step" data-step="2"><h3><span class="no">3</span>✨ 冷到約 3000 K，光被放出來</h3><p>宇宙膨脹、冷卻到約 <em>3000 K</em> 時，電子和質子結合成原子，霧散了，光終於可以一直往前走。這批光從那時起就在宇宙裡旅行，就是<em>宇宙背景輻射</em>。它原本充滿整個空間，所以現在往任何方向看都看得到，而且幾乎一樣均勻。</p></div>
+        <div class="card step" data-step="3"><h3><span class="no">4</span>📏 膨脹把光拉長、變冷</h3><p>從那時到現在，宇宙大約又膨脹了 <em>1100 倍</em>，光的波長也被拉長 1100 倍（叫做「宇宙學紅移」）。原本約 3000 K、帶點橘紅色的光和紅外線，現在變成約 <em>2.7 K</em> 的微波，所以叫「宇宙微波背景輻射」。</p></div>
+      </div>
+    </div>
+    <p class="note">🌡️ K（克耳文）是科學家量溫度的單位。0 K 是最冷最冷的溫度（約 −273°C），所以 3000 K 大約是 2700°C，比熔化的鐵還燙；2.7 K 大約是 −270°C，只比最冷的溫度高一點點。</p>
+    <h3 style="margin-top:18px">🧠 想得更深一點：光為什麼會被拉長？</h3>
+    <div class="fun">
+      <div class="card"><h3>🧵 空間是一塊會伸縮的布</h3><p>以前的人以為空間是固定不動的大舞台。1915 年<em>愛因斯坦</em>的<em>廣義相對論</em>說：空間本身可以<em>彎曲、伸縮</em>，像一塊有彈性的布。後來科學家用他的方程式算出宇宙會一直變大，哈伯也真的看到星系都在遠離我們。</p></div>
+      <div class="card"><h3>〰️ 布上的光波也被拉長</h3><p>光在這塊布上前進。布被拉大，光波的波峰和波峰之間也跟著<em>變寬</em>。規則很簡單：<em>宇宙變大幾倍，波長就拉長幾倍</em>。背景輻射的光發出時，宇宙只有現在的 1/1100，所以波長被拉長了 <em>1100 倍</em>，叫做「宇宙學紅移」。</p></div>
+      <div class="card"><h3>🚑 跟救護車的聲音不一樣</h3><p>救護車開走時，警笛聲變低沉，是因為車子<em>在空間裡跑</em>。很遠的星系不一樣：它們現在遠離我們的速度甚至<em>超過光速</em>，卻不違反相對論，因為不是星系跑得比光快，而是<em>中間的空間在變大</em>。</p></div>
+      <div class="card"><h3>🔋 光的力氣跑去哪裡了？</h3><p>光波越長，能量越小，所以背景輻射的光<em>每一道都變弱了</em>，還被分散到更大的空間，溫度就從 3000 K 降到 2.7 K。少掉的能量<em>沒有跑去別的地方</em>：在一直變大的宇宙裡，「總能量不變」這條規則不適用，這也是廣義相對論告訴我們的。</p></div>
+    </div>
+  </section>
+
+  <!-- 三、背景輻射地圖、互相印證 -->
+  <section class="panel" id="cmb">
+    <h2>🗺️ 三、宇宙的「嬰兒照」：背景輻射地圖</h2>
+    <div class="two">
+      <div class="fig">
+        <canvas id="cmbCv" width="660" height="360" aria-label="宇宙背景輻射全天圖（示意）"></canvas>
+        <div class="row">
+          <button class="btn primary" id="cmbBoost">👀 照真實溫差畫</button>
+          <span id="cmbHint">現在：溫差放大了 10 萬倍，紅色是熱一點點、藍色是冷一點點的地方。</span>
+        </div>
+        <p class="cap">把整個天空攤平成一個橢圓（就像把地球儀攤平成世界地圖）。這是照真實背景輻射的斑點大小（大塊斑點加上約 1 度大的細斑點）用電腦模擬的圖，花紋和普朗克衛星的照片同一種，但不是真的照片。</p>
+      </div>
+      <div>
+        <p>不管望遠鏡朝哪個方向，背景輻射的溫度幾乎都是 <em>2.725 K</em>。仔細量，才會發現有大約<em>十萬分之一</em>的小小冷熱差別。</p>
+        <p>比較熱（紅）的地方，物質稍微多一點點；引力把它們越聚越多，幾億年後就長成了星星和<em>星系</em>。所以這張圖就像宇宙的「嬰兒照」，看得到星系的種子。</p>
+        <h3>🔬 兩件事怎麼互相證明？</h3>
+        <ul class="tl">
+          <li><b>1929 年</b><span>哈伯發現星系都在遠離我們，宇宙正在膨脹。</span></li>
+          <li><b>1948 年</b><span>科學家根據宇宙膨脹推算：如果宇宙以前又熱又擠，現在應該還留著一種充滿全宇宙、溫度很低的光。</span></li>
+          <li><b>1965 年</b><span>彭齊亞斯和威爾遜用天線找雜訊，意外發現四面八方都有一樣的微弱微波，溫度和預測相符！大爆炸理論從此成為主流（1978 年得到諾貝爾獎）。</span></li>
+          <li><b>1989 年起</b><span>COBE、WMAP、普朗克三代衛星把這張圖越畫越清楚。量出這些小小的溫差，就能反推出宇宙的年紀（約 <em>138 億年</em>）和膨脹得多快。</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="oneline">💡 <b>一句話：</b>宇宙膨脹說明過去很熱，背景輻射就是那時的熱留下的光；而它今天這麼冷，正是因為宇宙一直在膨脹。</p>
+  </section>
+
+  <!-- 四、本星系群 -->
+  <section class="panel" id="group">
+    <div class="seg-bar">
+      <h2>🌌 四、銀河系的鄰居：本星系群</h2>
+      <div class="seg-group" id="scaleGroup">
+        <button data-rmax="250000">🏠 近看：銀河系與小跟班（25 萬光年）</button>
+        <button data-rmax="3100000" class="on">🌌 全景：整個本星系群（兩大家族！）</button>
+      </div>
+    </div>
+    <p style="color:var(--muted);margin-bottom:12px">銀河系不是孤單的！它和附近 80 多個星系組成直徑約 <em>1,000 萬光年</em>的「<em>本星系群</em>」，裡面最大的兩個巨頭是<em>仙女座星系</em>和<em>我們的銀河系</em>，各自帶著一群小跟班矮星系。</p>
+
+    <div class="explorer">
+      <div class="fig">
+        <canvas id="lgCv" width="680" height="480" aria-label="本星系群 3D 互動地圖：可拖曳旋轉、滾輪或按鈕縮放，點選星系查看詳細資料"></canvas>
+        <div class="row" style="justify-content:space-between">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <span>🎥 快速視角：</span>
+            <button class="btn on" data-view="30,318">📐 立體斜視</button>
+            <button class="btn" data-view="88,318">🦅 北邊俯視</button>
+            <button class="btn" data-view="6,318">➖ 側面看高低</button>
+          </div>
+          <label><input type="checkbox" id="chkDwarfs" checked> 顯示其他小矮星系</label>
+        </div>
+        <div class="row">
+          <span style="white-space:nowrap">🔍 鏡頭遠近：</span>
+          <span style="font-size:13px">近（家門口）</span>
+          <input type="range" id="zoomSlider" min="0" max="100" value="100" style="flex:1" aria-label="本星系群鏡頭遠近">
+          <span style="font-size:13px">遠（看仙女座）</span>
+        </div>
+        <p class="cap">🖱️ 直接在黑底畫面上<b>按住滑鼠或手指拖曳</b>就能 360° 旋轉視角（滾輪也能放大縮小）！細垂直線代表星系在銀河盤面的<em>上方（青色）</em>或<em>下方（粉紫色）</em>。為了看得見，3D 圖裡的星系圖示有放大畫。</p>
+      </div>
+
+      <div>
+        <div class="roster-group">
+          <div class="roster-title">🏠 點選「銀河系家族」成員（鏡頭會自動對焦）：</div>
+          <div class="roster-btns" id="rosterMW"></div>
+        </div>
+        <div class="roster-group">
+          <div class="roster-title">👑 點選「仙女座家族」成員（約 250 萬光年外）：</div>
+          <div class="roster-btns" id="rosterM31"></div>
+        </div>
+
+        <div class="info-card" id="infoCard" aria-live="polite">
+          <div class="info-head">
+            <h3 id="icName">🌌 銀河系</h3>
+            <span class="en" id="icEn">Milky Way</span>
+          </div>
+          <div class="info-badges">
+            <div class="ibadge"><div class="k">離我們多遠</div><div class="v" id="icDist">我們住在裡面！</div></div>
+            <div class="ibadge"><div class="k">星系直徑</div><div class="v" id="icSize">約 10 萬光年</div></div>
+            <div class="ibadge"><div class="k">台灣看得到嗎？</div><div class="v" id="icTw">夏冬夜空可見光帶</div></div>
+          </div>
+          <p id="icDesc"></p>
+        </div>
+
+        <p class="note">🔄 <b>小跟班會繞著銀河系轉嗎？</b>人馬座矮星系、大小麥哲倫雲真的被銀河系的引力拉著跑，但繞一圈要<em>好幾億年以上</em>（大麥哲倫雲說不定是第一次經過），所以在我們一生裡，它們看起來都停在天空的同一個地方。</p>
+        <p class="note" style="margin-top:8px">本星系群又只是更大的「室女座超星系團」邊邊的一小群。宇宙裡的星系，至少有好幾千億個！</p>
+      </div>
+    </div>
+
+    <div class="size-sub" id="sizes">
+      <h3>📏 本星系群「身高比一比」：照真實直徑比例排排站！</h3>
+      <p style="color:var(--muted);margin-bottom:10px">在上面的 3D 地圖裡，因為距離高達 250 萬光年，星系不得不放大才看得見；如果把主要成員<em>照真實寬度比例</em>擺在一起，大小差這麼多：</p>
+      <div class="fig">
+        <canvas id="sizeCv" width="1200" height="235" aria-label="本星系群六個主要星系按真實直徑比例（仙女座22萬光年、銀河系10萬光年、三角座6萬光年等）排排站比較"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 五、有趣的問題 -->
+  <section class="panel" id="fun">
+    <h2>🤩 五、宇宙的有趣問題</h2>
+    <div class="fun">
+      <div class="card"><h3>🌑 晚上的天空為什麼是黑的？</h3><p>如果宇宙無限大、又永遠存在，往每個方向看都會碰到一顆星星，夜空應該<em>亮得像白天</em>！夜空是黑的，是因為<em>宇宙有年紀</em>（約 138 億年），太遠的光<em>還沒到</em>；加上宇宙膨脹，把很遠的光<em>拉長、變暗</em>了。</p></div>
+      <div class="card"><h3>📺 你可能「看過」大爆炸的光</h3><p>以前的類比電視沒有訊號時，畫面會出現滿滿的雪花雜訊。其中<em>大約百分之一</em>，就是<em>宇宙背景輻射</em>！</p></div>
+      <div class="card"><h3>⭐ 你是星星做的</h3><p>大爆炸只做出了<em>氫和氦</em>這些最輕的元素。我們身體裡的<em>碳、氧、鐵</em>，是很久以前的<em>星星在肚子裡「煉」出來</em>，最後爆炸撒到太空，再變成太陽、地球和我們。</p></div>
+      <div class="card"><h3>👻 看得見的東西只有 5%</h3><p>星星、行星、氣體、我們自己，這些普通物質只占宇宙的<em>大約 5%</em>。剩下約 <em>27% 是看不見的「暗物質」</em>，約 <em>68% 是讓宇宙越脹越快的「暗能量」</em>，科學家還在研究它們到底是什麼。</p></div>
+      <div class="card"><h3>🚀 宇宙越脹越快</h3><p>本來以為引力會讓膨脹慢下來，但 <em>1998 年</em>科學家觀察很遠的超新星，發現宇宙的膨脹其實在<em>加速</em>！這個發現在 2011 年得到<em>諾貝爾獎</em>。</p></div>
+      <div class="card"><h3>📏 138 億年，卻看得到 465 億光年遠？</h3><p>光走了 <em>138 億年</em>才到地球，但光在路上的時候，<em>空間一直在變大</em>。所以那些最早發光的地方，現在已經被推到<em>大約 465 億光年遠</em>了。</p></div>
+      <div class="card"><h3>🏖️ 星星比沙子還多</h3><p>科學家估計，宇宙裡星星的數量，<em>比地球上所有沙灘的沙子加起來還要多</em>。光是銀河系，就有大約 <em>1000 到 4000 億顆</em>星星。</p></div>
+      <div class="card"><h3>👀 眼睛看得到最遠的東西</h3><p>秋天的晚上，在很暗的地方，眼睛就看得到<em>仙女座星系</em>：一小團模糊的光。那團光走了 <em>250 萬年</em>才到你的眼睛，當時地球上<em>還沒有現代人</em>呢！</p></div>
+    </div>
+  </section>
+
+  <footer>宇宙年齡、背景輻射溫度和星系距離採用目前常用的近似值（普朗克衛星：約 138 億年、2.725 K；大麥哲倫雲約 16 萬光年、仙女座星系約 250 萬光年）。</footer>
+</div>
+
+<script>
+(() => {
+  const DEG = Math.PI / 180, TAU = Math.PI * 2;
+  const $ = s => document.querySelector(s);
+  // 畫布：固定的邏輯大小，依螢幕密度放大
+  function setup(cv) {
+    const W = +cv.getAttribute('width'), H = +cv.getAttribute('height');
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr;
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, W, H };
+  }
+  const toLocal = (cv, e, W, H) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+  // 固定的亂數（每次打開畫面都一樣）
+  function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  // 小星系：橢圓光暈＋亮亮的核心
+  function galaxy(ctx, x, y, r, rot, hue, alpha = 1) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(1, 0.45); ctx.globalAlpha = alpha;
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+    g.addColorStop(0, '#fff8e8'); g.addColorStop(0.25, `hsla(${hue},80%,78%,.9)`); g.addColorStop(1, `hsla(${hue},70%,60%,0)`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  function arrow(ctx, x1, y1, x2, y2, col) {
+    const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1); if (L < 3) return;
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const h = Math.min(7, L * 0.5);
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - h * Math.cos(a - 0.45), y2 - h * Math.sin(a - 0.45)); ctx.lineTo(x2 - h * Math.cos(a + 0.45), y2 - h * Math.sin(a + 0.45)); ctx.closePath(); ctx.fill();
+  }
+  const fmtNum = n => n.toLocaleString('zh-TW');
+  // 年數：萬年、億年
+  function fmtYears(t) {
+    if (t < 1) return '不到 1 年';
+    if (t < 1e4) return fmtNum(Math.round(t)) + ' 年';
+    if (t < 1e8) { const w = t / 1e4; return (w < 10 ? w.toFixed(1).replace(/\.0$/, '') : fmtNum(Math.round(w))) + ' 萬年'; }
+    const y = t / 1e8; return (y < 10 ? y.toFixed(1).replace(/\.0$/, '') : fmtNum(Math.round(y))) + ' 億年';
+  }
+
+  // ================= 一、宇宙膨脹（太空空間格線＋氣球貼紙雙模式） =================
+  const EX = (() => {
+    const FONT = '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
+
+    function fitCv(cv) {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (!cv._bw) { cv._bw = +cv.getAttribute('width'); cv._bh = +cv.getAttribute('height'); }
+      const w = cv._bw, h = cv._bh;
+      if (cv.width !== w * dpr || cv.height !== h * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function strokeTxt(ctx, txt, x, y, col, font, align = 'center') {
+      ctx.font = font; ctx.textAlign = align; ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round'; ctx.lineWidth = 3.6;
+      ctx.strokeStyle = 'rgba(3,6,19,0.92)';
+      ctx.strokeText(txt, x, y);
+      ctx.fillStyle = col;
+      ctx.fillText(txt, x, y);
+    }
+
+    function drawArrow(ctx, x1, y1, x2, y2, col, lw = 2.2) {
+      const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+      if (L < 3) return;
+      const a = Math.atan2(dy, dx), head = Math.min(7.5, L * 0.55);
+      ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(a - 0.48), y2 - head * Math.sin(a - 0.48));
+      ctx.lineTo(x2 - head * Math.cos(a + 0.48), y2 - head * Math.sin(a + 0.48));
+      ctx.closePath(); ctx.fill();
+    }
+
+    // 繪製固定像素大小的精緻星系圖示（半徑 r 絕不隨宇宙膨脹倍率放大！）
+    function drawGalaxySprite(ctx, x, y, r, g) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(g.rot || 0);
+
+      const glow = ctx.createRadialGradient(0, 0, 1, 0, 0, r * 1.45);
+      glow.addColorStop(0, '#fffbe8');
+      glow.addColorStop(0.35, g.glow || 'rgba(147,197,253,0.65)');
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * 1.45, r * (g.ellip ? 0.95 : 0.78), 0, 0, TAU);
+      ctx.fill();
+
+      if (!g.ellip) {
+        ctx.strokeStyle = g.color;
+        ctx.lineWidth = Math.max(1.5, r * 0.16);
+        ctx.globalAlpha = 0.85;
+        for (let arm = 0; arm < 2; arm++) {
+          ctx.beginPath();
+          for (let i = 0; i <= 18; i++) {
+            const t = i / 18;
+            const ang = arm * Math.PI + t * 2.5;
+            const rad = r * (0.18 + 0.86 * t);
+            const px = Math.cos(ang) * rad;
+            const py = Math.sin(ang) * rad * 0.56;
+            i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      ctx.fillStyle = '#fff9db';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * 0.34, r * 0.24, 0, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function sphVec(arcDeg, brgDeg) {
+      const a = arcDeg * DEG, b = brgDeg * DEG;
+      return [Math.sin(a) * Math.cos(b), Math.sin(a) * Math.sin(b), Math.cos(a)];
+    }
+
+    const NAMED = [
+      { id: 'mw', gx: 0, gy: 0, r: 15, rot: -0.35, color: '#ffd166', glow: 'rgba(255,209,102,0.62)',
+        short: '🏠 銀河系', badge: '🏠 銀河系', vec: [0, 0, 1] },
+      { id: 'ga', gx: 1, gy: 0, r: 13.5, rot: 0.45, color: '#4ade80', glow: 'rgba(74,222,128,0.58)',
+        short: '🟢 星系 A', badge: '🟢 星系 A（近）', vec: sphVec(20, -142) },
+      { id: 'gb', gx: 2, gy: 0, r: 13.5, rot: -0.7, color: '#38bdf8', glow: 'rgba(56,189,248,0.58)',
+        short: '🔵 星系 B', badge: '🔵 星系 B（中）', vec: sphVec(40, 22) },
+      { id: 'gc', gx: 3, gy: 0, r: 13.5, rot: 0.25, ellip: true, color: '#c084fc', glow: 'rgba(192,132,252,0.62)',
+        short: '🟣 星系 C', badge: '🟣 星系 C（遠）', vec: sphVec(60, -45) }
+    ];
+
+    const BG_GALS = [
+      { gx: -0.6, gy: -1.25, r: 10, rot: 0.8, color: '#93c5fd', glow: 'rgba(147,197,253,0.45)', vec: sphVec(48, -105) },
+      { gx: 0.55, gy: -1.45, r: 9.5, rot: -0.4, ellip: true, color: '#fcd34d', glow: 'rgba(252,211,77,0.42)', vec: sphVec(58, -70) },
+      { gx: 1.65, gy: -1.2, r: 10.5, rot: 1.1, color: '#a5b4fc', glow: 'rgba(165,180,252,0.45)', vec: sphVec(34, -30) },
+      { gx: 2.75, gy: -1.4, r: 9.5, rot: -0.9, color: '#f9a8d4', glow: 'rgba(249,168,212,0.42)', vec: sphVec(66, -5) },
+      { gx: 3.55, gy: -0.95, r: 9, rot: 0.3, ellip: true, color: '#fdba74', glow: 'rgba(253,186,116,0.42)', vec: sphVec(72, 38) },
+      { gx: -0.45, gy: 1.25, r: 10, rot: -0.5, color: '#67e8f9', glow: 'rgba(103,232,249,0.45)', vec: sphVec(44, 152) },
+      { gx: 0.8, gy: 1.4, r: 10.5, rot: 0.65, color: '#fda4af', glow: 'rgba(253,164,175,0.42)', vec: sphVec(38, 108) },
+      { gx: 1.95, gy: 1.25, r: 9.5, rot: -1.2, ellip: true, color: '#fde68a', glow: 'rgba(253,230,138,0.42)', vec: sphVec(55, 74) },
+      { gx: 3.1, gy: 1.35, r: 10, rot: 0.2, color: '#86efac', glow: 'rgba(134,239,172,0.42)', vec: sphVec(68, -148) }
+    ];
+
+    const exCv = $('#exCv');
+    const st = {
+      mode: 'grid',
+      scale: 1.0,
+      play: false,
+      hold: 0,
+      homeId: 'mw',
+      arrows: true,
+      wave: true,
+      wavePhase: 0,
+      camGx: 0,
+      camAnchorX: 108,
+      camVec: [0, 0, 1]
+    };
+
+    let hitTargets = [];
+    let lastTblKey = '';
+
+    function targetAnchorXFor(gx) {
+      return 108 + (gx / 3) * 468;
+    }
+
+    function getHome() {
+      return NAMED.find(g => g.id === st.homeId) || NAMED[0];
+    }
+
+    function rotateToFront(u, ref) {
+      const [rx, ry, rz] = ref;
+      const axLen = Math.hypot(rx, ry);
+      if (axLen < 1e-6) return rz >= 0 ? u.slice() : [-u[0], u[1], -u[2]];
+      const kx = ry / axLen, ky = -rx / axLen;
+      const cosA = Math.max(-1, Math.min(1, rz));
+      const sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
+      const [ux, uy, uz] = u;
+      const dot = kx * ux + ky * uy;
+      return [
+        ux * cosA + (ky * uz) * sinA + kx * dot * (1 - cosA),
+        uy * cosA + (-kx * uz) * sinA + ky * dot * (1 - cosA),
+        uz * cosA + (kx * uy - ky * ux) * sinA
+      ];
+    }
+
+    function sphAngleUnits(u, v) {
+      const dot = Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1] + u[2] * v[2]));
+      return (Math.acos(dot) / DEG) / 20;
+    }
+
+    function fmtGrid(v) {
+      const r = Math.round(v * 100) / 100;
+      if (Math.abs(r - Math.round(r)) < 0.015) return String(Math.round(r));
+      if (Math.abs(r * 10 - Math.round(r * 10)) < 0.05) return r.toFixed(1);
+      return r.toFixed(2);
+    }
+
+    function waveColor(scale) {
+      const t = Math.max(0, Math.min(1, (scale - 1) / 1));
+      if (t < 0.5) {
+        const k = t * 2;
+        const r = Math.round(125 + (253 - 125) * k);
+        const g = Math.round(211 + (224 - 211) * k);
+        const b = Math.round(252 + (71 - 252) * k);
+        return `rgb(${r},${g},${b})`;
+      }
+      const k = (t - 0.5) * 2;
+      const r = Math.round(253 + (248 - 253) * k);
+      const g = Math.round(224 + (113 - 224) * k);
+      const b = Math.round(71 + (113 - 71) * k);
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function drawGridMode(ctx, w, h) {
+      const U0 = 78;
+      const U = U0 * st.scale;
+      const fieldTop = 36;
+      const fieldBot = st.wave ? 364 : h - 12;
+      const anchorY = Math.round((fieldTop + fieldBot) * 0.5) - 6;
+      const anchorX = st.camAnchorX;
+
+      const toScreen = (gx, gy) => [
+        anchorX + (gx - st.camGx) * U,
+        anchorY + gy * U
+      ];
+
+      strokeTxt(ctx, '🌌 空間格線放大中：格子變大，星系本身大小完全不變！', 14, 19, '#aab3dc', `13px ${FONT}`, 'left');
+      strokeTxt(ctx, `膨脹倍率：${st.scale.toFixed(2)} 倍`, w - 14, 19, '#ffd166', `bold 13.5px ${FONT}`, 'right');
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(10, fieldTop, w - 20, fieldBot - fieldTop);
+      ctx.clip();
+
+      ctx.strokeStyle = 'rgba(130,165,255,0.20)';
+      ctx.lineWidth = 1;
+      for (let gx = -8; gx <= 12; gx++) {
+        const [sx] = toScreen(gx, 0);
+        if (sx < 8 || sx > w - 8) continue;
+        ctx.beginPath(); ctx.moveTo(sx, fieldTop); ctx.lineTo(sx, fieldBot); ctx.stroke();
+      }
+      for (let gy = -5; gy <= 5; gy++) {
+        const [, sy] = toScreen(0, gy);
+        if (sy < fieldTop || sy > fieldBot) continue;
+        ctx.beginPath();
+        ctx.strokeStyle = gy === 0 ? 'rgba(255,209,102,0.28)' : 'rgba(130,165,255,0.18)';
+        ctx.moveTo(10, sy); ctx.lineTo(w - 10, sy); ctx.stroke();
+      }
+
+      const home = getHome();
+
+      BG_GALS.forEach(bg => {
+        const [sx, sy] = toScreen(bg.gx, bg.gy);
+        if (sx < -20 || sx > w + 20 || sy < fieldTop - 20 || sy > fieldBot + 20) return;
+        if (st.arrows) {
+          const dx = bg.gx - home.gx, dy = bg.gy - home.gy;
+          const d0 = Math.hypot(dx, dy);
+          if (d0 > 0.1) {
+            const ux = dx / d0, uy = dy / d0;
+            const len = Math.min(46, d0 * 13.5);
+            drawArrow(ctx, sx + ux * (bg.r + 3), sy + uy * (bg.r + 3), sx + ux * (bg.r + 3 + len), sy + uy * (bg.r + 3 + len), 'rgba(255,209,102,0.52)', 1.7);
+          }
+        }
+        drawGalaxySprite(ctx, sx, sy, bg.r, bg);
+      });
+
+      NAMED.forEach(g => {
+        const [sx, sy] = toScreen(g.gx, g.gy);
+        const isHome = g.id === home.id;
+        const d0 = Math.abs(g.gx - home.gx);
+        const dir = g.gx >= home.gx ? 1 : -1;
+
+        if (isHome) {
+          ctx.save();
+          ctx.strokeStyle = '#ffd166';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.arc(sx, sy, g.r + 8, 0, TAU); ctx.stroke();
+          ctx.restore();
+        } else if (st.arrows) {
+          const arrowLen = d0 * 13.5;
+          const ax1 = sx + dir * (g.r + 4);
+          const ax2 = ax1 + dir * arrowLen;
+          drawArrow(ctx, ax1, sy, ax2, sy, g.color, 2.5);
+        }
+
+        drawGalaxySprite(ctx, sx, sy, g.r, g);
+        hitTargets.push({ id: g.id, x: sx, y: sy, r: 28 });
+
+        if (isHome) {
+          strokeTxt(ctx, '📍 當家不動', sx, sy - 33, '#ffd166', `bold 12px ${FONT}`);
+        } else if (st.arrows) {
+          strokeTxt(ctx, `速度 ${d0}×`, sx, sy - 33, g.color, `bold 12.5px ${FONT}`);
+        }
+
+        strokeTxt(ctx, g.short, sx, sy + 29, isHome ? '#ffd166' : '#f8fafc', `bold 12.5px ${FONT}`);
+
+        const nowDist = d0 * st.scale;
+        strokeTxt(ctx, isHome ? '0 格' : `${fmtGrid(nowDist)} 格`, sx, sy + 48, isHome ? '#aab3dc' : g.color, `bold 12px ${FONT}`);
+
+        if (!isHome && st.scale > 1.02) {
+          const delta = d0 * (st.scale - 1);
+          strokeTxt(ctx, `(+${fmtGrid(delta)} 格)`, sx, sy + 66, '#cbd5e1', `11.5px ${FONT}`);
+        }
+      });
+
+      ctx.restore();
+
+      if (st.wave) {
+        const bx = 12, by = 370, bw = w - 24, bh = 60;
+        ctx.fillStyle = 'rgba(10,16,40,0.9)';
+        ctx.strokeStyle = 'rgba(160,180,255,0.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, bw, bh, 12);
+        ctx.fill(); ctx.stroke();
+
+        const col = waveColor(st.scale);
+        const tag = st.scale < 1.25 ? '偏藍白（波長短）' : (st.scale < 1.7 ? '變黃光（拉長中）' : '變紅光（紅移！）');
+        strokeTxt(ctx, `〰️ 太空裡飛行的光波：空間變 ${st.scale.toFixed(2)} 倍 → 波長也拉長 ${st.scale.toFixed(2)} 倍・${tag}`, bx + 12, by + 16, '#e2e8f0', `12.5px ${FONT}`, 'left');
+
+        const wx1 = bx + 78, wx2 = bx + bw - 74, wy = by + 42;
+        strokeTxt(ctx, '🌟 發出光', bx + 40, wy, '#fde68a', `12px ${FONT}`, 'center');
+        strokeTxt(ctx, '👀 到地球', bx + bw - 38, wy, '#93c5fd', `12px ${FONT}`, 'center');
+
+        const lambda = 22 * st.scale;
+        ctx.save();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let x = wx1; x <= wx2; x += 2) {
+          const y = wy + Math.sin(((x - wx1) / lambda) * TAU - st.wavePhase) * 9.5;
+          x === wx1 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function drawBalloonMode(ctx, w, h) {
+      strokeTxt(ctx, '🎈 把宇宙想成氣球皮：氣球吹大時，星系貼紙不會變大，但彼此越離越遠！', 14, 19, '#aab3dc', `13px ${FONT}`, 'left');
+      strokeTxt(ctx, `氣球大小：${st.scale.toFixed(2)} 倍`, w - 14, 19, '#ffd166', `bold 13.5px ${FONT}`, 'right');
+
+      const bcx = w * 0.5, bcy = 222;
+      const R = 88 + (st.scale - 1.0) * 84;
+      const home = getHome();
+
+      ctx.save();
+      ctx.fillStyle = '#db2777';
+      ctx.beginPath();
+      ctx.moveTo(bcx - 8, bcy + R - 2);
+      ctx.lineTo(bcx + 8, bcy + R - 2);
+      ctx.lineTo(bcx + 13, bcy + R + 12);
+      ctx.lineTo(bcx - 13, bcy + R + 12);
+      ctx.closePath();
+      ctx.fill();
+      if (st.scale < 1.98) {
+        strokeTxt(ctx, '💨 吹氣膨脹中', bcx, bcy + R + 25, '#f9a8d4', `12px ${FONT}`);
+      } else {
+        strokeTxt(ctx, '🎈 已吹到 2.0 倍大！', bcx, bcy + R + 25, '#ffd166', `bold 12px ${FONT}`);
+      }
+      ctx.restore();
+
+      const bgGrad = ctx.createRadialGradient(bcx - R * 0.32, bcy - R * 0.32, R * 0.08, bcx, bcy, R);
+      bgGrad.addColorStop(0, 'rgba(244,114,182,0.42)');
+      bgGrad.addColorStop(0.55, 'rgba(157,23,77,0.36)');
+      bgGrad.addColorStop(1, 'rgba(80,18,68,0.55)');
+      ctx.fillStyle = bgGrad;
+      ctx.beginPath(); ctx.arc(bcx, bcy, R, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(249,168,212,0.55)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.beginPath(); ctx.arc(bcx, bcy, R - 1, 0, TAU); ctx.clip();
+      ctx.strokeStyle = 'rgba(255,228,242,0.18)';
+      ctx.lineWidth = 1;
+      for (let lat = -60; lat <= 60; lat += 30) {
+        const yy = bcy - R * Math.sin(lat * DEG);
+        const rx = R * Math.cos(lat * DEG);
+        ctx.beginPath();
+        ctx.ellipse(bcx, yy, rx, rx * 0.22, 0, 0, TAU);
+        ctx.stroke();
+      }
+      for (let lon = -60; lon <= 60; lon += 30) {
+        const rx = R * Math.sin(Math.abs(lon) * DEG);
+        ctx.beginPath();
+        ctx.ellipse(bcx, bcy, Math.max(1, rx), R, 0, 0, TAU);
+        ctx.stroke();
+      }
+
+      const projVec = v => {
+        const rv = rotateToFront(v, st.camVec);
+        return { x: bcx + rv[0] * R, y: bcy + rv[1] * R, z: rv[2] };
+      };
+
+      const pHome = projVec(home.vec);
+      NAMED.forEach(g => {
+        if (g.id === home.id) return;
+        const pg = projVec(g.vec);
+        if (pg.z < 0.02) return;
+        ctx.save();
+        ctx.strokeStyle = g.color;
+        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        for (let i = 0; i <= 16; i++) {
+          const t = i / 16;
+          const vx = home.vec[0] * (1 - t) + g.vec[0] * t;
+          const vy = home.vec[1] * (1 - t) + g.vec[1] * t;
+          const vz = home.vec[2] * (1 - t) + g.vec[2] * t;
+          const L = Math.hypot(vx, vy, vz) || 1;
+          const p = projVec([vx / L, vy / L, vz / L]);
+          i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      BG_GALS.forEach(bg => {
+        const p = projVec(bg.vec);
+        if (p.z < 0.1) return;
+        if (st.arrows) {
+          const dx = p.x - pHome.x, dy = p.y - pHome.y, L = Math.hypot(dx, dy);
+          if (L > 8) {
+            const ux = dx / L, uy = dy / L;
+            const aLen = Math.min(30, sphAngleUnits(home.vec, bg.vec) * 9);
+            drawArrow(ctx, p.x + ux * 12, p.y + uy * 12, p.x + ux * (12 + aLen), p.y + uy * (12 + aLen), 'rgba(255,240,180,0.55)', 1.6);
+          }
+        }
+        ctx.fillStyle = 'rgba(15,23,42,0.72)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 11, 0, TAU); ctx.fill(); ctx.stroke();
+        drawGalaxySprite(ctx, p.x, p.y, 8.5, bg);
+      });
+      ctx.restore();
+
+      const placed = [
+        { x1: 0, y1: 0, x2: w, y2: 32 },
+        { x1: bcx - 95, y1: bcy + R - 4, x2: bcx + 95, y2: bcy + R + 36 }
+      ];
+      const overlaps = b => placed.some(o => !(b.x2 < o.x1 || b.x1 > o.x2 || b.y2 < o.y1 || b.y1 > o.y2));
+
+      const namedPts = NAMED.map(g => ({ g, p: projVec(g.vec) }));
+      namedPts.forEach(({ p }) => {
+        placed.push({ x1: p.x - 19, y1: p.y - 19, x2: p.x + 19, y2: p.y + 19 });
+      });
+
+      namedPts.forEach(({ g, p }) => {
+        const isHome = g.id === home.id;
+        const d0 = sphAngleUnits(home.vec, g.vec);
+
+        if (!isHome && st.arrows) {
+          const dx = p.x - pHome.x, dy = p.y - pHome.y, L = Math.hypot(dx, dy) || 1;
+          const ux = dx / L, uy = dy / L;
+          const aLen = d0 * 11.5;
+          drawArrow(ctx, p.x + ux * 18, p.y + uy * 18, p.x + ux * (18 + aLen), p.y + uy * (18 + aLen), g.color, 2.4);
+        }
+
+        ctx.fillStyle = 'rgba(8,13,34,0.88)';
+        ctx.strokeStyle = isHome ? '#ffd166' : 'rgba(255,255,255,0.75)';
+        ctx.lineWidth = isHome ? 2.4 : 1.5;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 16, 0, TAU); ctx.fill(); ctx.stroke();
+
+        drawGalaxySprite(ctx, p.x, p.y, 12.5, g);
+        hitTargets.push({ id: g.id, x: p.x, y: p.y, r: 26 });
+
+        const labelTxt = isHome
+          ? `${g.short}（🐜當家）`
+          : `${g.short}・${fmtGrid(d0 * st.scale)}格`;
+        ctx.font = `bold 12.5px ${FONT}`;
+        const tw = ctx.measureText(labelTxt).width + 8, th = 19;
+        const dxC = p.x - bcx, dyC = p.y - bcy;
+        const prefUp = dyC < 0 ? -1 : 1;
+        const cands = [
+          [0, prefUp * 31],
+          [0, -prefUp * 31],
+          [dxC >= 0 ? tw * 0.5 + 23 : -(tw * 0.5 + 23), 0],
+          [dxC >= 0 ? tw * 0.45 + 20 : -(tw * 0.45 + 20), prefUp * 28],
+          [dxC >= 0 ? tw * 0.45 + 20 : -(tw * 0.45 + 20), -prefUp * 28],
+          [0, prefUp * 50],
+          [0, -prefUp * 50],
+          [-(dxC >= 0 ? tw * 0.5 + 23 : -(tw * 0.5 + 23)), 0],
+          [-(dxC >= 0 ? tw * 0.45 + 20 : -(tw * 0.45 + 20)), prefUp * 34]
+        ];
+        let lx = p.x, ly = p.y + prefUp * 31, chosenBox = null;
+        for (const [ox, oy] of cands) {
+          const cx = Math.max(tw * 0.5 + 10, Math.min(w - tw * 0.5 - 10, p.x + ox));
+          const cy = Math.max(44, Math.min(h - 32, p.y + oy));
+          const box = { x1: cx - tw * 0.5, y1: cy - th * 0.5, x2: cx + tw * 0.5, y2: cy + th * 0.5 };
+          if (!overlaps(box)) { lx = cx; ly = cy; chosenBox = box; break; }
+        }
+        placed.push(chosenBox || { x1: lx - tw * 0.5, y1: ly - th * 0.5, x2: lx + tw * 0.5, y2: ly + th * 0.5 });
+        strokeTxt(ctx, labelTxt, lx, ly, isHome ? '#ffd166' : g.color, `bold 12.5px ${FONT}`);
+      });
+
+      strokeTxt(ctx, '💡 貼紙尺寸固定 ＝ 星系不會被撐大', 14, h - 16, '#cbd5e1', `12.5px ${FONT}`, 'left');
+      strokeTxt(ctx, '🎯 氣球表面沒有中心點！', w - 14, h - 16, '#ffd166', `12.5px ${FONT}`, 'right');
+    }
+
+    function updateHubbleTable() {
+      const tblKey = `${st.mode}|${st.homeId}|${st.scale.toFixed(2)}`;
+      if (tblKey === lastTblKey) return;
+      lastTblKey = tblKey;
+      const home = getHome();
+      $('#hubHomeName').textContent = home.short;
+      const rows = NAMED.map(g => {
+        const isHome = g.id === home.id;
+        const d0 = st.mode === 'grid'
+          ? Math.abs(g.gx - home.gx)
+          : Math.round(sphAngleUnits(home.vec, g.vec) * 10) / 10;
+        const nowD = d0 * st.scale;
+        const delta = nowD - d0;
+        if (isHome) {
+          return `<tr class="is-home"><td><b>${g.short}</b></td><td>0 格（腳下）</td><td>0 格</td><td><em>不動（當家視角）</em></td></tr>`;
+        }
+        const speedTag = st.mode === 'grid' ? `（速度 ${d0}×）` : '';
+        return `<tr>
+          <td><b style="color:${g.color}">${g.short}</b></td>
+          <td>${fmtGrid(d0)} 格</td>
+          <td><b>${fmtGrid(nowD)} 格</b></td>
+          <td><em>+${fmtGrid(delta)} 格</em> ${speedTag}</td>
+        </tr>`;
+      }).join('');
+      $('#hubBody').innerHTML = rows;
+    }
+
+    function syncControls() {
+      $('#exSlider').value = Math.round(st.scale * 100);
+      $('#exScaleTxt').textContent = `${st.scale.toFixed(2)} 倍`;
+      $('#exPlay').textContent = st.play ? '⏸ 暫停' : '▶ 播放膨脹';
+      document.querySelectorAll('#exModeGroup button').forEach(b => b.classList.toggle('on', b.dataset.mode === st.mode));
+      document.querySelectorAll('#homePills .h-pill').forEach(b => b.classList.toggle('on', b.dataset.home === st.homeId));
+      $('#waveWrap').style.display = st.mode === 'grid' ? '' : 'none';
+    }
+
+    function draw() {
+      const { ctx, w, h } = fitCv(exCv);
+      ctx.clearRect(0, 0, w, h);
+      hitTargets = [];
+      if (st.mode === 'grid') drawGridMode(ctx, w, h);
+      else drawBalloonMode(ctx, w, h);
+      updateHubbleTable();
+    }
+
+    function setHome(id, instant = false) {
+      if (!NAMED.some(g => g.id === id)) return;
+      st.homeId = id;
+      const h = getHome();
+      if (instant) {
+        st.camGx = h.gx;
+        st.camAnchorX = targetAnchorXFor(h.gx);
+        st.camVec = h.vec.slice();
+      }
+      syncControls();
+      draw();
+    }
+
+    function setMode(m) {
+      st.mode = m;
+      const h = getHome();
+      st.camGx = h.gx;
+      st.camAnchorX = targetAnchorXFor(h.gx);
+      st.camVec = h.vec.slice();
+      syncControls();
+      draw();
+    }
+
+    function step(dt) {
+      let dirty = false;
+      if (st.play) {
+        if (st.hold > 0) {
+          st.hold -= dt;
+          if (st.hold <= 0) { st.scale = 1.0; }
+        } else {
+          st.scale += dt * 0.22;
+          if (st.scale >= 2.0) { st.scale = 2.0; st.hold = 1.4; }
+        }
+        syncControls();
+        dirty = true;
+      }
+      if (st.mode === 'grid' && st.wave && st.play) {
+        st.wavePhase += dt * 6.5;
+        dirty = true;
+      }
+
+      const h = getHome();
+      const tAx = targetAnchorXFor(h.gx);
+      if (Math.abs(st.camGx - h.gx) > 0.002 || Math.abs(st.camAnchorX - tAx) > 0.2) {
+        const k = Math.min(1, dt * 8);
+        st.camGx += (h.gx - st.camGx) * k;
+        st.camAnchorX += (tAx - st.camAnchorX) * k;
+        dirty = true;
+      } else {
+        st.camGx = h.gx; st.camAnchorX = tAx;
+      }
+
+      const dv = Math.hypot(st.camVec[0] - h.vec[0], st.camVec[1] - h.vec[1], st.camVec[2] - h.vec[2]);
+      if (dv > 0.002) {
+        const k = Math.min(1, dt * 8);
+        const nx = st.camVec[0] + (h.vec[0] - st.camVec[0]) * k;
+        const ny = st.camVec[1] + (h.vec[1] - st.camVec[1]) * k;
+        const nz = st.camVec[2] + (h.vec[2] - st.camVec[2]) * k;
+        const L = Math.hypot(nx, ny, nz) || 1;
+        st.camVec = [nx / L, ny / L, nz / L];
+        dirty = true;
+      } else {
+        st.camVec = h.vec.slice();
+      }
+
+      if (dirty) draw();
+    }
+
+    $('#exPlay').addEventListener('click', () => {
+      if (!st.play && st.scale >= 1.99) { st.scale = 1.0; st.hold = 0; }
+      st.play = !st.play;
+      syncControls();
+      draw();
+    });
+
+    $('#exReset').addEventListener('click', () => {
+      st.play = false; st.hold = 0; st.scale = 1.0;
+      syncControls();
+      draw();
+    });
+
+    $('#exSlider').addEventListener('input', e => {
+      st.play = false; st.hold = 0;
+      st.scale = +e.target.value / 100;
+      st.wavePhase = (st.scale - 1) * 10;
+      syncControls();
+      draw();
+    });
+
+    document.querySelectorAll('#exModeGroup button').forEach(b => {
+      b.addEventListener('click', () => setMode(b.dataset.mode));
+    });
+
+    document.querySelectorAll('#homePills .h-pill').forEach(b => {
+      b.addEventListener('click', () => setHome(b.dataset.home));
+    });
+
+    $('#exArrow').addEventListener('change', e => { st.arrows = e.target.checked; draw(); });
+    $('#exWave').addEventListener('change', e => { st.wave = e.target.checked; draw(); });
+
+    exCv.addEventListener('click', e => {
+      const rect = exCv.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (exCv._bw / rect.width);
+      const my = (e.clientY - rect.top) * (exCv._bh / rect.height);
+      let best = null, bd = 30;
+      hitTargets.forEach(t => {
+        const d = Math.hypot(t.x - mx, t.y - my);
+        if (d < bd) { bd = d; best = t.id; }
+      });
+      if (best) setHome(best);
+    });
+
+    syncControls();
+    return { st, NAMED, step, draw, setHome, setMode, setScale(s) { st.scale = s; syncControls(); draw(); } };
+  })();
+
+  // ================= 二、發光的霧 → 霧散了 → 光被拉長 =================
+  // u：0＝大爆炸剛發生，0.40＝38 萬年（開始變透明），0.47＝霧完全散了，1＝現在（138 億年）
+  const U_REC = 0.40, U_CLEAR = 0.47, U_GAL = 0.80;
+  const T_NOW = 1.38e10;
+  function uToYears(u) {
+    if (u <= U_REC) return 380000 * Math.pow(u / U_REC, 3);
+    if (u <= U_CLEAR) return 380000 + 20000 * (u - U_REC) / (U_CLEAR - U_REC);
+    const f = (u - U_CLEAR) / (1 - U_CLEAR), l0 = Math.log10(4e5), l1 = Math.log10(T_NOW);
+    return Math.pow(10, l0 + (l1 - l0) * f);
+  }
+  // 物質為主的宇宙：大小 ∝ 時間的 2/3 次方；溫度和大小成反比。38 萬年時剛好約 1/1100、約 3000 K
+  const scaleOf = t => Math.pow(Math.max(t, 1) / T_NOW, 2 / 3);
+  const tempOf = t => 2.725 / scaleOf(t);
+  const ST = (() => {
+    const cv = $('#stCv'), { ctx, W, H } = setup(cv);
+    const SH = 360;   // 上面是動畫，下面 60 px 是時間軸
+    const R = rng(21), NP = 64, NG = 40;
+    const P = [], E = [], G = [];
+    for (let k = 0; k < NP; k++) {
+      P.push({ x: R() * W, y: R() * SH, vx: (R() - 0.5) * 30, vy: (R() - 0.5) * 30 });
+      E.push({ x: R() * W, y: R() * SH, vx: (R() - 0.5) * 90, vy: (R() - 0.5) * 90, ang: R() * TAU });
+    }
+    for (let k = 0; k < NG; k++) { const a = R() * TAU; G.push({ x: R() * W, y: R() * SH, dx: Math.cos(a), dy: Math.sin(a), trail: [] }); }
+    const gx = [];   // 之後長出星系的位置
+    for (let k = 0; k < 7; k++) gx.push({ p: Math.floor(R() * NP), rot: R() * Math.PI, hue: 20 + R() * 200 });
+    const st = { u: 1, dir: 0, step: -1 };
+    const smooth = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+    const wrap = (v, m) => ((v % m) + m) % m;
+    function lightName(T) {
+      const lam = 2.898e-3 / T;   // 最亮的波長（公尺）
+      if (T > 2000) return '紅外線＋橘紅光';
+      if (lam < 1e-3) return '紅外線';
+      return '微波';
+    }
+    function waveColor(T) {
+      // 3000 K 橘色 → 600 K 暗紅 → 微波（眼睛看不見，用灰藍色表示）
+      const mix = (a, b, f) => a.map((v, i) => Math.round(v + (b[i] - v) * f));
+      let c;
+      if (T >= 3000) c = [255, 176, 80];
+      else if (T > 600) c = mix([255, 176, 80], [220, 40, 30], (3000 - T) / 2400);
+      else c = mix([220, 40, 30], [122, 134, 176], Math.min(1, Math.log(600 / T) / Math.log(600 / 30)));
+      return `rgb(${c})`;
+    }
+    function step(dt) {
+      if (st.dir) {
+        st.u += st.dir * dt * (st.dir > 0 ? 0.055 : 0.16);
+        const stop = st.dir < 0 ? 0.18 : 1;
+        if ((st.dir > 0 && st.u >= stop) || (st.dir < 0 && st.u <= stop)) { st.u = stop; setDir(0); }
+        $('#stRange').value = Math.round(st.u * 1000);
+      }
+      const u = st.u, kRec = smooth((u - U_REC) / (U_CLEAR - U_REC));
+      const heat = u < U_CLEAR ? 1 - 0.5 * kRec : 0.3;
+      P.forEach(p => { p.x = wrap(p.x + p.vx * dt * heat, W); p.y = wrap(p.y + p.vy * dt * heat, SH); });
+      E.forEach(e => { e.x = wrap(e.x + e.vx * dt * heat, W); e.y = wrap(e.y + e.vy * dt * heat, SH); e.ang += dt * 5; });
+      // 光：在霧裡一直被電子撞歪；霧散了以後直直往前走
+      const sp = 170, scatter = u < U_CLEAR ? 1 - kRec : 0;
+      G.forEach(g => {
+        g.x += g.dx * sp * dt; g.y += g.dy * sp * dt;
+        if (scatter > 0) {
+          for (const e of E) {
+            const ddx = g.x - e.x, ddy = g.y - e.y;
+            if (ddx * ddx + ddy * ddy < 400 && Math.random() < scatter) { const a = Math.random() * TAU; g.dx = Math.cos(a); g.dy = Math.sin(a); break; }
+          }
+        }
+        if (g.x < 0 || g.x > W || g.y < 0 || g.y > SH) { g.x = wrap(g.x, W); g.y = wrap(g.y, SH); g.trail = []; }
+        g.trail.push([g.x, g.y]); if (g.trail.length > (scatter > 0.5 ? 10 : 22)) g.trail.shift();
+      });
+    }
+    function draw() {
+      const u = st.u, t = uToYears(u), a = scaleOf(t), T = tempOf(t);
+      const kRec = smooth((u - U_REC) / (U_CLEAR - U_REC));
+      const fog = u < U_CLEAR ? 1 - kRec : 0;
+      ctx.clearRect(0, 0, W, H);
+      // 背景：霧的時候是發光的橘白色，越早越亮
+      ctx.fillStyle = '#03050d'; ctx.fillRect(0, 0, W, SH);
+      if (fog > 0) {
+        const bright = u < U_REC ? 1 - 0.35 * (u / U_REC) : 0.65;
+        const g = ctx.createRadialGradient(W / 2, SH / 2, 30, W / 2, SH / 2, W * 0.7);
+        g.addColorStop(0, `rgba(255,${Math.round(225 - 40 * (1 - bright))},${Math.round(170 - 80 * (1 - bright))},${0.85 * fog})`);
+        g.addColorStop(1, `rgba(255,140,60,${0.55 * fog})`);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, SH);
+      }
+      // 膨脹：霧散了以後，畫面裡的東西越分越開（畫成比較溫和的倍數，真的是 1100 倍）
+      const f = u <= U_CLEAR ? 0 : Math.log(a * 1100) / Math.log(1100);
+      const sv = 1 + 2.6 * Math.max(0, f);
+      const cx = W / 2, cy = SH / 2;
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, SH); ctx.clip();
+      const tiles = sv > 1.05 ? Math.ceil(sv) : 0;
+      const place = (x, y, fn) => {
+        for (let ix = -tiles; ix <= tiles; ix++) for (let iy = -tiles; iy <= tiles; iy++) {
+          const X = cx + (x + ix * W - cx) * sv, Y = cy + (y + iy * SH - cy) * sv;
+          if (X > -12 && X < W + 12 && Y > -12 && Y < SH + 12) fn(X, Y);
+        }
+      };
+      // 質子（藍）和電子（紅）；結合以後畫成原子
+      const pr = 4.2 / Math.sqrt(sv);
+      P.forEach((p, k) => {
+        const e = E[k];
+        const bx = p.x + Math.cos(e.ang) * 8, by = p.y + Math.sin(e.ang) * 8;
+        const ex = e.x + (bx - e.x) * kRec, ey = e.y + (by - e.y) * kRec;
+        place(p.x, p.y, (X, Y) => {
+          ctx.fillStyle = '#5b8cff'; ctx.beginPath(); ctx.arc(X, Y, pr, 0, TAU); ctx.fill();
+          if (kRec > 0.98) { ctx.strokeStyle = 'rgba(255,120,120,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(X, Y, 8 / Math.sqrt(sv), 0, TAU); ctx.stroke(); }
+        });
+        place(ex, ey, (X, Y) => {
+          ctx.fillStyle = '#ff5a5a'; ctx.beginPath(); ctx.arc(X, Y, 2.3 / Math.sqrt(sv), 0, TAU); ctx.fill();
+        });
+      });
+      // 光子：霧裡畫出撞來撞去的折線；變透明以後只在膨脹前畫
+      const photonAlpha = u < U_CLEAR ? 1 : Math.max(0, 1 - (u - U_CLEAR) / 0.06);
+      if (photonAlpha > 0) {
+        G.forEach(g => {
+          ctx.strokeStyle = `rgba(255,236,140,${0.6 * photonAlpha})`; ctx.lineWidth = 1.4; ctx.beginPath();
+          g.trail.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+          ctx.fillStyle = `rgba(255,250,200,${photonAlpha})`; ctx.beginPath(); ctx.arc(g.x, g.y, 2.6, 0, TAU); ctx.fill();
+        });
+      }
+      // 星系：大約 2～4 億年後，從物質比較多的地方長出來
+      if (u > U_GAL) {
+        const al = Math.min(1, (u - U_GAL) / 0.08);
+        gx.forEach(o => { const p = P[o.p]; place(p.x, p.y, (X, Y) => galaxy(ctx, X, Y, 16, o.rot, o.hue, al)); });
+      }
+      ctx.restore();
+      // 背景輻射的一道光：波長跟著宇宙一起被拉長
+      if (u > U_REC + 0.02) {
+        const al = Math.min(1, (u - U_REC - 0.02) / 0.04);
+        const lamPx = 16 * sv * sv, amp = 16, y0 = SH - 46, col = waveColor(T);
+        ctx.save(); ctx.globalAlpha = al; ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath();
+        const ph = (performance.now() / 1000) * 2.2;
+        for (let x = 20; x <= W - 20; x += 2) { const y = y0 + amp * Math.sin((x / lamPx) * TAU - ph); x === 20 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+        ctx.stroke();
+        ctx.fillStyle = col; ctx.font = 'bold 14px "PingFang TC","Noto Sans TC",sans-serif'; ctx.textAlign = 'left';
+        // 38 萬年時宇宙是現在的 1/1100，所以到現在被拉長了「大小 × 1100」倍
+        const stretch = Math.max(1, Math.round(a * 1100));
+        ctx.fillText(`背景輻射的光：${lightName(T)}${T < 600 ? '（眼睛看不見）' : ''}，波長被拉長 ${fmtNum(stretch)} 倍`, 20, y0 - 24);
+        ctx.restore();
+      }
+      // 上方的階段名稱
+      const phase = u < U_REC ? '🌫️ 發光的濃霧：光被電子撞來撞去，走不遠' : u < U_CLEAR ? '✨ 電子和質子結合成原子，霧散了！' : u < U_GAL ? '📏 宇宙繼續膨脹，光被拉長、變冷' : '🌌 星系長出來了，宇宙繼續膨脹';
+      ctx.font = 'bold 16px "PingFang TC","Noto Sans TC",sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = fog > 0.4 ? 'rgba(40,20,0,.85)' : '#ffd166'; ctx.fillText(phase, 14, 26);
+      // 時間軸
+      const x0 = 30, x1 = W - 30, ty = SH + 26;
+      ctx.fillStyle = '#0d1430'; ctx.fillRect(0, SH, W, H - SH);
+      const grad = ctx.createLinearGradient(x0, 0, x1, 0);
+      grad.addColorStop(0, '#fff2c0'); grad.addColorStop(U_REC, '#ff9a4a'); grad.addColorStop(U_CLEAR, '#3a2a40'); grad.addColorStop(1, '#1a2355');
+      ctx.fillStyle = grad; ctx.fillRect(x0, ty - 4, x1 - x0, 8);
+      const marks = [[0, '大爆炸'], [U_REC, '38 萬年'], [U_GAL, '第一批星系'], [1, '現在 138 億年']];
+      ctx.font = '12.5px "PingFang TC","Noto Sans TC",sans-serif';
+      marks.forEach(([m, s], i) => {
+        const x = x0 + (x1 - x0) * m; ctx.fillStyle = '#aab3dc'; ctx.fillRect(x - 1, ty - 9, 2, 18);
+        ctx.textAlign = i === 0 ? 'left' : i === marks.length - 1 ? 'right' : 'center'; ctx.fillText(s, x, ty + 24);
+      });
+      const xm = x0 + (x1 - x0) * u;
+      ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.moveTo(xm, ty - 6); ctx.lineTo(xm - 7, ty - 17); ctx.lineTo(xm + 7, ty - 17); ctx.closePath(); ctx.fill();
+      // 數字
+      $('#sTime').textContent = u < 0.005 ? '剛開始' : fmtYears(t);
+      $('#sTemp').textContent = u < U_REC - 0.01 ? '比 3000 K 還熱' : T >= 100 ? fmtNum(Math.round(T / 10) * 10) + ' K' : T.toFixed(1) + ' K';
+      $('#sSize').textContent = u < U_REC - 0.01 ? '1100 倍以上' : 1 / a < 1.05 ? '1 倍（就是現在）' : fmtNum(Math.round(1 / a)) + ' 倍';
+      $('#sLight').textContent = u < U_REC - 0.01 ? '被困在霧裡' : lightName(T);
+      const s = u < 0.3 ? 1 : u < 0.455 ? 2 : u < 0.99 ? 3 : 0;
+      document.querySelectorAll('#steps .step').forEach(el => el.classList.toggle('now', +el.dataset.step === s));
+    }
+    function setDir(d) {
+      st.dir = d;
+      $('#stPlay').textContent = d > 0 ? '⏸ 暫停' : '▶ 播放';
+      $('#stBack').textContent = d < 0 ? '⏸ 暫停' : '⏪ 倒帶';
+    }
+    $('#stPlay').addEventListener('click', () => { if (st.dir > 0) setDir(0); else { if (st.u >= 0.999) st.u = 0; setDir(1); } });
+    $('#stBack').addEventListener('click', () => { if (st.dir < 0) setDir(0); else { if (st.u <= 0.19) st.u = 1; setDir(-1); } });
+    $('#stRange').addEventListener('input', e => { setDir(0); st.u = e.target.value / 1000; draw(); });
+    cv.addEventListener('click', e => {
+      const [mx, my] = toLocal(cv, e, W, H); if (my < SH) return;
+      setDir(0); st.u = Math.max(0, Math.min(1, (mx - 30) / (W - 60))); $('#stRange').value = Math.round(st.u * 1000); draw();
+    });
+    // 四個步驟：1 從現在倒帶、2 霧、3 霧散了、4 光被拉長
+    const STEP_U = [null, 0.22, 0.445, 0.72];
+    document.querySelectorAll('#steps .step').forEach(el => el.addEventListener('click', () => {
+      const k = +el.dataset.step;
+      if (k === 0) { st.u = 1; setDir(-1); }
+      else { setDir(0); st.u = STEP_U[k]; $('#stRange').value = Math.round(st.u * 1000); }
+      draw();
+    }));
+    return { st, step, draw, uToYears, scaleOf, tempOf, lightName, setDir };
+  })();
+
+  // ================= 三、背景輻射地圖（示意） =================
+  const CMB = (() => {
+    const cv = $('#cmbCv'), { ctx, W, H } = setup(cv);
+    const cx = W / 2, cy = H / 2 - 8, rx = W / 2 - 16, ry = (H - 60) / 2;
+    // 照真實背景輻射的「功率譜」做一張隨機的溫度圖：
+    // 大塊斑點（ℓ 小）加上大約 1 度大的細斑點（第一個聲學峰 ℓ≈220、第二個 ℓ≈540），跟普朗克衛星的圖是同一種花紋
+    const NX = 1024, NY = 512;   // 圖的寬度代表 360°，所以橫向第 k 個波 ≈ ℓ = k
+    function fft(re, im, n, inv) {   // 原地的 2 的次方 FFT
+      for (let i = 1, j = 0; i < n; i++) {
+        let bit = n >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit;
+        if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; }
+      }
+      for (let len = 2; len <= n; len <<= 1) {
+        const ang = (inv ? 2 : -2) * Math.PI / len, wr = Math.cos(ang), wi = Math.sin(ang);
+        for (let i = 0; i < n; i += len) {
+          let cr = 1, ci = 0;
+          for (let k = 0; k < len / 2; k++) {
+            const a = i + k, b = a + len / 2, tr = re[b] * cr - im[b] * ci, ti = re[b] * ci + im[b] * cr;
+            re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+            const nr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = nr;
+          }
+        }
+      }
+    }
+    // D_ℓ（μK²）的大致形狀：平台＋聲學峰，越小的斑點越暗淡；再稍微抹平最細的斑點（像衛星照片縮小後的樣子），畫面才不會一顆一顆像雜訊
+    const Dl = l => (1100 + 4700 * Math.exp(-(((l - 220) / 80) ** 2)) + 2300 * Math.exp(-(((l - 540) / 90) ** 2))) * Math.exp(-((l / 650) ** 2));
+    const R = rng(2013), gauss = () => Math.sqrt(-2 * Math.log(R() + 1e-12)) * Math.cos(TAU * R());
+    const re = new Float64Array(NX * NY), im = new Float64Array(NX * NY);
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+      const kx = i <= NX / 2 ? i : i - NX, ky = j <= NY / 2 ? j : j - NY;
+      const l = Math.hypot(kx, 2 * ky);   // 圖的高度是 180°，所以縱向要乘 2
+      if (l < 2) continue;
+      const amp = Math.sqrt(Dl(l) / (l * (l + 1)));
+      re[j * NX + i] = amp * gauss(); im[j * NX + i] = amp * gauss();
+    }
+    const rr = new Float64Array(NX), ri = new Float64Array(NX);
+    for (let j = 0; j < NY; j++) { rr.set(re.subarray(j * NX, j * NX + NX)); ri.set(im.subarray(j * NX, j * NX + NX)); fft(rr, ri, NX, true); re.set(rr, j * NX); im.set(ri, j * NX); }
+    const cr2 = new Float64Array(NY), ci2 = new Float64Array(NY);
+    for (let i = 0; i < NX; i++) {
+      for (let j = 0; j < NY; j++) { cr2[j] = re[j * NX + i]; ci2[j] = im[j * NX + i]; }
+      fft(cr2, ci2, NY, true);
+      for (let j = 0; j < NY; j++) re[j * NX + i] = cr2[j];
+    }
+    let s2 = 0; for (let k = 0; k < NX * NY; k++) s2 += re[k] * re[k];
+    const sd = Math.sqrt(s2 / (NX * NY));
+    const img = document.createElement('canvas'); img.width = NX; img.height = NY;
+    const ictx = img.getContext('2d'), data = ictx.createImageData(NX, NY);
+    // 普朗克衛星圖的配色：深藍 → 淺藍 → 米白 → 橘 → 深紅
+    const STOPS = [[-1, [0, 20, 110]], [-0.62, [10, 80, 220]], [-0.28, [120, 185, 255]], [0, [255, 238, 215]], [0.28, [255, 175, 85]], [0.62, [230, 70, 15]], [1, [110, 0, 5]]];
+    const cmap = v => {
+      for (let k = 1; k < STOPS.length; k++) if (v <= STOPS[k][0]) {
+        const [a0, c0] = STOPS[k - 1], [a1, c1] = STOPS[k], f = (v - a0) / (a1 - a0);
+        return c0.map((c, i) => Math.round(c + (c1[i] - c) * f));
+      }
+      return STOPS[STOPS.length - 1][1];
+    };
+    let boosted = true;
+    function render() {
+      for (let k = 0; k < NX * NY; k++) {
+        const o = k * 4, v = re[k] / (2.6 * sd);
+        // 真實的溫差只有十萬分之一，照真實比例畫出來看不出差別；放大以後才看得到
+        const c = cmap(boosted ? Math.max(-1, Math.min(1, v)) : v * 0.01);
+        data.data[o] = c[0]; data.data[o + 1] = c[1]; data.data[o + 2] = c[2]; data.data[o + 3] = 255;
+      }
+      ictx.putImageData(data, 0, 0);
+      ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#03050d'; ctx.fillRect(0, 0, W, H);
+      // 外圍淡淡的光暈
+      ctx.save(); ctx.shadowColor = boosted ? 'rgba(255,170,90,.35)' : 'rgba(255,238,215,.3)'; ctx.shadowBlur = 18;
+      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, TAU); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, TAU); ctx.clip();
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, cx - rx, cy - ry, rx * 2, ry * 2);
+      // 經緯線（攤平的天空）
+      ctx.strokeStyle = 'rgba(255,255,255,.13)'; ctx.lineWidth = 0.8;
+      for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.ellipse(cx, cy, rx * Math.abs(k) / 3, ry, 0, 0, TAU); if (k) ctx.stroke(); }
+      [-0.5, 0, 0.5].forEach(f => { const y = cy + ry * f, w = rx * Math.sqrt(1 - f * f); ctx.beginPath(); ctx.moveTo(cx - w, y); ctx.lineTo(cx + w, y); ctx.stroke(); });
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, TAU); ctx.stroke();
+      // 色標
+      const bx = cx - 150, by = H - 30, bw = 300;
+      const g = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+      STOPS.forEach(([v, c]) => g.addColorStop((v + 1) / 2, `rgb(${c})`));
+      ctx.fillStyle = g; ctx.fillRect(bx, by, bw, 10);
+      ctx.font = '12.5px "PingFang TC","Noto Sans TC",sans-serif'; ctx.fillStyle = '#aab3dc';
+      ctx.textAlign = 'right'; ctx.fillText(boosted ? '冷一點點 2.7247 K' : '冷', bx - 8, by + 10);
+      ctx.textAlign = 'left'; ctx.fillText(boosted ? '熱一點點 2.7253 K' : '熱', bx + bw + 8, by + 10);
+      ctx.textAlign = 'center'; ctx.fillText('平均 2.725 K', cx, by - 6);
+    }
+    render();
+    $('#cmbBoost').addEventListener('click', () => {
+      boosted = !boosted; render();
+      $('#cmbBoost').textContent = boosted ? '👀 照真實溫差畫' : '🔍 把溫差放大 10 萬倍';
+      $('#cmbHint').textContent = boosted ? '現在：溫差放大了 10 萬倍，紅色是熱一點點、藍色是冷一點點的地方。' : '現在：照真實溫差畫，每個方向看起來都一樣，幾乎都是 2.725 K。';
+    });
+    return { render, isBoosted: () => boosted };
+  })();
+
+  // ================= 四、本星系群（3D 互動地圖＋真實直徑排排站） =================
+  const LG = (() => {
+    const FONT = '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
+    const SUN = [-26000, 0, 0]; // 太陽離銀河中心約 2 萬 6 千光年
+
+    function fitCv(cv) {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (!cv._bw) { cv._bw = +cv.getAttribute('width'); cv._bh = +cv.getAttribute('height'); }
+      const w = cv._bw, h = cv._bh;
+      if (cv.width !== w * dpr || cv.height !== h * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function strokeTxt(ctx, txt, x, y, col, font, align = 'center') {
+      ctx.font = font; ctx.textAlign = align; ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round'; ctx.lineWidth = 3.5;
+      ctx.strokeStyle = 'rgba(3,6,19,0.92)';
+      ctx.strokeText(txt, x, y);
+      ctx.fillStyle = col;
+      ctx.fillText(txt, x, y);
+    }
+
+    const D = [
+      {
+        id: 'mw', group: 'mw', zh: '銀河系', en: 'Milky Way',
+        at: [0, 0, 0], d: 0, size: 100000, color: '#ffd166', type: 'spiral',
+        distTxt: '我們住在裡面！', sizeTxt: '約 10 萬光年', twTxt: '夏冬夜空可見光帶',
+        desc: '我們的家園，是本星系群「第二大」的星系，擁有 <em>1,000 億到 4,000 億顆恆星</em>！太陽住在第 ④ 條獵戶臂上，離銀河中心約 2 萬 6 千光年。切換到「🏠 近看」就能看清楚旋臂與太陽的位置喔！'
+      },
+      {
+        id: 'sgr', group: 'mw', zh: '人馬座矮星系', en: 'Sagittarius Dwarf',
+        l: 5.6, b: -14.2, d: 70000, size: 10000, color: '#fb923c', type: 'dwarf',
+        distTxt: '約 7 萬光年', sizeTxt: '約 1 萬光年', twTxt: '太暗且被銀心擋住',
+        desc: '離我們超近的小跟班，躲在銀河系中心的另一側，所以直到 1994 年才被發現！它正被銀河系強大的引力慢慢扯碎，拉出一圈長長的「星流」準備併入銀河系。'
+      },
+      {
+        id: 'lmc', group: 'mw', zh: '大麥哲倫雲', en: 'Large Magellanic Cloud',
+        l: 280.5, b: -32.9, d: 160000, size: 32000, color: '#38bdf8', type: 'irregular',
+        distTxt: '約 16 萬光年', sizeTxt: '約 3.2 萬光年', twTxt: '❌ 南半球才看得到',
+        desc: '銀河系最大的小跟班（本星系群第 4 大）！你看圖中粉紫色垂直線：它位在銀河盤面「南側下方」，所以<em>台灣太北邊看不到</em>；去澳洲、紐西蘭抬頭就能用肉眼看到這片亮雲！1987 年這裡還發生過肉眼可見的超新星爆炸。'
+      },
+      {
+        id: 'smc', group: 'mw', zh: '小麥哲倫雲', en: 'Small Magellanic Cloud',
+        l: 302.8, b: -44.3, d: 200000, size: 19000, color: '#67e8f9', type: 'irregular',
+        distTxt: '約 20 萬光年', sizeTxt: '約 1.9 萬光年', twTxt: '❌ 南半球才看得到',
+        desc: '和大麥哲倫雲是一對好鄰居，裡面有好幾億顆恆星。500 年前麥哲倫船隊環遊世界航行到南半球時，水手們在航海日誌裡記下這兩朵「不會被風吹走的雲」，因此得名！'
+      },
+      {
+        id: 'm31', group: 'm31', zh: '仙女座星系', en: 'Andromeda (M31)',
+        l: 121.2, b: -21.6, d: 2500000, size: 220000, color: '#c084fc', type: 'spiral',
+        distTxt: '約 250 萬光年', sizeTxt: '約 22 萬光年（老大！）', twTxt: '✅ 秋冬季暗處肉眼可見',
+        desc: '本星系群的「第一大巨頭」，直徑約 22 萬光年（銀河系的兩倍多寬），擁有約 <em>1 兆顆恆星</em>！正以每秒約 110 公里朝我們靠近，幾十億年後可能與銀河系擦身而過或合體。它是人類不靠望遠鏡、<em>光用肉眼能看到最遠的天體</em>！'
+      },
+      {
+        id: 'm33', group: 'm31', zh: '三角座星系', en: 'Triangulum (M33)',
+        l: 133.6, b: -31.3, d: 2730000, size: 60000, color: '#6ee7b7', type: 'spiral',
+        distTxt: '約 273 萬光年', sizeTxt: '約 6 萬光年（老三）', twTxt: '需在極暗高山或用雙筒看',
+        desc: '本星系群「第三大」的螺旋星系，有約 400 億顆恆星。在 3D 空間裡它就住在仙女座星系隔壁（兩者相距約 71 萬光年），很可能正受仙女座星系的引力牽引繞行！'
+      },
+      {
+        id: 'm32', group: 'm31', zh: 'M32 與 M110', en: 'M32 & M110',
+        l: 120.9, b: -21.5, d: 2560000, size: 17000, color: '#fda4af', type: 'dwarf',
+        distTxt: '約 250～269 萬光年', sizeTxt: '約 0.7～1.7 萬光年', twTxt: '需用天文望遠鏡觀看',
+        desc: '緊貼在仙女座星系旁邊的兩顆橢圓矮星系小跟班——就像大、小麥哲倫雲跟著我們的銀河系一樣！用小型天文望遠鏡拍仙女座星系時，常常能一次拍到它們三個同框。'
+      }
+    ];
+
+    D.forEach(g => {
+      if (g.at) { g.p = g.at; return; }
+      const l = g.l * DEG, b = g.b * DEG;
+      g.p = [
+        SUN[0] + g.d * Math.cos(b) * Math.cos(l),
+        SUN[1] + g.d * Math.cos(b) * Math.sin(l),
+        SUN[2] + g.d * Math.sin(b)
+      ];
+    });
+
+    const bgDwarfs = (() => {
+      const R = rng(88), arr = [];
+      const m31P = D.find(x => x.id === 'm31').p;
+      for (let i = 0; i < 20; i++) {
+        const rr = 85000 + Math.pow(R(), 0.8) * 380000;
+        const th = R() * TAU, ph = (R() - 0.5) * 2.4;
+        arr.push([rr * Math.cos(ph) * Math.cos(th), rr * Math.cos(ph) * Math.sin(th), rr * Math.sin(ph)]);
+      }
+      for (let i = 0; i < 24; i++) {
+        const rr = 90000 + Math.pow(R(), 0.8) * 480000;
+        const th = R() * TAU, ph = (R() - 0.5) * 2.4;
+        arr.push([m31P[0] + rr * Math.cos(ph) * Math.cos(th), m31P[1] + rr * Math.cos(ph) * Math.sin(th), m31P[2] + rr * Math.sin(ph)]);
+      }
+      return arr;
+    })();
+
+    const mwArms = (() => {
+      const R = rng(19), pts = [];
+      for (let k = 0; k < 750; k++) {
+        const arm = k % 4, t = R();
+        const r = 4500 + t * 45500;
+        const th = arm * (Math.PI / 2) + Math.log(r / 4500) / Math.tan(13 * DEG) + (R() - 0.5) * 0.42;
+        pts.push([r * Math.cos(th), r * Math.sin(th), (R() - 0.5) * 1400]);
+      }
+      return pts;
+    })();
+
+    const MIN_R = 250000, MAX_R = 3100000;
+    const st = {
+      elev: 30, yaw: 318, rMax: MAX_R, targetRMax: MAX_R,
+      sel: D[4], showDwarfs: true,
+      dragging: false, moved: false, lastX: 0, lastY: 0, hoverId: null
+    };
+
+    const lgCv = $('#lgCv');
+    let hitTargets = [];
+
+    function buildRoster() {
+      const boxMW = $('#rosterMW'), boxM31 = $('#rosterM31');
+      D.forEach(g => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'g-pill'; btn.dataset.gid = g.id;
+        btn.innerHTML = `<span class="dot" style="background:${g.color}"></span>${g.zh}`;
+        btn.addEventListener('click', () => selectGalaxy(g, true));
+        (g.group === 'mw' ? boxMW : boxM31).append(btn);
+      });
+    }
+
+    const sliderFromR = r => Math.round(Math.max(0, Math.min(100, (Math.log(r / MIN_R) / Math.log(MAX_R / MIN_R)) * 100)));
+    const rFromSlider = v => MIN_R * Math.pow(MAX_R / MIN_R, v / 100);
+
+    function syncUI() {
+      document.querySelectorAll('#group .g-pill').forEach(b => b.classList.toggle('on', b.dataset.gid === st.sel.id));
+      $('#icName').textContent = st.sel.zh;
+      $('#icName').style.color = st.sel.color;
+      $('#icEn').textContent = st.sel.en;
+      $('#icDist').textContent = st.sel.distTxt;
+      $('#icSize').textContent = st.sel.sizeTxt;
+      $('#icTw').textContent = st.sel.twTxt;
+      $('#icDesc').innerHTML = st.sel.desc;
+      $('#zoomSlider').value = sliderFromR(st.targetRMax);
+      document.querySelectorAll('#scaleGroup button').forEach(b => {
+        const isNear = st.targetRMax < 600000;
+        b.classList.toggle('on', (+b.dataset.rmax < 600000) === isNear);
+      });
+    }
+
+    let animRunning = false;
+    function requestAnim() {
+      if (animRunning) return;
+      animRunning = true;
+      const tick = () => {
+        const diff = st.targetRMax - st.rMax;
+        if (Math.abs(diff) / st.targetRMax > 0.008) {
+          st.rMax += diff * 0.22;
+          draw();
+          requestAnimationFrame(tick);
+        } else {
+          st.rMax = st.targetRMax;
+          animRunning = false;
+          draw();
+        }
+      };
+      requestAnimationFrame(tick);
+    }
+
+    function selectGalaxy(g, autoZoom = false) {
+      st.sel = g;
+      if (autoZoom) {
+        if (g.group === 'm31' && st.targetRMax < 2600000) st.targetRMax = MAX_R;
+        else if (g.group === 'mw' && g.id !== 'mw' && st.targetRMax > 900000) st.targetRMax = MIN_R;
+      }
+      syncUI();
+      requestAnim();
+    }
+
+    function getFocusCenter() {
+      const f = Math.max(0, Math.min(1, (st.rMax - 400000) / (MAX_R - 400000)));
+      const m31P = D[4].p;
+      return [m31P[0] * 0.34 * f, m31P[1] * 0.34 * f, m31P[2] * 0.20 * f];
+    }
+
+    function project(p, w, h) {
+      const c = getFocusCenter();
+      const k = Math.min(w, h) * 0.44 / st.rMax;
+      const yaw = st.yaw * DEG, el = st.elev * DEG;
+      const dx = p[0] - c[0], dy = p[1] - c[1], dz = p[2] - c[2];
+      const X = dx * Math.cos(yaw) - dy * Math.sin(yaw);
+      const Y = dx * Math.sin(yaw) + dy * Math.cos(yaw);
+      return { x: w * 0.5 + X * k, y: h * 0.52 + k * (Y * Math.sin(el) - dz * Math.cos(el)), depth: Y * Math.cos(el) + dz * Math.sin(el), k };
+    }
+
+    function drawSpiralSprite(ctx, x, y, r, tiltAng, mainCol, alpha = 1) {
+      ctx.save();
+      ctx.translate(x, y); ctx.rotate(tiltAng); ctx.scale(1, 0.52); ctx.globalAlpha = alpha;
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+      g.addColorStop(0, '#fffbeb'); g.addColorStop(0.28, mainCol); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = Math.max(1.2, r * 0.08);
+      for (let s = 0; s < 2; s++) {
+        ctx.beginPath();
+        for (let i = 0; i <= 24; i++) {
+          const t = i / 24, rr = r * (0.15 + 0.72 * t), a = s * Math.PI + t * 2.5;
+          const px = rr * Math.cos(a), py = rr * Math.sin(a);
+          i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawCloudSprite(ctx, x, y, r, col) {
+      ctx.save();
+      ctx.translate(x, y);
+      for (const [ox, oy, sr] of [[0, 0, r], [-r * 0.35, r * 0.15, r * 0.7], [r * 0.35, -r * 0.15, r * 0.65]]) {
+        const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, sr);
+        g.addColorStop(0, '#f0f9ff'); g.addColorStop(0.4, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ox, oy, sr, 0, TAU); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function draw() {
+      const { ctx, w, h } = fitCv(lgCv);
+      ctx.clearRect(0, 0, w, h);
+      const bgG = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.7);
+      bgG.addColorStop(0, '#081029'); bgG.addColorStop(1, '#030613');
+      ctx.fillStyle = bgG; ctx.fillRect(0, 0, w, h);
+
+      const R = rng(42);
+      ctx.fillStyle = 'rgba(255,255,255,0.28)';
+      for (let i = 0; i < 65; i++) ctx.fillRect(R() * w, R() * h, i % 4 === 0 ? 1.8 : 1.1, i % 4 === 0 ? 1.8 : 1.1);
+
+      const isNear = st.rMax < 750000;
+      const mwCenter = project([0, 0, 0], w, h);
+      const placedBoxes = [];
+
+      const rings = isNear ? [100000, 200000] : [1000000, 2000000, 3000000];
+      ctx.save(); ctx.lineWidth = 1.1;
+      rings.forEach((rad, idx) => {
+        ctx.strokeStyle = idx === rings.length - 1 ? 'rgba(125,160,255,0.26)' : 'rgba(125,160,255,0.16)';
+        ctx.setLineDash([4, 5]);
+        ctx.beginPath();
+        for (let i = 0; i <= 72; i++) {
+          const a = (i / 72) * TAU, q = project([rad * Math.cos(a), rad * Math.sin(a), 0], w, h);
+          i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y);
+        }
+        ctx.stroke();
+        const lblA = (-st.yaw + 28) * DEG;
+        const lq = project([rad * Math.cos(lblA), rad * Math.sin(lblA), 0], w, h);
+        if (lq.x > 46 && lq.x < w - 46 && lq.y > 32 && lq.y < h - 24) {
+          const rTxt = `${Math.round(rad / 10000)} 萬光年`;
+          ctx.font = `11.5px ${FONT}`;
+          const rw = ctx.measureText(rTxt).width + 8;
+          placedBoxes.push([lq.x - rw / 2, lq.y - 8, rw, 16]);
+          strokeTxt(ctx, rTxt, lq.x, lq.y, 'rgba(170,179,220,0.62)', `11.5px ${FONT}`);
+        }
+      });
+      ctx.restore();
+
+      if (st.showDwarfs) {
+        for (const dp of bgDwarfs) {
+          const q = project(dp, w, h);
+          if (q.x < 6 || q.x > w - 6 || q.y < 6 || q.y > h - 6) continue;
+          ctx.fillStyle = 'rgba(196,181,253,0.35)';
+          ctx.beginPath(); ctx.arc(q.x, q.y, 2.2, 0, TAU); ctx.fill();
+        }
+      }
+
+      const m31Proj = project(D[4].p, w, h);
+      if (!isNear && m31Proj.x > 10 && m31Proj.x < w - 10 && m31Proj.y > 10 && m31Proj.y < h - 10) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,209,102,0.42)';
+        ctx.setLineDash([6, 5]); ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(mwCenter.x, mwCenter.y); ctx.lineTo(m31Proj.x, m31Proj.y); ctx.stroke();
+        ctx.setLineDash([]);
+        const dx = mwCenter.x - m31Proj.x, dy = mwCenter.y - m31Proj.y, distPx = Math.hypot(dx, dy);
+        if (distPx > 95) {
+          const ux = dx / distPx, uy = dy / distPx;
+          const ax1 = m31Proj.x + ux * 34, ay1 = m31Proj.y + uy * 34;
+          const ax2 = m31Proj.x + ux * 74, ay2 = m31Proj.y + uy * 74;
+          ctx.strokeStyle = '#6ee7b7'; ctx.fillStyle = '#6ee7b7'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.moveTo(ax1, ay1); ctx.lineTo(ax2, ay2); ctx.stroke();
+          const ang = Math.atan2(uy, ux);
+          ctx.beginPath();
+          ctx.moveTo(ax2, ay2);
+          ctx.lineTo(ax2 - 8 * Math.cos(ang - 0.45), ay2 - 8 * Math.sin(ang - 0.45));
+          ctx.lineTo(ax2 - 8 * Math.cos(ang + 0.45), ay2 - 8 * Math.sin(ang + 0.45));
+          ctx.closePath(); ctx.fill();
+
+          const midX = (mwCenter.x + m31Proj.x) * 0.5, midY = (mwCenter.y + m31Proj.y) * 0.5;
+          const dTxt = '📏 相距 250 萬光年（每秒 110 km 靠近）';
+          ctx.font = `12px ${FONT}`;
+          const dw = ctx.measureText(dTxt).width + 8, dh = 18;
+          for (const dyOff of [-14, 16, -30, 32]) {
+            const box = [midX - dw / 2, midY + dyOff - dh / 2, dw, dh];
+            if (box[0] < 6 || box[0] + dw > w - 6 || box[1] < 32 || box[1] + dh > h - 24) continue;
+            const hit = placedBoxes.some(p => !(box[0] > p[0] + p[2] || box[0] + box[2] < p[0] || box[1] > p[1] + p[3] || box[1] + box[3] < p[1]));
+            if (!hit) { placedBoxes.push(box); strokeTxt(ctx, dTxt, midX, midY + dyOff, '#ffd166', `12px ${FONT}`); break; }
+          }
+        }
+        ctx.restore();
+      }
+
+      if (50000 * mwCenter.k > 18) {
+        const sunQ = project(SUN, w, h);
+        ctx.font = `bold 12px ${FONT}`;
+        const sw = ctx.measureText('☀️ 太陽').width + 8;
+        placedBoxes.push([sunQ.x + 6, sunQ.y - 17, sw, 18]);
+      }
+
+      hitTargets = [];
+      const items = D.map(g => ({ g, q: project(g.p, w, h), base: project([g.p[0], g.p[1], 0], w, h) })).sort((a, b) => a.q.depth - b.q.depth);
+
+      for (const { g, q, base } of items) {
+        const inside = q.x > 20 && q.x < w - 20 && q.y > 24 && q.y < h - 24;
+        if (!inside) {
+          if (g.id !== 'm31') continue;
+          const dx = q.x - mwCenter.x, dy = q.y - mwCenter.y;
+          const tt = Math.min((w * 0.5 - 92) / Math.abs(dx || 1e-6), (h * 0.5 - 38) / Math.abs(dy || 1e-6));
+          const bx = mwCenter.x + dx * tt, by = mwCenter.y + dy * tt;
+          ctx.fillStyle = 'rgba(88,28,135,0.88)'; ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.roundRect(bx - 88, by - 18, 176, 36, 18); ctx.fill(); ctx.stroke();
+          strokeTxt(ctx, '🔭 仙女座方向（點我拉遠！）', bx, by, '#f3e8ff', `bold 12.5px ${FONT}`);
+          hitTargets.push({ g, x: bx, y: by, r: 45, zoomOut: true });
+          continue;
+        }
+
+        if (g.id !== 'mw' && Math.hypot(q.x - base.x, q.y - base.y) > 4) {
+          const isNorth = g.p[2] >= 0;
+          ctx.save();
+          ctx.strokeStyle = isNorth ? 'rgba(56,189,248,0.45)' : 'rgba(244,114,182,0.45)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          ctx.fillStyle = isNorth ? '#38bdf8' : '#f472b6';
+          ctx.beginPath(); ctx.arc(base.x, base.y, 2.5, 0, TAU); ctx.fill();
+          ctx.restore();
+        }
+
+        let drawR = 12;
+        if (g.id === 'mw') {
+          const diskPx = 50000 * q.k;
+          if (diskPx > 18) {
+            drawR = diskPx;
+            ctx.fillStyle = 'rgba(255,232,175,0.58)';
+            for (const pt of mwArms) { const pq = project(pt, w, h); ctx.fillRect(pq.x, pq.y, 1.5, 1.5); }
+            const coreG = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, 16);
+            coreG.addColorStop(0, '#fffbeb'); coreG.addColorStop(1, 'rgba(255,209,102,0)');
+            ctx.fillStyle = coreG; ctx.beginPath(); ctx.arc(q.x, q.y, 16, 0, TAU); ctx.fill();
+            const sunQ = project(SUN, w, h);
+            ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(sunQ.x, sunQ.y, 4, 0, TAU); ctx.fill();
+            ctx.strokeStyle = '#030613'; ctx.lineWidth = 1.5; ctx.stroke();
+            strokeTxt(ctx, '☀️ 太陽', sunQ.x + 8, sunQ.y - 8, '#ffd166', `bold 12px ${FONT}`, 'left');
+          } else {
+            drawR = 18;
+            drawSpiralSprite(ctx, q.x, q.y, 22, -st.yaw * DEG, '#ffd166');
+          }
+        } else if (g.id === 'm31') {
+          drawR = 24;
+          drawSpiralSprite(ctx, q.x, q.y, 28, 0.55, '#c084fc');
+        } else if (g.id === 'm33') {
+          drawR = 14;
+          drawSpiralSprite(ctx, q.x, q.y, 16, -0.3, '#6ee7b7');
+        } else if (g.type === 'irregular') {
+          drawR = g.id === 'lmc' ? (isNear ? 18 : 10) : (isNear ? 13 : 8);
+          drawCloudSprite(ctx, q.x, q.y, drawR, g.color);
+        } else {
+          drawR = isNear ? 10 : 7;
+          const dg = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, drawR * 1.3);
+          dg.addColorStop(0, '#fff'); dg.addColorStop(0.45, g.color); dg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(q.x, q.y, drawR * 1.3, 0, TAU); ctx.fill();
+        }
+
+        const isSel = st.sel.id === g.id, isHov = st.hoverId === g.id;
+        if (isSel || isHov) {
+          const ringR = Math.min(44, Math.max(15, drawR + 6));
+          ctx.strokeStyle = isSel ? '#ffd166' : 'rgba(255,255,255,0.65)';
+          ctx.lineWidth = isSel ? 2.4 : 1.5;
+          ctx.beginPath(); ctx.arc(q.x, q.y, ringR, 0, TAU); ctx.stroke();
+        }
+
+        hitTargets.push({ g, x: q.x, y: q.y, r: Math.max(26, Math.min(42, drawR + 10)) });
+        if (!isNear && !isSel && (g.id === 'sgr' || g.id === 'smc' || g.id === 'm32')) continue;
+
+        const lbl = g.zh;
+        ctx.font = `${isSel ? 'bold ' : ''}13px ${FONT}`;
+        const tw = ctx.measureText(lbl).width + 10, th = 18, off = Math.min(38, drawR) + 8;
+        const cands = [
+          [q.x, q.y - off - 6], [q.x, q.y + off + 8],
+          [q.x + off + tw * 0.5, q.y], [q.x - off - tw * 0.5, q.y],
+          [q.x + off + tw * 0.45, q.y - off - 4], [q.x - off - tw * 0.45, q.y - off - 4],
+          [q.x + off + tw * 0.45, q.y + off + 6], [q.x - off - tw * 0.45, q.y + off + 6]
+        ];
+        let chosen = null;
+        for (const [cx, cy] of cands) {
+          const box = [cx - tw / 2, cy - th / 2, tw, th];
+          if (box[0] < 6 || box[0] + tw > w - 6 || box[1] < 32 || box[1] + th > h - 24) continue;
+          const hit = placedBoxes.some(p => !(box[0] > p[0] + p[2] || box[0] + box[2] < p[0] || box[1] > p[1] + p[3] || box[1] + box[3] < p[1]));
+          if (!hit) { chosen = [cx, cy, box]; break; }
+        }
+        if (chosen) {
+          placedBoxes.push(chosen[2]);
+          strokeTxt(ctx, lbl, chosen[0], chosen[1], isSel ? '#ffd166' : g.color, `${isSel ? 'bold ' : ''}13px ${FONT}`);
+        }
+      }
+
+      strokeTxt(
+        ctx,
+        isNear ? '🏠 近看模式：銀河系與身邊的小跟班（半徑約 25 萬光年）' : '🌌 全景模式：整個本星系群兩大家族（半徑約 310 萬光年）',
+        14, 20, '#e2e8f0', `bold 13.5px ${FONT}`, 'left'
+      );
+      strokeTxt(ctx, `視角：仰角 ${Math.round(st.elev)}°・方位 ${Math.round(st.yaw)}°`, w - 14, h - 14, 'rgba(170,179,220,0.75)', `12px ${FONT}`, 'right');
+    }
+
+    function drawSizes() {
+      const { ctx, w, h } = fitCv($('#sizeCv'));
+      ctx.clearRect(0, 0, w, h);
+      const list = [
+        { zh: '👑 仙女座星系', ly: 220000, col: '#c084fc', kind: 'spiral', x: 195 },
+        { zh: '🏠 我們的銀河系', ly: 100000, col: '#ffd166', kind: 'spiral', x: 480 },
+        { zh: '💠 三角座星系', ly: 60000, col: '#6ee7b7', kind: 'spiral', x: 680 },
+        { zh: '☁️ 大麥哲倫雲', ly: 32000, col: '#38bdf8', kind: 'cloud', x: 855 },
+        { zh: '☁️ 小麥哲倫雲', ly: 19000, col: '#67e8f9', kind: 'cloud', x: 998 },
+        { zh: '💫 人馬座矮星系', ly: 10000, col: '#fb923c', kind: 'dwarf', x: 1122 }
+      ];
+      const k = 152 / 110000, cy = 112;
+      for (const item of list) {
+        const r = (item.ly / 2) * k;
+        if (item.kind === 'spiral') drawSpiralSprite(ctx, item.x, cy, r, -0.25, item.col);
+        else if (item.kind === 'cloud') drawCloudSprite(ctx, item.x, cy, Math.max(4, r), item.col);
+        else {
+          const g = ctx.createRadialGradient(item.x, cy, 0, item.x, cy, Math.max(4, r * 1.3));
+          g.addColorStop(0, '#fff'); g.addColorStop(0.5, item.col); g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(item.x, cy, Math.max(4, r * 1.3), 0, TAU); ctx.fill();
+        }
+        const barY = 178;
+        ctx.strokeStyle = 'rgba(255,255,255,0.32)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(item.x - r, barY); ctx.lineTo(item.x + r, barY); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(item.x - r, barY - 4); ctx.lineTo(item.x - r, barY + 4);
+        ctx.moveTo(item.x + r, barY - 4); ctx.lineTo(item.x + r, barY + 4);
+        ctx.stroke();
+        strokeTxt(ctx, item.zh, item.x, 26, '#fff', `bold 14px ${FONT}`);
+        strokeTxt(ctx, `寬約 ${(item.ly / 10000).toFixed(1).replace('.0', '')} 萬光年`, item.x, 204, item.col, `bold 13px ${FONT}`);
+      }
+    }
+
+    function canvasPos(e) {
+      const r = lgCv.getBoundingClientRect();
+      return [(e.clientX - r.left) * (lgCv._bw / r.width), (e.clientY - r.top) * (lgCv._bh / r.height)];
+    }
+
+    lgCv.addEventListener('pointerdown', e => {
+      st.dragging = true; st.moved = false; st.lastX = e.clientX; st.lastY = e.clientY;
+      lgCv.setPointerCapture(e.pointerId);
+    });
+    lgCv.addEventListener('pointermove', e => {
+      const [mx, my] = canvasPos(e);
+      if (!st.dragging) {
+        let best = null, bd = 999;
+        for (const h of hitTargets) { const d = Math.hypot(mx - h.x, my - h.y); if (d < h.r && d < bd) { bd = d; best = h; } }
+        const nextHov = best ? best.g.id : null;
+        lgCv.style.cursor = best ? 'pointer' : 'grab';
+        if (nextHov !== st.hoverId) { st.hoverId = nextHov; draw(); }
+        return;
+      }
+      const dx = e.clientX - st.lastX, dy = e.clientY - st.lastY;
+      if (Math.hypot(dx, dy) > 3) st.moved = true;
+      st.lastX = e.clientX; st.lastY = e.clientY;
+      st.yaw = ((st.yaw - dx * 0.45) % 360 + 360) % 360;
+      st.elev = Math.max(4, Math.min(89, st.elev + dy * 0.4));
+      document.querySelectorAll('#group [data-view]').forEach(b => b.classList.remove('on'));
+      draw();
+    });
+    lgCv.addEventListener('pointerup', e => {
+      if (!st.dragging) return;
+      st.dragging = false;
+      if (!st.moved) {
+        const [mx, my] = canvasPos(e);
+        let best = null, bd = 999;
+        for (const h of hitTargets) { const d = Math.hypot(mx - h.x, my - h.y); if (d < h.r && d < bd) { bd = d; best = h; } }
+        if (best) {
+          if (best.zoomOut) st.targetRMax = MAX_R;
+          selectGalaxy(best.g, false);
+          syncUI(); requestAnim();
+        }
+      }
+    });
+    lgCv.addEventListener('pointercancel', () => { st.dragging = false; });
+    lgCv.addEventListener('wheel', e => {
+      e.preventDefault();
+      st.targetRMax = Math.max(MIN_R, Math.min(MAX_R, st.targetRMax * (e.deltaY > 0 ? 1.16 : 1 / 1.16)));
+      syncUI(); requestAnim();
+    }, { passive: false });
+
+    document.querySelectorAll('#scaleGroup button').forEach(b => b.addEventListener('click', () => { st.targetRMax = +b.dataset.rmax; syncUI(); requestAnim(); }));
+    document.querySelectorAll('#group [data-view]').forEach(b => b.addEventListener('click', () => {
+      const [el, yw] = b.dataset.view.split(',').map(Number);
+      st.elev = el; st.yaw = yw;
+      document.querySelectorAll('#group [data-view]').forEach(x => x.classList.toggle('on', x === b));
+      draw();
+    }));
+    $('#zoomSlider').addEventListener('input', e => {
+      st.targetRMax = rFromSlider(+e.target.value); st.rMax = st.targetRMax;
+      document.querySelectorAll('#scaleGroup button').forEach(b => b.classList.toggle('on', (+b.dataset.rmax < 600000) === (st.targetRMax < 600000)));
+      draw();
+    });
+    $('#chkDwarfs').addEventListener('change', e => { st.showDwarfs = e.target.checked; draw(); });
+
+    buildRoster();
+    syncUI();
+    drawSizes();
+
+    return {
+      st, D, draw, drawSizes, selectGalaxy, step() {},
+      setView(el, yw, rMax) { st.elev = el; st.yaw = yw; st.rMax = st.targetRMax = rMax; syncUI(); draw(); },
+      hits: () => hitTargets
+    };
+  })();
+
+  // ================= 動畫迴圈：畫面外的圖不畫，省電 =================
+  const vis = { exCv: true, stCv: true, lgCv: true };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(en => { vis[en.target.id] = en.isIntersecting; }));
+    ['exCv', 'stCv', 'lgCv'].forEach(id => io.observe(document.getElementById(id)));
+  }
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (vis.exCv) { EX.step(dt); }
+    if (vis.stCv) { ST.step(dt); ST.draw(); }
+    requestAnimationFrame(loop);
+  }
+  EX.draw(); ST.draw(); LG.draw();
+  requestAnimationFrame(loop);
+  window.__uni = { EX, ST, CMB, LG };   // 給測試用
+})();
+</script>
+
+<script id="sbScript">
+(function(){
+  var STORAGE_KEY = 'moon_sidebar_collapsed';
+  var body = document.body;
+  var closeBtn = document.getElementById('sbCloseBtn');
+  var openBtn = document.getElementById('sbOpenBtn');
+  var backdrop = document.getElementById('sbBackdrop');
+  var tocEl = document.getElementById('sbToc');
+  var mq = window.matchMedia('(max-width: 980px)');
+
+  function notifyResize(){
+    window.dispatchEvent(new Event('resize'));
+    setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 240);
+  }
+
+  function applyStored(){
+    try {
+      if (!mq.matches && localStorage.getItem(STORAGE_KEY) === '1') {
+        body.classList.add('sb-collapsed');
+      }
+    } catch(e){}
+  }
+  applyStored();
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function(){
+      if (mq.matches) {
+        body.classList.remove('sb-mobile-open');
+      } else {
+        body.classList.add('sb-collapsed');
+        try { localStorage.setItem(STORAGE_KEY, '1'); } catch(e){}
+        notifyResize();
+      }
+    });
+  }
+  if (openBtn) {
+    openBtn.addEventListener('click', function(){
+      if (mq.matches) {
+        body.classList.add('sb-mobile-open');
+      } else {
+        body.classList.remove('sb-collapsed');
+        try { localStorage.setItem(STORAGE_KEY, '0'); } catch(e){}
+        notifyResize();
+      }
+    });
+  }
+  if (backdrop) {
+    backdrop.addEventListener('click', function(){
+      body.classList.remove('sb-mobile-open');
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') body.classList.remove('sb-mobile-open');
+  });
+
+  // 自動建立「本章節導覽」
+  if (tocEl) {
+    var headings = Array.prototype.slice.call(document.querySelectorAll('h2')).filter(function(h){
+      return !h.closest('a.card') && !h.closest('.sb-aside');
+    });
+    var items = [];
+    if (headings.length === 0) {
+      var h1 = document.querySelector('h1');
+      if (h1) {
+        if (!h1.id) h1.id = 'sb-sec-top';
+        headings = [h1];
+      }
+    }
+    var usedIds = {};
+    headings.forEach(function(h, idx){
+      var target = h.closest('section[id]') || h;
+      if (target !== h && usedIds[target.id]) {
+        target = h;
+      }
+      if (!target.id) {
+        h.id = 'sb-sec-' + (idx + 1);
+        target = h;
+      }
+      usedIds[target.id] = true;
+      var clone = h.cloneNode(true);
+      clone.querySelectorAll('small, .qcount').forEach(function(n){ n.remove(); });
+      var label = clone.textContent.replace(/\s+/g, ' ').trim();
+      if (!label) return;
+      var a = document.createElement('a');
+      a.href = '#' + target.id;
+      a.innerHTML = '<span class="sb-dot"></span><span></span>';
+      a.querySelector('span:last-child').textContent = label;
+      a.addEventListener('click', function(ev){
+        ev.preventDefault();
+        var el = document.getElementById(target.id);
+        if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        setActive(idx);
+        if (mq.matches) body.classList.remove('sb-mobile-open');
+      });
+      tocEl.appendChild(a);
+      items.push({el: target, link: a});
+    });
+
+    function setActive(activeIdx){
+      items.forEach(function(it, i){
+        it.link.classList.toggle('active', i === activeIdx);
+      });
+    }
+    if (items.length > 0) setActive(0);
+
+    var ticking = false;
+    function updateOnScroll(){
+      ticking = false;
+      if (!items.length) return;
+      var y = window.scrollY + 120;
+      var cur = 0;
+      for (var i = 0; i < items.length; i++) {
+        var top = items[i].el.getBoundingClientRect().top + window.scrollY;
+        if (top <= y) cur = i;
+      }
+      setActive(cur);
+    }
+    window.addEventListener('scroll', function(){
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateOnScroll);
+      }
+    }, {passive: true});
+  }
+})();
+</script>
+
+</body>
+</html>

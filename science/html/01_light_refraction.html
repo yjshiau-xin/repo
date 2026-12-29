@@ -1,0 +1,1631 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光的偏折、折射與能量分配｜兒童科學教室</title>
+<style>
+:root {
+  --bg: #f5f8ff;
+  --panel: rgba(255, 255, 255, .95);
+  --line: rgba(15, 23, 42, .12);
+  --ink: #1e293b;
+  --muted: #475569;
+  --sun: #b45309;
+  --ok: #15803d;
+  --no: #be123c;
+  --cyan: #0369a1;
+  --ray-in: #38bdf8;
+  --ray-ref: #fbbf24;
+  --ray-trn: #34d399;
+  --radius: 20px;
+  --sb-w: 264px;
+}
+body.theme-dark {
+  --bg: #0a0f24;
+  --panel: rgba(22, 31, 70, .78);
+  --line: rgba(160, 180, 255, .18);
+  --ink: #f2f4ff;
+  --muted: #aab3dc;
+  --sun: #ffd166;
+  --ok: #6ee7b7;
+  --no: #ff9ec4;
+  --cyan: #8fe3f5;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink);
+  font-size: 17px; line-height: 1.75; overflow-x: hidden;
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, #e0ecff 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 25%, #e8f4ff 0%, transparent 55%),
+    var(--bg);
+}
+body.theme-dark {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, #26336f 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 25%, #1a2355 0%, transparent 55%),
+    var(--bg);
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: 0;
+  background-image:
+    radial-gradient(1.2px 1.2px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 140px 80px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 210px 190px, #ffeebb, transparent),
+    radial-gradient(1px 1px at 60px 220px, #fff, transparent),
+    radial-gradient(1px 1px at 180px 20px, #cfe3ff, transparent);
+  background-size: 260px 260px;
+}
+body.theme-dark::before { opacity: .55; }
+
+/* === 左側可收合導覽側欄 === */
+body { padding-left: var(--sb-w); transition: padding-left .22s ease; }
+body.sb-collapsed { padding-left: 0; }
+.sb-aside {
+  position: fixed; top: 0; left: 0; bottom: 0; width: var(--sb-w); z-index: 50;
+  display: flex; flex-direction: column;
+  background: rgba(255, 255, 255, .96); backdrop-filter: blur(12px);
+  border-right: 1px solid var(--line);
+  box-shadow: 2px 0 18px rgba(15, 23, 42, .05);
+  overflow-y: auto; overscroll-behavior: contain;
+  transition: transform .22s ease;
+  scrollbar-width: thin; scrollbar-color: rgba(15,23,42,.2) transparent;
+}
+body.theme-dark .sb-aside {
+  background: rgba(10, 15, 36, .95); box-shadow: none;
+  scrollbar-color: rgba(160,180,255,.25) transparent;
+}
+.sb-aside::-webkit-scrollbar { width: 6px; }
+.sb-aside::-webkit-scrollbar-thumb { background: rgba(15,23,42,.18); border-radius: 999px; }
+body.theme-dark .sb-aside::-webkit-scrollbar-thumb { background: rgba(160,180,255,.22); }
+body.sb-collapsed .sb-aside { transform: translateX(-100%); }
+.sb-brand {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 16px 14px; border-bottom: 1px solid var(--line);
+  text-decoration: none; color: var(--ink);
+}
+.sb-logo {
+  width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; font-size: 22px;
+  background: linear-gradient(135deg, #e0ecff, #dbeafe);
+  border: 1px solid rgba(3, 105, 161, .28);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, .08);
+}
+body.theme-dark .sb-logo {
+  background: linear-gradient(135deg, #2a3b82, #151e48);
+  border: 1px solid rgba(255, 209, 102, .35);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+}
+.sb-brand-txt { min-width: 0; }
+.sb-brand-title { font-size: 16px; font-weight: 800; line-height: 1.25; color: var(--ink); }
+.sb-brand-sub { font-size: 12px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+.sb-tools { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.sb-toggle {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 13px; border-radius: 12px; cursor: pointer; font: inherit; font-size: 13.5px;
+  background: rgba(15,23,42,.04); border: 1px solid var(--line); color: var(--ink);
+  transition: background .15s, border-color .15s;
+}
+.sb-toggle:hover { background: rgba(15,23,42,.08); border-color: rgba(3,105,161,.45); }
+body.theme-dark .sb-toggle { background: rgba(255,255,255,.05); }
+body.theme-dark .sb-toggle:hover { background: rgba(255,255,255,.1); border-color: rgba(255,209,102,.45); }
+.sb-toggle .sb-t-left { display: flex; align-items: center; gap: 7px; font-weight: 700; }
+.sb-toggle .sb-t-right { font-size: 12px; color: var(--muted); }
+.sb-sec { padding: 12px 12px 14px; border-bottom: 1px solid var(--line); }
+.sb-sec:last-child { border-bottom: none; }
+.sb-sec-title { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--muted); padding: 0 6px 8px; }
+.sb-toc, .sb-series { display: flex; flex-direction: column; gap: 3px; }
+.sb-toc a {
+  display: flex; align-items: flex-start; gap: 9px;
+  padding: 7px 10px; border-radius: 11px; border: 1px solid transparent;
+  text-decoration: none; color: #334155; font-size: 13.5px; line-height: 1.45;
+  transition: background .14s, border-color .14s, color .14s;
+}
+.sb-toc a:hover { background: rgba(15,23,42,.05); color: var(--ink); }
+.sb-toc a .sb-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; margin-top: 6px; background: rgba(71,85,105,.45); }
+.sb-toc a.active { background: rgba(245,158,11,.14); border-color: rgba(180,83,9,.35); color: var(--sun); font-weight: 700; }
+.sb-toc a.active .sb-dot { background: var(--sun); }
+body.theme-dark .sb-toc a { color: #cfd6f8; }
+body.theme-dark .sb-toc a:hover { background: rgba(255,255,255,.06); color: var(--ink); }
+body.theme-dark .sb-toc a .sb-dot { background: rgba(170,179,220,.45); }
+body.theme-dark .sb-toc a.active { background: rgba(255,209,102,.13); border-color: rgba(255,209,102,.42); color: var(--sun); }
+.sb-series a {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 11px; border: 1px solid transparent;
+  text-decoration: none; color: #1e293b; font-size: 14px; line-height: 1.4;
+}
+.sb-series a:hover { background: rgba(15,23,42,.05); color: var(--ink); }
+.sb-series a .sb-num { font-size: 11.5px; color: var(--muted); min-width: 22px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sb-series a[aria-current="page"] { background: rgba(2,132,199,.12); border-color: rgba(3,105,161,.35); color: #0369a1; font-weight: 700; }
+.sb-series a[aria-current="page"] .sb-num { color: #0369a1; }
+body.theme-dark .sb-series a { color: #dce2ff; }
+body.theme-dark .sb-series a:hover { background: rgba(255,255,255,.06); color: var(--ink); }
+body.theme-dark .sb-series a[aria-current="page"] { background: rgba(124,200,255,.14); border-color: rgba(124,200,255,.45); color: #9cd6ff; }
+body.theme-dark .sb-series a[aria-current="page"] .sb-num { color: #9cd6ff; }
+.sb-open, .theme-fab {
+  position: fixed; top: 12px; z-index: 60;
+  align-items: center; gap: 7px;
+  padding: 7px 13px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 700;
+  background: rgba(255,255,255,.94); color: var(--ink);
+  border: 1px solid rgba(15,23,42,.18); backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(15,23,42,.12);
+  transition: background .15s, border-color .15s;
+}
+.sb-open { left: 12px; display: none; }
+.theme-fab { right: 12px; display: inline-flex; }
+.sb-open:hover, .theme-fab:hover { background: #ffffff; border-color: var(--sun); }
+body.theme-dark .sb-open, body.theme-dark .theme-fab {
+  background: rgba(15,22,52,.92); color: var(--ink);
+  border-color: rgba(255,209,102,.45);
+  box-shadow: 0 4px 16px rgba(0,0,0,.45);
+}
+body.theme-dark .sb-open:hover, body.theme-dark .theme-fab:hover { background: rgba(28,39,88,.96); border-color: var(--sun); }
+body.sb-collapsed .sb-open { display: inline-flex; }
+body.sb-collapsed .wrap { padding-top: 46px; }
+.sb-backdrop { display: none; position: fixed; inset: 0; z-index: 45; background: rgba(15,23,42,.35); backdrop-filter: blur(2px); }
+body.theme-dark .sb-backdrop { background: rgba(4,7,20,.62); }
+@media (max-width: 980px) {
+  body, body.sb-collapsed { padding-left: 0; }
+  .sb-aside { transform: translateX(-100%); }
+  body.sb-mobile-open .sb-aside { transform: translateX(0); }
+  body.sb-mobile-open .sb-backdrop { display: block; }
+  .sb-open { display: inline-flex; }
+  body.sb-mobile-open .sb-open { display: none; }
+  .wrap { padding-top: 52px; }
+}
+
+/* === 內容版面 === */
+.wrap { max-width: 1280px; margin: 0 auto; padding: 12px 20px 44px; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 700; color: var(--cyan);
+  background: rgba(3,105,161,.09); border: 1px solid rgba(3,105,161,.28);
+  padding: 3px 11px; border-radius: 999px; margin-top: 4px;
+}
+body.theme-dark .hero-tag { background: rgba(143,227,245,.12); border-color: rgba(143,227,245,.32); }
+h1 { font-size: 33px; margin: 8px 0 6px; line-height: 1.3; }
+h1 span { color: var(--sun); }
+.lead-txt { color: var(--muted); margin: 0 0 12px; max-width: 780px; }
+h2 { font-size: 23px; margin: 0 0 10px; line-height: 1.4; }
+h3 { font-size: 18px; margin: 4px 0 6px; color: var(--sun); }
+em, strong { font-style: normal; color: var(--sun); font-weight: 700; }
+p { margin: 0 0 10px; }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-top: 18px; box-shadow: 0 4px 20px rgba(15,23,42,.05); }
+body.theme-dark .panel { box-shadow: none; }
+.two { display: grid; grid-template-columns: minmax(0, 680px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.two > div { min-width: 0; }
+.fig { background: #03050d; border: 1px solid rgba(15,23,42,.22); border-radius: 16px; padding: 10px; box-shadow: 0 6px 20px rgba(15,23,42,.14); }
+body.theme-dark .fig { border-color: var(--line); box-shadow: none; }
+canvas { display: block; width: 100%; height: auto; border-radius: 10px; touch-action: manipulation; }
+
+.btn { background: rgba(15,23,42,.05); border: 1px solid var(--line); color: var(--ink); border-radius: 12px; padding: 6px 13px; font: inherit; font-size: 14.5px; cursor: pointer; transition: background .14s, border-color .14s; }
+.btn:hover { background: rgba(15,23,42,.1); }
+.btn.primary { background: var(--sun); color: #ffffff; border-color: transparent; font-weight: 700; }
+.btn.on { border-color: var(--sun); background: rgba(180,83,9,.12); color: var(--sun); font-weight: 700; }
+body.theme-dark .btn { background: rgba(255,255,255,.08); }
+body.theme-dark .btn:hover { background: rgba(255,255,255,.15); }
+body.theme-dark .btn.primary { color: #1d1a0b; }
+body.theme-dark .btn.on { background: rgba(255,209,102,.2); }
+select.ctrl-sel {
+  background: #ffffff; color: var(--ink); border: 1px solid rgba(15,23,42,.22);
+  border-radius: 10px; padding: 5px 10px; font: inherit; font-size: 14.5px; cursor: pointer;
+}
+body.theme-dark select.ctrl-sel { background: rgba(12, 18, 44, .95); border-color: var(--line); }
+input[type=range] { accent-color: var(--sun); cursor: pointer; }
+
+.seg-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; justify-content: space-between; }
+.seg-bar h2 { margin: 0; }
+.seg-group { display: inline-flex; background: rgba(15,23,42,.05); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.seg-group button { border: 0; background: transparent; color: var(--muted); padding: 5px 12px; border-radius: 999px; font: inherit; font-size: 13.5px; cursor: pointer; }
+.seg-group button.on { background: var(--sun); color: #ffffff; font-weight: 700; }
+body.theme-dark .seg-group { background: rgba(255,255,255,.06); }
+body.theme-dark .seg-group button.on { color: #1d1a0b; }
+
+.row { display: flex; gap: 10px 14px; flex-wrap: wrap; margin-top: 10px; align-items: center; font-size: 14.5px; color: var(--muted); }
+.row label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.ctrl-box { background: rgba(15,23,42,.03); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin-top: 10px; }
+body.theme-dark .ctrl-box { background: rgba(255,255,255,.04); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; margin-top: 10px; }
+.stat { background: rgba(15,23,42,.035); border: 1px solid var(--line); border-radius: 12px; padding: 7px 12px; }
+.stat .k { font-size: 12.5px; color: var(--muted); }
+.stat .v { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat.alert { background: rgba(190,18,60,.09); border-color: rgba(190,18,60,.35); }
+.stat.alert .v { color: var(--no); }
+body.theme-dark .stat { background: rgba(255,255,255,.06); }
+body.theme-dark .stat.alert { background: rgba(255,158,196,.14); border-color: rgba(255,158,196,.48); }
+
+.card { background: rgba(15,23,42,.025); border: 1px solid var(--line); border-radius: 16px; padding: 13px 15px; }
+body.theme-dark .card { background: rgba(255,255,255,.05); }
+.card p { margin: 0; }
+.card p + p { margin-top: 8px; }
+.card + .card { margin-top: 10px; }
+.fun { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+.fun .card + .card { margin-top: 0; }
+.note { border-left: 3px solid var(--sun); padding: 5px 0 5px 14px; color: var(--muted); margin: 12px 0 4px; font-size: 15.5px; }
+.cap { color: var(--muted); font-size: 13.5px; margin: 6px 2px 0; }
+
+/* 六大機制卡片 */
+.mech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
+.mech-card {
+  background: rgba(15,23,42,.025); border: 1px solid var(--line);
+  border-radius: 16px; padding: 14px 15px; display: flex; flex-direction: column; gap: 6px;
+}
+body.theme-dark .mech-card { background: rgba(255,255,255,.05); }
+.mech-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mech-title { font-size: 17px; font-weight: 800; color: var(--sun); }
+.mech-badge {
+  font-size: 11.5px; padding: 2px 8px; border-radius: 999px;
+  background: rgba(3,105,161,.09); color: var(--cyan); border: 1px solid rgba(3,105,161,.28);
+  white-space: nowrap;
+}
+body.theme-dark .mech-badge { background: rgba(143,227,245,.14); border-color: rgba(143,227,245,.3); }
+.mech-ex { font-size: 14px; color: #334155; background: rgba(15,23,42,.045); border-radius: 10px; padding: 6px 10px; margin-top: auto; }
+body.theme-dark .mech-ex { color: #dbe2ff; background: rgba(255,255,255,.04); }
+
+/* 能量條與圖例 */
+.energy-bar-wrap { margin-top: 10px; }
+.energy-bar-labels { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 5px; gap: 8px; flex-wrap: wrap; }
+.energy-bar {
+  height: 22px; border-radius: 999px; overflow: hidden; display: flex;
+  background: rgba(15,23,42,.08); border: 1px solid var(--line);
+}
+body.theme-dark .energy-bar { background: rgba(255,255,255,.08); }
+.energy-r { background: linear-gradient(90deg, #f59e0b, #fbbf24); transition: width .12s ease; }
+.energy-t { background: linear-gradient(90deg, #10b981, #34d399); transition: width .12s ease; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lg-line { width: 20px; height: 3px; border-radius: 2px; display: inline-block; }
+.lg-dash { width: 20px; height: 0; border-top: 2.5px dashed #38bdf8; display: inline-block; }
+.lg-dot { width: 20px; height: 0; border-top: 2.5px dotted #ff9ec4; display: inline-block; }
+
+/* 表格 */
+.tbl-wrap { overflow-x: auto; margin-top: 12px; }
+table.sci-tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 480px; }
+table.sci-tbl th, table.sci-tbl td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+table.sci-tbl th { color: var(--sun); font-weight: 700; background: rgba(15,23,42,.04); }
+body.theme-dark table.sci-tbl th { background: rgba(255,255,255,.04); }
+table.sci-tbl td.num, table.sci-tbl th.num { text-align: center; font-variant-numeric: tabular-nums; }
+
+/* 國中進階公式標籤 */
+.formula-box {
+  background: rgba(3,105,161,.07); border: 1px solid rgba(3,105,161,.24);
+  border-radius: 12px; padding: 8px 12px; font-size: 14.5px; color: #0f172a; margin-top: 8px;
+}
+body.theme-dark .formula-box { background: rgba(143,227,245,.08); border-color: rgba(143,227,245,.28); color: #e2f5ff; }
+.formula-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--sun); font-weight: 700; background: rgba(15,23,42,.08); padding: 1px 6px; border-radius: 6px;
+}
+body.theme-dark .formula-box code { background: rgba(0,0,0,.28); }
+
+/* 測驗區 */
+.quiz-q { background: rgba(15,23,42,.03); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+body.theme-dark .quiz-q { background: rgba(255,255,255,.04); }
+.quiz-q + .quiz-q { margin-top: 12px; }
+.quiz-title { font-weight: 700; margin-bottom: 10px; color: var(--ink); }
+.quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+.quiz-opt {
+  text-align: left; background: #ffffff; border: 1px solid var(--line);
+  color: var(--ink); border-radius: 12px; padding: 8px 12px; font: inherit; font-size: 14.5px; cursor: pointer;
+  transition: background .14s, border-color .14s;
+}
+.quiz-opt:hover { background: rgba(15,23,42,.05); }
+.quiz-opt.ok { background: rgba(21,128,61,.12); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+.quiz-opt.no { background: rgba(190,18,60,.1); border-color: var(--no); color: var(--no); }
+body.theme-dark .quiz-opt { background: rgba(255,255,255,.06); }
+body.theme-dark .quiz-opt:hover { background: rgba(255,255,255,.12); }
+body.theme-dark .quiz-opt.ok { background: rgba(110,231,183,.18); }
+body.theme-dark .quiz-opt.no { background: rgba(255,158,196,.18); }
+.quiz-fb { margin-top: 8px; font-size: 14px; color: var(--muted); display: none; }
+.quiz-fb.show { display: block; }
+
+footer { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 24px; }
+@media (max-width: 1040px) { .two { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { h1 { font-size: 27px; } .wrap { padding: 10px 12px 30px; } .panel { padding: 14px 12px; } }
+</style>
+</head>
+<body>
+<script>try{if(localStorage.getItem('science_theme_v1')==='dark')document.body.classList.add('theme-dark');}catch(e){}</script>
+
+<button type="button" class="sb-open" id="sbOpenBtn" aria-label="展開側欄">☰ 選單</button>
+<button type="button" class="theme-fab" id="themeFabBtn" aria-label="切換桌布主題">🌙 切換黑桌布</button>
+<div class="sb-backdrop" id="sbBackdrop"></div>
+<aside class="sb-aside" id="sbAside" aria-label="課程導覽側欄">
+  <a class="sb-brand" href="../index.html">
+    <div class="sb-logo">🔬</div>
+    <div class="sb-brand-txt">
+      <div class="sb-brand-title">兒童科學教室</div>
+      <div class="sb-brand-sub">動手玩科學・互動圖解</div>
+    </div>
+  </a>
+  <div class="sb-tools">
+    <button type="button" class="sb-toggle" id="sbCloseBtn">
+      <span class="sb-t-left">◧ 收合側欄</span>
+      <span class="sb-t-right">全寬畫布</span>
+    </button>
+    <button type="button" class="sb-toggle" id="themeToggleBtn">
+      <span class="sb-t-left" id="themeToggleTxt">🌙 切換黑桌布</span>
+      <span class="sb-t-right" id="themeToggleHint">目前白桌布</span>
+    </button>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-sec-title">本章節導覽</div>
+    <nav class="sb-toc" id="sbToc" aria-label="本章節導覽"></nav>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-sec-title">系列選單</div>
+    <nav class="sb-series" aria-label="系列選單">
+      <a href="../index.html"><span>🏠 首頁</span></a>
+      <a href="01_light_refraction.html" aria-current="page"><span class="sb-num">01</span><span>🔦 光的偏折與折射</span></a>
+      <a href="02_battery_circuits.html"><span class="sb-num">02</span><span>⚡ 電池與燈泡的串聯並聯</span></a>
+      <a href="03_radiation_map.html"><span class="sb-num">03</span><span>☢️ 輻射到底可不可怕？</span></a>
+    </nav>
+  </div>
+</aside>
+
+<div class="wrap">
+  <header>
+    <div class="hero-tag">國小高年級 ～ 國中適用・光學互動實驗室</div>
+    <h1>光為什麼會轉彎？<span>偏折、折射與反射</span></h1>
+    <p class="lead-txt">光在空無一物的宇宙裡只會走直線，但只要遇到水、玻璃、空氣微粒，甚至大黑洞，它就會像溜直排輪或打水漂一樣改變方向！一起動手拉拉看雷射筆，觀察光線怎麼轉彎、能量怎麼分配。</p>
+  </header>
+
+  <!-- 1. 六大機制總覽 -->
+  <section class="panel" id="sec-overview">
+    <h2>1. 光會轉彎嗎？認識六種光的偏折</h2>
+    <p>日常生活中有很多「光被拐彎」的現象，背後的物理原因主要有這 6 種：</p>
+    <div class="mech-grid">
+      <article class="mech-card">
+        <div class="mech-head">
+          <div class="mech-title">① 折射 (Refraction)</div>
+          <span class="mech-badge">速度改變</span>
+        </div>
+        <p>光從一種透明材料跑進另一種材料時，因為行進速度變快或變慢，在交界面發生轉彎。</p>
+        <div class="mech-ex">🥤 生活例子：插在水杯裡的吸管看起來「斷成兩截」、眼鏡片聚焦。</div>
+      </article>
+      <article class="mech-card">
+        <div class="mech-head">
+          <div class="mech-title">② 反射與全反射</div>
+          <span class="mech-badge">反彈折返</span>
+        </div>
+        <p>光碰到表面彈回來就是反射；如果從慢介質（水、玻璃）斜射向快介質（空氣）且角度夠大，會 <strong>100% 全部彈回</strong>，叫做「全反射」。</p>
+        <div class="mech-ex">💎 生活例子：湖面倒影、光纖網路傳訊、鑽石閃閃發亮的火彩。</div>
+      </article>
+      <article class="mech-card">
+        <div class="mech-head">
+          <div class="mech-title">③ 漸變折射</div>
+          <span class="mech-badge">平滑彎曲</span>
+        </div>
+        <p>當空氣溫度上冷下熱、密度慢慢改變時，光的折射率也跟著連續變化，走出一道彎彎的弧線。</p>
+        <div class="mech-ex">🏜️ 生活例子：夏天柏油路遠方看起來像有一灘積水（下蜃景／海市蜃樓）。</div>
+      </article>
+      <article class="mech-card">
+        <div class="mech-head">
+          <div class="mech-title">④ 繞射 (Diffraction)</div>
+          <span class="mech-badge">繞過小縫</span>
+        </div>
+        <p>光其實也是一種波！當它遇到非常細小的縫隙或微小溝槽時，波會向四面八方擴散繞過去。</p>
+        <div class="mech-ex">💿 生活例子：陽光照射光碟片（CD/DVD）背面出現漂亮的彩虹條紋。</div>
+      </article>
+      <article class="mech-card">
+        <div class="mech-head">
+          <div class="mech-title">⑤ 散射 (Scattering)</div>
+          <span class="mech-badge">撞擊彈開</span>
+        </div>
+        <p>光撞到空氣分子、水滴或灰塵時，像彈珠一樣向四面八方亂彈。藍光特別容易被空氣分子彈開！</p>
+        <div class="mech-ex">🌅 生活例子：白天的天空是藍色的、夕陽變成橘紅色、霧裡看車燈光柱。</div>
+      </article>
+      <article class="mech-card">
+        <div class="mech-head">
+          <div class="mech-title">⑥ 重力偏折</div>
+          <span class="mech-badge">時空彎曲</span>
+        </div>
+        <p>像太陽或黑洞這樣超重的天體，會把周圍的空間壓凹，經過旁邊的星光只能沿著彎曲空間前進。</p>
+        <div class="mech-ex">🔭 宇宙例子：愛因斯坦環、1919 年日全蝕時發現恆星位置偏移。</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. 折射、法線與全反射模擬器 -->
+  <section class="panel" id="sec-snell">
+    <div class="seg-bar">
+      <h2>2. 動手玩雷射：折射、法線與全反射模擬器</h2>
+      <div class="seg-group" id="snellPresets" role="group" aria-label="快速情境切換">
+        <button type="button" class="on" data-n1="1.00" data-n2="1.33" data-deg="45">空氣 → 水</button>
+        <button type="button" data-n1="1.00" data-n2="1.50" data-deg="45">空氣 → 玻璃</button>
+        <button type="button" data-n1="1.33" data-n2="1.00" data-deg="55">水 → 空氣 (全反射)</button>
+        <button type="button" data-n1="1.00" data-n2="2.42" data-deg="45">空氣 → 鑽石</button>
+        <button type="button" data-n1="2.42" data-n2="1.00" data-deg="35">鑽石 → 空氣</button>
+      </div>
+    </div>
+
+    <div class="two">
+      <div>
+        <div class="fig">
+          <canvas id="cvSnell" width="680" height="440" aria-label="光線折射與全反射互動畫布"></canvas>
+          <p class="cap">💡 提示：直接用滑鼠或手指在畫布上方拖曳雷射筆，或拉動下方滑桿改變入射角！</p>
+        </div>
+
+        <div class="ctrl-box">
+          <div class="row" style="margin-top:0">
+            <label style="flex:1;min-width:220px">
+              <span>入射角 θ₁：<strong id="degVal">45°</strong></span>
+              <input type="range" id="rngDeg" min="0" max="89" step="1" value="45" style="flex:1">
+            </label>
+          </div>
+          <div class="row">
+            <label>上方介質 (n₁)：
+              <select class="ctrl-sel" id="selN1">
+                <option value="1.00" selected>空氣 (n=1.00)</option>
+                <option value="1.33">水 (n=1.33)</option>
+                <option value="1.50">玻璃 (n=1.50)</option>
+                <option value="2.42">鑽石 (n=2.42)</option>
+              </select>
+            </label>
+            <label>下方介質 (n₂)：
+              <select class="ctrl-sel" id="selN2">
+                <option value="1.00">空氣 (n=1.00)</option>
+                <option value="1.33" selected>水 (n=1.33)</option>
+                <option value="1.50">玻璃 (n=1.50)</option>
+                <option value="2.42">鑽石 (n=2.42)</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label><input type="checkbox" id="chkNormal" checked> 顯示法線（90° 基準線）</label>
+            <label><input type="checkbox" id="chkWave" checked> 顯示動態波前（看速度差）</label>
+            <label><input type="checkbox" id="chkAlpha" checked> 光線亮度隨反射/穿透比例變化</label>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="stats">
+          <div class="stat"><div class="k">入射角 θ₁</div><div class="v" id="stTheta1" style="color:var(--ray-in)">45.0°</div></div>
+          <div class="stat"><div class="k">反射角 θᵣ</div><div class="v" id="stThetar" style="color:var(--ray-ref)">45.0°</div></div>
+          <div class="stat" id="stTheta2Box"><div class="k">折射角 θ₂</div><div class="v" id="stTheta2" style="color:var(--ray-trn)">32.1°</div></div>
+          <div class="stat"><div class="k">上方光速 v₁</div><div class="v" id="stV1">30.0 萬 km/s</div></div>
+          <div class="stat"><div class="k">下方光速 v₂</div><div class="v" id="stV2">22.6 萬 km/s</div></div>
+        </div>
+
+        <div class="card" style="margin-top:12px" id="snellExplain">
+          <h3>目前發生了什麼事？</h3>
+          <p id="snellExplainTxt">光從較快的「空氣」進入較慢的「水」，波前先碰到水面那一側速度變慢，所以整束光線<strong>偏向法線</strong>轉彎了！</p>
+        </div>
+
+        <div class="card">
+          <h3>什麼是「法線」？為什麼不是水平線？</h3>
+          <p><strong>法線</strong>是一條假想的基準線，它永遠和兩種材料的交界面<strong>垂直成 90°</strong>。測量入射角、反射角、折射角時，一律量「光線和法線之間」的夾角。</p>
+          <p>把光想像成一排手牽手前進的直排輪隊伍：斜斜滑進草地時，先踩到草地的右腳變慢，左腳還在平滑地面衝得快，隊伍自然就會往草地（法線）那一側轉彎！</p>
+        </div>
+
+        <div class="formula-box">
+          <strong>國中進階小公式（斯涅爾定律）：</strong>
+          <code>n₁ · sin θ₁ = n₂ · sin θ₂</code>
+          <div style="margin-top:4px;font-size:13.5px;color:var(--muted)">折射率 <code>n = c / v</code> 代表真空光速與介質光速的比值。<code>n</code> 越大，光在裡面走得越慢。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 反射率與穿透率實驗 -->
+  <section class="panel" id="sec-fresnel">
+    <div class="seg-bar">
+      <h2>3. 光的能量去哪了？反射率與穿透率實驗</h2>
+    </div>
+    <div class="two">
+      <div>
+        <div class="fig">
+          <canvas id="cvFresnel" width="680" height="360" aria-label="菲涅耳反射率與入射角關係曲線圖"></canvas>
+          <div class="legend">
+            <span><i class="lg-line" style="background:var(--sun)"></i> 自然光平均反射率 R</span>
+            <span><i class="lg-dash"></i> s 偏振光 Rₛ</span>
+            <span><i class="lg-dot"></i> p 偏振光 Rₚ（含布魯斯特角 θ_B）</span>
+          </div>
+        </div>
+
+        <div class="energy-bar-wrap">
+          <div class="energy-bar-labels">
+            <span style="color:var(--ray-ref)">反射回去的能量 R：<strong id="lblR">2.8%</strong></span>
+            <span style="color:var(--ray-trn)">穿過去的折射能量 T：<strong id="lblT">97.2%</strong></span>
+          </div>
+          <div class="energy-bar" aria-label="反射率與穿透率能量條">
+            <div class="energy-r" id="barR" style="width:2.8%"></div>
+            <div class="energy-t" id="barT" style="width:97.2%"></div>
+          </div>
+          <p class="cap">能量守恆：<code>R + T = 100%</code>，上面調整的角度與介質會同步連動到這張圖！</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3>為什麼斜斜看水面反光特別強？</h3>
+          <p>低頭直直看清澈的池水（入射角接近 0°）時，只有約 <strong>2%</strong> 的光會反射，所以我們能看清水底的魚。</p>
+          <p>但是當光「貼著水面斜斜擦過去」（入射角很大，像在<strong>打水漂</strong>）時，光很難鑽進水裡，絕大部分能量會直接彈開，反射率急速衝向 <strong>100%</strong>！這就是夕陽時湖面會像鏡子一樣刺眼的原因。</p>
+        </div>
+
+        <div class="card">
+          <h3>偏光太陽眼鏡的秘密（布魯斯特角 θ_B）</h3>
+          <p>仔細看粉色點線 <strong>Rₚ</strong>：在某個特定角度，有一半方向的振動光會「完全不反射（0%）」！釣魚或開車用的<strong>偏光太陽眼鏡</strong>，就是專門濾掉水平反射刺眼光的法寶。</p>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="sci-tbl" aria-label="垂直入射時的反射率與穿透率比較表">
+            <thead>
+              <tr>
+                <th>空氣 (n=1.00) 射入材料</th>
+                <th class="num">折射率 n</th>
+                <th class="num">反射率 R (0°)</th>
+                <th class="num">穿透率 T (0°)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>💧 水</td><td class="num">1.33</td><td class="num">約 2.0%</td><td class="num">約 98.0%</td></tr>
+              <tr><td>🪟 一般玻璃（單面）</td><td class="num">1.50</td><td class="num">約 4.0%</td><td class="num">約 96.0%</td></tr>
+              <tr><td>👓 高折射率眼鏡鏡片</td><td class="num">1.67</td><td class="num">約 6.3%</td><td class="num">約 93.7%</td></tr>
+              <tr><td>💎 鑽石</td><td class="num">2.42</td><td class="num">約 17.2%</td><td class="num">約 82.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">🪞 小補充：家裡的鏡子背面鍍了鋁或銀金屬，金屬裡的自由電子會把 85%～95% 以上的光直接彈回來，幾乎不讓光穿透。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 重力偏折與愛因斯坦環 -->
+  <section class="panel" id="sec-gravity">
+    <div class="seg-bar">
+      <h2>4. 宇宙級大轉彎：重力偏折與愛因斯坦環</h2>
+      <div class="seg-group" id="gravPresets" role="group" aria-label="選擇天體質量">
+        <button type="button" data-m="0.25">☀️ 太陽</button>
+        <button type="button" data-m="0.52">⚪ 白矮星</button>
+        <button type="button" data-m="0.78">💫 中子星</button>
+        <button type="button" class="on" data-m="1.00">🕳️ 黑洞</button>
+      </div>
+    </div>
+
+    <div class="two">
+      <div>
+        <div class="fig">
+          <canvas id="cvGravity" width="680" height="380" aria-label="重力偏折與愛因斯坦環示意畫布"></canvas>
+        </div>
+        <div class="ctrl-box">
+          <div class="row" style="margin-top:0">
+            <label style="flex:1;min-width:210px">
+              <span>天體質量：<strong id="gravMassLbl">黑洞（超強重力）</strong></span>
+              <input type="range" id="rngMass" min="0.1" max="1.0" step="0.01" value="1.0" style="flex:1">
+            </label>
+          </div>
+          <div class="row">
+            <label style="flex:1;min-width:210px">
+              <span>遠方星星位置偏移：<strong id="gravOffLbl">完全對齊（共線）</strong></span>
+              <input type="range" id="rngOffset" min="-1" max="1" step="0.05" value="0" style="flex:1">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3>沒有「換介質」，光為什麼也會轉彎？</h3>
+          <p>把宇宙空間想像成一張拉緊的彈性布，如果中間放一顆超重的保齡球（像黑洞），布面就會被壓出一個深深的漏斗。</p>
+          <p>遠方星星發出的光雖然一直想走「直覺上最短的路」，但經過凹陷的空間時，路徑只能順著彎曲的格子轉彎，這就是愛因斯坦提出的<strong>重力透鏡效應</strong>！</p>
+        </div>
+
+        <div class="card">
+          <h3>什麼時候會看到「愛因斯坦環」？</h3>
+          <p>當「遠方的發光星系」、「中間的超重天體」和「地球上的我們」剛好排成一條直線時，星光會從天體的上下左右四面八方繞過來，在望遠鏡裡就會看到一圈發光的圓環，叫做<strong>愛因斯坦環</strong>。</p>
+          <p>試著拉動「遠方星星位置偏移」滑桿，看看圓環怎麼變成兩道彎彎的光弧！</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 動動腦小測驗 -->
+  <section class="panel" id="sec-quiz">
+    <h2>5. 動動腦小測驗</h2>
+    <p>玩過上面的實驗室後，來挑戰這 4 個問題看看你答對幾題！</p>
+
+    <div class="quiz-q" data-ans="1">
+      <div class="quiz-title">Q1. 光從「空氣」斜斜射進「水裡」，它的行進方向會怎麼偏折？</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" data-i="0">A. 偏離法線（角度變大）</button>
+        <button type="button" class="quiz-opt" data-i="1">B. 偏向法線（角度變小）</button>
+        <button type="button" class="quiz-opt" data-i="2">C. 完全直線前進不會轉彎</button>
+      </div>
+      <div class="quiz-fb">答對了！光在水裡走得比在空氣中慢，就像直排輪衝進草地一樣，會偏向法線轉彎。</div>
+    </div>
+
+    <div class="quiz-q" data-ans="2">
+      <div class="quiz-title">Q2. 要讓光在交界面發生「100% 全反射」，必須滿足什麼條件？</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" data-i="0">A. 光從空氣射向鑽石，且垂直射入</button>
+        <button type="button" class="quiz-opt" data-i="1">B. 光從空氣射向水，且角度很小</button>
+        <button type="button" class="quiz-opt" data-i="2">C. 光從慢介質（如水或玻璃）射向快介質（如空氣），且入射角大於臨界角</button>
+      </div>
+      <div class="quiz-fb">沒錯！只有從高折射率（慢介質）射向低折射率（快介質），而且角度超過臨界角時，光才會全部彈回來。</div>
+    </div>
+
+    <div class="quiz-q" data-ans="0">
+      <div class="quiz-title">Q3. 為什麼太陽快下山時，湖面看起來會像鏡子一樣超級刺眼？</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" data-i="0">A. 陽光幾乎貼著水面斜斜掠射，入射角很大，反射率衝向 100%</button>
+        <button type="button" class="quiz-opt" data-i="1">B. 傍晚的水變成了金屬鏡子</button>
+        <button type="button" class="quiz-opt" data-i="2">C. 太陽光在空氣裡發生了全反射</button>
+      </div>
+      <div class="quiz-fb">答對了！當入射角越大時，光越難鑽進水裡，絕大部分能量都在表面反射出來了。</div>
+    </div>
+
+    <div class="quiz-q" data-ans="1">
+      <div class="quiz-title">Q4. 光碟片（CD）背面在燈光下出現的彩虹條紋，主要是哪一種偏折現象？</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" data-i="0">A. 重力偏折</button>
+        <button type="button" class="quiz-opt" data-i="1">B. 繞射（光波遇到微小週期溝槽擴散並互相干涉）</button>
+        <button type="button" class="quiz-opt" data-i="2">C. 漸變折射</button>
+      </div>
+      <div class="quiz-fb">太棒了！光碟片表面有一圈圈非常細小的溝槽，不同顏色的光波繞射角度不同，就分出了漂亮的彩虹。</div>
+    </div>
+  </section>
+
+  <footer>兒童科學教室｜光學互動實驗室・單檔離線版</footer>
+</div>
+
+<script>
+// === 左側可收合導覽側欄 ===
+(function(){
+  var STORAGE_KEY = 'science_sb_collapsed_v1';
+  var THEME_KEY = 'science_theme_v1';
+  var body = document.body;
+  var closeBtn = document.getElementById('sbCloseBtn');
+  var openBtn = document.getElementById('sbOpenBtn');
+  var backdrop = document.getElementById('sbBackdrop');
+  var tocEl = document.getElementById('sbToc');
+  var themeBtn = document.getElementById('themeToggleBtn');
+  var themeTxt = document.getElementById('themeToggleTxt');
+  var themeHint = document.getElementById('themeToggleHint');
+  var themeFab = document.getElementById('themeFabBtn');
+  var mq = window.matchMedia('(max-width: 980px)');
+
+  function syncThemeUI(){
+    var isDark = body.classList.contains('theme-dark');
+    var label = isDark ? '☀️ 切換白桌布' : '🌙 切換黑桌布';
+    if (themeTxt) themeTxt.textContent = label;
+    if (themeHint) themeHint.textContent = isDark ? '目前黑桌布' : '目前白桌布';
+    if (themeFab) themeFab.textContent = label;
+  }
+  function toggleTheme(){
+    var isDark = body.classList.toggle('theme-dark');
+    try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch(e){}
+    syncThemeUI();
+  }
+  syncThemeUI();
+  if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+  if (themeFab) themeFab.addEventListener('click', toggleTheme);
+
+  function notifyResize(){
+    setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 240);
+  }
+  try {
+    if (!mq.matches && localStorage.getItem(STORAGE_KEY) === '1') body.classList.add('sb-collapsed');
+  } catch(e){}
+
+  if (closeBtn) closeBtn.addEventListener('click', function(){
+    if (mq.matches) { body.classList.remove('sb-mobile-open'); }
+    else {
+      body.classList.add('sb-collapsed');
+      try { localStorage.setItem(STORAGE_KEY, '1'); } catch(e){}
+      notifyResize();
+    }
+  });
+  if (openBtn) openBtn.addEventListener('click', function(){
+    if (mq.matches) { body.classList.add('sb-mobile-open'); }
+    else {
+      body.classList.remove('sb-collapsed');
+      try { localStorage.setItem(STORAGE_KEY, '0'); } catch(e){}
+      notifyResize();
+    }
+  });
+  if (backdrop) backdrop.addEventListener('click', function(){ body.classList.remove('sb-mobile-open'); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') body.classList.remove('sb-mobile-open'); });
+
+  if (tocEl) {
+    var headings = Array.prototype.slice.call(document.querySelectorAll('h2')).filter(function(h){
+      return !h.closest('a.card') && !h.closest('.sb-aside');
+    });
+    var items = [], usedIds = {};
+    headings.forEach(function(h, idx){
+      var target = h.closest('section[id]') || h;
+      if (target !== h && usedIds[target.id]) target = h;
+      if (!target.id) { h.id = 'sb-sec-' + (idx + 1); target = h; }
+      usedIds[target.id] = true;
+      var label = h.textContent.replace(/\s+/g, ' ').trim();
+      if (!label) return;
+      var a = document.createElement('a');
+      a.href = '#' + target.id;
+      a.innerHTML = '<span class="sb-dot"></span><span></span>';
+      a.querySelector('span:last-child').textContent = label;
+      a.addEventListener('click', function(ev){
+        ev.preventDefault();
+        var el = document.getElementById(target.id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActive(idx);
+        if (mq.matches) body.classList.remove('sb-mobile-open');
+      });
+      tocEl.appendChild(a);
+      items.push({ el: target, link: a });
+    });
+    function setActive(activeIdx){
+      items.forEach(function(it, i){ it.link.classList.toggle('active', i === activeIdx); });
+    }
+    if (items.length) setActive(0);
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(function(){
+          ticking = false;
+          var y = window.scrollY + 120, cur = 0;
+          for (var i = 0; i < items.length; i++) {
+            if (items[i].el.getBoundingClientRect().top + window.scrollY <= y) cur = i;
+          }
+          setActive(cur);
+        });
+      }
+    }, { passive: true });
+  }
+})();
+
+// === 共用 Canvas 繪圖與文字避碰工具 ===
+const FONT = '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
+function fitCanvas(cv) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (!cv._bw) { cv._bw = +cv.getAttribute('width'); cv._bh = +cv.getAttribute('height'); }
+  const w = cv._bw, h = cv._bh;
+  if (cv.width !== w * dpr || cv.height !== h * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+function strokeTxt(ctx, txt, x, y, col, font, align = 'center') {
+  ctx.font = font; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round'; ctx.lineWidth = 3.6;
+  ctx.strokeStyle = 'rgba(3,6,19,0.94)';
+  ctx.strokeText(txt, x, y);
+  ctx.fillStyle = col;
+  ctx.fillText(txt, x, y);
+}
+function boxOverlaps(a, b) {
+  return a.x0 < b.x1 + 3 && a.x1 > b.x0 - 3 && a.y0 < b.y1 + 3 && a.y1 > b.y0 - 3;
+}
+function makeBox(ctx, txt, x, y, font, align) {
+  ctx.font = font;
+  const w = ctx.measureText(txt).width;
+  const m = font.match(/(\d+(?:\.\d+)?)px/);
+  const h = m ? parseFloat(m[1]) : 13;
+  let x0 = x - w / 2;
+  if (align === 'left') x0 = x;
+  else if (align === 'right') x0 = x - w;
+  return { x0, x1: x0 + w, y0: y - h / 2, y1: y + h / 2 };
+}
+function placeLabel(ctx, placed, cw, ch, txt, cands, col, font, align = 'center') {
+  for (let i = 0; i < cands.length; i++) {
+    const c = cands[i];
+    const a = c.align || align;
+    const b = makeBox(ctx, txt, c.x, c.y, font, a);
+    if (b.x0 < 6 || b.x1 > cw - 6 || b.y0 < 6 || b.y1 > ch - 6) continue;
+    let hit = false;
+    for (let j = 0; j < placed.length; j++) {
+      if (boxOverlaps(b, placed[j])) { hit = true; break; }
+    }
+    if (!hit) {
+      strokeTxt(ctx, txt, c.x, c.y, col, font, a);
+      placed.push(b);
+      return true;
+    }
+  }
+  return false;
+}
+
+// === 光學物理核心 ===
+const MEDIA = {
+  '1.00': { name: '空氣', bgTop: 'rgba(18,32,74,0.85)', bgBot: 'rgba(12,24,58,0.85)', waveCol: 'rgba(143,227,245,0.55)' },
+  '1.33': { name: '水',   bgTop: 'rgba(14,76,122,0.55)', bgBot: 'rgba(10,64,108,0.72)', waveCol: 'rgba(56,189,248,0.65)' },
+  '1.50': { name: '玻璃', bgTop: 'rgba(42,88,118,0.52)', bgBot: 'rgba(30,72,102,0.68)', waveCol: 'rgba(110,231,183,0.6)' },
+  '2.42': { name: '鑽石', bgTop: 'rgba(78,66,138,0.50)', bgBot: 'rgba(60,48,118,0.68)', waveCol: 'rgba(216,180,254,0.65)' }
+};
+function mediaName(n) {
+  const k = n.toFixed(2);
+  return MEDIA[k] ? MEDIA[k].name : '介質';
+}
+function calcOptics(n1, n2, deg1) {
+  const rad1 = deg1 * Math.PI / 180;
+  const sin2 = (n1 / n2) * Math.sin(rad1);
+  const tir = sin2 >= 1 - 1e-9;
+  const critRad = n1 > n2 ? Math.asin(n2 / n1) : null;
+  const critDeg = critRad !== null ? critRad * 180 / Math.PI : null;
+  const brewDeg = Math.atan(n2 / n1) * 180 / Math.PI;
+  if (tir) {
+    return { deg1, rad1, tir: true, rad2: null, deg2: null, critDeg, brewDeg, Rs: 1, Rp: 1, R: 1, T: 0 };
+  }
+  const rad2 = Math.asin(Math.max(-1, Math.min(1, sin2)));
+  const deg2 = rad2 * 180 / Math.PI;
+  const c1 = Math.cos(rad1), c2 = Math.cos(rad2);
+  const rs = (n1 * c1 - n2 * c2) / (n1 * c1 + n2 * c2);
+  const rp = (n1 * c2 - n2 * c1) / (n1 * c2 + n2 * c1);
+  const Rs = rs * rs;
+  const Rp = rp * rp;
+  const R = (Rs + Rp) / 2;
+  const T = 1 - R;
+  return { deg1, rad1, tir: false, rad2, deg2, critDeg, brewDeg, Rs, Rp, R, T };
+}
+
+// === 全域互動狀態 ===
+const state = {
+  n1: 1.00,
+  n2: 1.33,
+  deg: 45,
+  showNormal: true,
+  showWave: true,
+  showAlpha: true,
+  wavePhase: 0,
+  mass: 1.00,
+  gravOffset: 0,
+  animOn: true
+};
+
+// DOM 元素
+const cvSnell = document.getElementById('cvSnell');
+const cvFresnel = document.getElementById('cvFresnel');
+const cvGravity = document.getElementById('cvGravity');
+const rngDeg = document.getElementById('rngDeg');
+const degVal = document.getElementById('degVal');
+const selN1 = document.getElementById('selN1');
+const selN2 = document.getElementById('selN2');
+const chkNormal = document.getElementById('chkNormal');
+const chkWave = document.getElementById('chkWave');
+const chkAlpha = document.getElementById('chkAlpha');
+const rngMass = document.getElementById('rngMass');
+const rngOffset = document.getElementById('rngOffset');
+
+function updateUIStats() {
+  const op = calcOptics(state.n1, state.n2, state.deg);
+  degVal.textContent = state.deg + '°';
+  rngDeg.value = state.deg;
+  selN1.value = state.n1.toFixed(2);
+  selN2.value = state.n2.toFixed(2);
+
+  document.getElementById('stTheta1').textContent = op.deg1.toFixed(1) + '°';
+  document.getElementById('stThetar').textContent = op.deg1.toFixed(1) + '°';
+  const t2Box = document.getElementById('stTheta2Box');
+  const t2El = document.getElementById('stTheta2');
+  if (op.tir) {
+    t2Box.classList.add('alert');
+    t2El.textContent = '全反射！';
+  } else {
+    t2Box.classList.remove('alert');
+    t2El.textContent = op.deg2.toFixed(1) + '°';
+  }
+  const v1 = 30.0 / state.n1;
+  const v2 = 30.0 / state.n2;
+  document.getElementById('stV1').textContent = v1.toFixed(1) + ' 萬 km/s';
+  document.getElementById('stV2').textContent = v2.toFixed(1) + ' 萬 km/s';
+
+  const expEl = document.getElementById('snellExplainTxt');
+  const m1 = mediaName(state.n1), m2 = mediaName(state.n2);
+  if (op.tir) {
+    expEl.innerHTML = `⚠️ <strong>全反射發生！</strong>光想從較慢的「${m1}」衝進較快的「${m2}」，但入射角 ${op.deg1.toFixed(0)}° 超過了臨界角 <strong>${op.critDeg.toFixed(1)}°</strong>，光線穿不過去，<strong>100% 全部彈回 ${m1}</strong>！`;
+  } else if (Math.abs(state.n1 - state.n2) < 0.01) {
+    expEl.innerHTML = `上下兩側都是「${m1}」，光速完全一樣，所以光線直接<strong>筆直穿過</strong>不轉彎！`;
+  } else if (state.deg === 0) {
+    expEl.innerHTML = `光線沿著法線<strong>垂直 0° 射入</strong>，波前兩側同時進入「${m2}」，雖然速度改變了，但不會偏折轉彎。`;
+  } else if (state.n2 > state.n1) {
+    expEl.innerHTML = `光從較快的「${m1}」進入較慢的「${m2}」，波前先踏入的那一側變慢，導致整束光線<strong>偏向法線</strong>（折射角 ${op.deg2.toFixed(1)}° &lt; 入射角 ${op.deg1.toFixed(0)}°）。`;
+  } else {
+    const critTip = op.critDeg ? `再把角度拉大到 <strong>${op.critDeg.toFixed(1)}°</strong> 以上就會發生全反射！` : '';
+    expEl.innerHTML = `光從較慢的「${m1}」進入較快的「${m2}」，先穿出的一側加速往前衝，導致光線<strong>偏離法線</strong>（折射角 ${op.deg2.toFixed(1)}° &gt; 入射角 ${op.deg1.toFixed(0)}°）。${critTip}`;
+  }
+
+  // 能量條同步
+  const rPct = (op.R * 100).toFixed(1);
+  const tPct = (op.T * 100).toFixed(1);
+  document.getElementById('lblR').textContent = rPct + '%';
+  document.getElementById('lblT').textContent = tPct + '%';
+  document.getElementById('barR').style.width = rPct + '%';
+  document.getElementById('barT').style.width = tPct + '%';
+
+  // 天體質量標籤
+  const m = state.mass;
+  let mTxt = '太陽（輕微偏折）';
+  if (m >= 0.9) mTxt = '黑洞（超強重力）';
+  else if (m >= 0.65) mTxt = '中子星（極強重力）';
+  else if (m >= 0.4) mTxt = '白矮星（明顯偏折）';
+  document.getElementById('gravMassLbl').textContent = mTxt;
+  const off = state.gravOffset;
+  document.getElementById('gravOffLbl').textContent = Math.abs(off) < 0.03 ? '完全對齊（共線）' : (off > 0 ? `偏上 ${Math.round(off*100)}%` : `偏下 ${Math.round(-off*100)}%`);
+}
+
+// === 繪製模組 A：Snell 模擬器 ===
+function drawWavefronts(ctx, x0, y0, dx, dy, len, n, phase, col, alpha) {
+  // dx, dy 為光線前進的單位向量；波長間距與 1/n 成正比
+  const step = 28 / n;
+  const nx = -dy, ny = dx;
+  const half = 14;
+  ctx.save();
+  ctx.strokeStyle = col;
+  ctx.globalAlpha = alpha;
+  ctx.lineWidth = 1.6;
+  const offset = (phase / n) % step;
+  for (let d = offset; d < len - 6; d += step) {
+    if (d < 8) continue;
+    const px = x0 + dx * d;
+    const py = y0 + dy * d;
+    ctx.beginPath();
+    ctx.moveTo(px - nx * half, py - ny * half);
+    ctx.lineTo(px + nx * half, py + ny * half);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawSnell() {
+  const { ctx, w, h } = fitCanvas(cvSnell);
+  const cx = 340, cy = 220;
+  const op = calcOptics(state.n1, state.n2, state.deg);
+  const m1Info = MEDIA[state.n1.toFixed(2)] || MEDIA['1.00'];
+  const m2Info = MEDIA[state.n2.toFixed(2)] || MEDIA['1.33'];
+  const placed = [];
+
+  // 上下介質背景
+  ctx.fillStyle = m1Info.bgTop;
+  ctx.fillRect(0, 0, w, cy);
+  ctx.fillStyle = m2Info.bgBot;
+  ctx.fillRect(0, cy, w, h - cy);
+
+  // 交界面
+  ctx.strokeStyle = 'rgba(200,220,255,0.55)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, cy);
+  ctx.lineTo(w, cy);
+  ctx.stroke();
+
+  // 介質名稱（左上與左下固定註冊避碰）
+  const fMed = 'bold 14px ' + FONT;
+  const topTxt = `上方介質：${m1Info.name} (n₁=${state.n1.toFixed(2)})`;
+  const botTxt = `下方介質：${m2Info.name} (n₂=${state.n2.toFixed(2)})`;
+  strokeTxt(ctx, topTxt, 14, 22, '#dbeafe', fMed, 'left');
+  placed.push(makeBox(ctx, topTxt, 14, 22, fMed, 'left'));
+  strokeTxt(ctx, botTxt, 14, h - 22, '#d1fae5', fMed, 'left');
+  placed.push(makeBox(ctx, botTxt, 14, h - 22, fMed, 'left'));
+
+  // 法線與 90° 直角記號
+  if (state.showNormal) {
+    ctx.save();
+    ctx.setLineDash([6, 6]);
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(cx, 16);
+    ctx.lineTo(cx, h - 16);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.75)';
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(cx, cy - 12, 12, 12);
+
+    placeLabel(ctx, placed, w, h, '法線 (90°)', [
+      { x: cx + 8, y: 24, align: 'left' },
+      { x: cx - 8, y: 24, align: 'right' }
+    ], '#cbd5e1', 'bold 12.5px ' + FONT);
+  }
+
+  // 光線座標計算
+  const rayLen = 195;
+  const inDx = Math.sin(op.rad1), inDy = Math.cos(op.rad1);
+  const srcX = cx - rayLen * inDx;
+  const srcY = cy - rayLen * inDy;
+
+  const refDx = Math.sin(op.rad1), refDy = -Math.cos(op.rad1);
+  const refEndX = cx + rayLen * refDx;
+  const refEndY = cy + rayLen * refDy;
+
+  // 角度弧線
+  if (state.deg > 2) {
+    ctx.strokeStyle = 'rgba(56,189,248,0.65)';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 42, -Math.PI / 2 - op.rad1, -Math.PI / 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(251,191,36,0.65)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 48, -Math.PI / 2, -Math.PI / 2 + op.rad1);
+    ctx.stroke();
+  }
+
+  // 畫入射光
+  ctx.save();
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 3.4;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(srcX, srcY);
+  ctx.lineTo(cx, cy);
+  ctx.stroke();
+  ctx.restore();
+
+  if (state.showWave) {
+    drawWavefronts(ctx, srcX, srcY, inDx, inDy, rayLen, state.n1, state.wavePhase, '#7dd3fc', 0.72);
+  }
+
+  // 畫雷射筆外殼
+  ctx.save();
+  ctx.translate(srcX, srcY);
+  ctx.rotate(Math.atan2(inDy, inDx));
+  ctx.fillStyle = '#334155';
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(-24, -8, 28, 16, 4);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#38bdf8';
+  ctx.beginPath();
+  ctx.arc(4, 0, 3.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // 畫反射光
+  const refAlpha = state.showAlpha ? Math.max(0.22, Math.min(1, 0.18 + op.R * 0.82)) : 0.9;
+  const refW = state.showAlpha ? Math.max(1.8, 1.5 + op.R * 3.2) : 3.2;
+  ctx.save();
+  ctx.strokeStyle = '#fbbf24';
+  ctx.globalAlpha = refAlpha;
+  ctx.lineWidth = refW;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(refEndX, refEndY);
+  ctx.stroke();
+  ctx.restore();
+
+  if (state.showWave && op.R > 0.04) {
+    drawWavefronts(ctx, cx, cy, refDx, refDy, rayLen, state.n1, state.wavePhase, '#fde68a', refAlpha * 0.7);
+  }
+
+  // 畫折射光（若未發生全反射）
+  if (!op.tir) {
+    const trnDx = Math.sin(op.rad2), trnDy = Math.cos(op.rad2);
+    const trnEndX = cx + rayLen * trnDx;
+    const trnEndY = cy + rayLen * trnDy;
+
+    if (op.deg2 > 2) {
+      ctx.strokeStyle = 'rgba(52,211,153,0.65)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 44, Math.PI / 2 - op.rad2, Math.PI / 2);
+      ctx.stroke();
+    }
+
+    const trnAlpha = state.showAlpha ? Math.max(0.22, Math.min(1, 0.18 + op.T * 0.82)) : 0.95;
+    const trnW = state.showAlpha ? Math.max(1.8, 1.5 + op.T * 3.2) : 3.4;
+    ctx.save();
+    ctx.strokeStyle = '#34d399';
+    ctx.globalAlpha = trnAlpha;
+    ctx.lineWidth = trnW;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(trnEndX, trnEndY);
+    ctx.stroke();
+    ctx.restore();
+
+    if (state.showWave) {
+      drawWavefronts(ctx, cx, cy, trnDx, trnDy, rayLen, state.n2, state.wavePhase, '#6ee7b7', trnAlpha * 0.72);
+    }
+
+    const fLbl = 'bold 13px ' + FONT;
+    const tMidX = cx + 115 * trnDx, tMidY = cy + 115 * trnDy;
+    placeLabel(ctx, placed, w, h, `折射光 ${op.deg2.toFixed(1)}°`, [
+      { x: tMidX + 18, y: tMidY, align: 'left' },
+      { x: tMidX - 18, y: tMidY, align: 'right' },
+      { x: cx + 120, y: cy + 150, align: 'left' },
+      { x: cx + 90, y: h - 42, align: 'left' }
+    ], '#34d399', fLbl);
+  } else {
+    // 全反射醒目提示框
+    const fWarn = 'bold 14px ' + FONT;
+    placeLabel(ctx, placed, w, h, `全反射！臨界角 ${op.critDeg.toFixed(1)}°`, [
+      { x: cx, y: cy + 72, align: 'center' },
+      { x: cx, y: cy + 110, align: 'center' }
+    ], '#ff9ec4', fWarn);
+  }
+
+  // 入射光與反射光標籤（使用避碰清單）
+  const fLbl = 'bold 13px ' + FONT;
+  const inMidX = cx - 115 * inDx, inMidY = cy - 115 * inDy;
+  placeLabel(ctx, placed, w, h, `入射光 ${op.deg1.toFixed(0)}°`, [
+    { x: inMidX - 18, y: inMidY, align: 'right' },
+    { x: inMidX + 18, y: inMidY, align: 'left' },
+    { x: cx - 110, y: 80, align: 'right' },
+    { x: 18, y: 60, align: 'left' }
+  ], '#38bdf8', fLbl);
+
+  const rMidX = cx + 115 * refDx, rMidY = cy + 115 * refDy;
+  placeLabel(ctx, placed, w, h, `反射光 ${op.deg1.toFixed(0)}°`, [
+    { x: rMidX + 18, y: rMidY, align: 'left' },
+    { x: rMidX - 18, y: rMidY, align: 'right' },
+    { x: cx + 110, y: 80, align: 'left' },
+    { x: w - 18, y: 60, align: 'right' }
+  ], '#fbbf24', fLbl);
+}
+
+// === 繪製模組 B：菲涅耳反射率曲線 ===
+function drawFresnel() {
+  const { ctx, w, h } = fitCanvas(cvFresnel);
+  const pad = { l: 56, r: 24, t: 26, b: 52 };
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+  const placed = [];
+
+  ctx.fillStyle = '#050918';
+  ctx.fillRect(0, 0, w, h);
+
+  // 格線與座標軸
+  ctx.strokeStyle = 'rgba(160,180,255,0.14)';
+  ctx.lineWidth = 1;
+  const fAxis = '12px ' + FONT;
+  for (let pct = 0; pct <= 100; pct += 25) {
+    const y = pad.t + ph * (1 - pct / 100);
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+    const txt = pct + '%';
+    strokeTxt(ctx, txt, pad.l - 8, y, '#94a3b8', fAxis, 'right');
+    placed.push(makeBox(ctx, txt, pad.l - 8, y, fAxis, 'right'));
+  }
+  for (let d = 0; d <= 90; d += 15) {
+    const x = pad.l + pw * (d / 90);
+    ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ph); ctx.stroke();
+    const txt = d + '°';
+    strokeTxt(ctx, txt, x, pad.t + ph + 15, '#94a3b8', fAxis, 'center');
+    placed.push(makeBox(ctx, txt, x, pad.t + ph + 15, fAxis, 'center'));
+  }
+  const yTitle = '反射率 R';
+  strokeTxt(ctx, yTitle, pad.l + 4, pad.t - 12, '#cbd5e1', 'bold 12px ' + FONT, 'left');
+  placed.push(makeBox(ctx, yTitle, pad.l + 4, pad.t - 12, 'bold 12px ' + FONT, 'left'));
+
+  const xTitle = '入射角 θ₁';
+  strokeTxt(ctx, xTitle, pad.l + pw / 2, h - 12, '#cbd5e1', 'bold 12px ' + FONT, 'center');
+  placed.push(makeBox(ctx, xTitle, pad.l + pw / 2, h - 12, 'bold 12px ' + FONT, 'center'));
+
+  // 繪製三條曲線
+  function plotCurve(key, col, dash) {
+    ctx.save();
+    ctx.strokeStyle = col;
+    ctx.lineWidth = key === 'R' ? 3 : 2;
+    ctx.setLineDash(dash);
+    ctx.beginPath();
+    for (let d = 0; d <= 90; d += 1) {
+      const op = calcOptics(state.n1, state.n2, Math.min(89.9, d));
+      const x = pad.l + pw * (d / 90);
+      const y = pad.t + ph * (1 - op[key]);
+      if (d === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+  plotCurve('Rs', '#38bdf8', [6, 4]);
+  plotCurve('Rp', '#ff9ec4', [2, 4]);
+  plotCurve('R', '#ffd166', []);
+
+  const curOp = calcOptics(state.n1, state.n2, state.deg);
+
+  // 臨界角線（若 n1 > n2）
+  if (curOp.critDeg !== null) {
+    const cx = pad.l + pw * (curOp.critDeg / 90);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,158,196,0.75)';
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(cx, pad.t); ctx.lineTo(cx, pad.t + ph); ctx.stroke();
+    ctx.restore();
+    placeLabel(ctx, placed, w, h, `臨界角 ${curOp.critDeg.toFixed(1)}°`, [
+      { x: cx - 6, y: pad.t + 16, align: 'right' },
+      { x: cx + 6, y: pad.t + 16, align: 'left' },
+      { x: cx - 6, y: pad.t + 40, align: 'right' }
+    ], '#ff9ec4', 'bold 12px ' + FONT);
+  }
+
+  // 布魯斯特角點（Rp = 0）
+  if (Math.abs(state.n1 - state.n2) > 0.01) {
+    const bx = pad.l + pw * (curOp.brewDeg / 90);
+    const by = pad.t + ph;
+    ctx.fillStyle = '#050918';
+    ctx.strokeStyle = '#ff9ec4';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(bx, by, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    placeLabel(ctx, placed, w, h, `θ_B ${curOp.brewDeg.toFixed(1)}°`, [
+      { x: bx, y: by - 16, align: 'center' },
+      { x: bx - 8, y: by - 16, align: 'right' },
+      { x: bx + 8, y: by - 16, align: 'left' },
+      { x: bx, y: by - 36, align: 'center' }
+    ], '#ff9ec4', 'bold 12px ' + FONT);
+  }
+
+  // 當前角度亮點游標
+  const curX = pad.l + pw * (state.deg / 90);
+  const curY = pad.t + ph * (1 - curOp.R);
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255,209,102,0.45)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(curX, pad.t); ctx.lineTo(curX, pad.t + ph); ctx.stroke();
+  ctx.restore();
+
+  ctx.fillStyle = '#ffd166';
+  ctx.strokeStyle = '#050918';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(curX, curY, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  const curTxt = `${state.deg}°：R=${(curOp.R * 100).toFixed(1)}%`;
+  placeLabel(ctx, placed, w, h, curTxt, [
+    { x: curX + 10, y: curY - 14, align: 'left' },
+    { x: curX - 10, y: curY - 14, align: 'right' },
+    { x: curX + 10, y: curY + 18, align: 'left' },
+    { x: curX - 10, y: curY + 18, align: 'right' },
+    { x: pad.l + 12, y: pad.t + 20, align: 'left' }
+  ], '#ffd166', 'bold 13px ' + FONT);
+}
+
+// === 繪製模組 C：重力偏折與愛因斯坦環 ===
+function drawGravity() {
+  const { ctx, w, h } = fitCanvas(cvGravity);
+  const placed = [];
+  ctx.fillStyle = '#030613';
+  ctx.fillRect(0, 0, w, h);
+
+  // 左側：時空網格與偏折星光
+  const lw = 445;
+  const cx = 230, cy = 192;
+  const mass = state.mass;
+  const offY = state.gravOffset * 60;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, lw, h);
+  ctx.clip();
+
+  // 繪製隨質量凹陷的 2D 時空網格
+  function warp(px, py) {
+    const dx = px - cx, dy = py - cy;
+    const r2 = dx * dx + dy * dy + 720;
+    const pull = (mass * 1650) / r2;
+    return { x: px - dx * pull * 0.42, y: py - dy * pull * 0.42 + mass * 16 * Math.exp(-(dx*dx+dy*dy)/9000) };
+  }
+  ctx.strokeStyle = 'rgba(110,145,255,0.22)';
+  ctx.lineWidth = 1;
+  for (let gx = 20; gx <= lw - 10; gx += 26) {
+    ctx.beginPath();
+    for (let gy = 10; gy <= h - 10; gy += 12) {
+      const p = warp(gx, gy);
+      if (gy === 10) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+  }
+  for (let gy = 18; gy <= h - 14; gy += 26) {
+    ctx.beginPath();
+    for (let gx = 10; gx <= lw; gx += 12) {
+      const p = warp(gx, gy);
+      if (gx === 10) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+  }
+
+  // 遠方星光束偏折（6 道光線）
+  const obsX = lw - 24, obsY = cy + offY * 0.35;
+  const bList = [-92, -62, -34, 34, 62, 92];
+  bList.forEach(function(b) {
+    const startY = cy + b - offY * 0.4;
+    const bend = (mass * 1450) / (Math.abs(b) + 18);
+    const sign = b > 0 ? -1 : 1;
+    const midY = cy + b * 0.85 - offY * 0.2;
+    const endY = midY + sign * bend * 2.1;
+
+    ctx.strokeStyle = 'rgba(255,209,102,0.86)';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(12, startY);
+    ctx.quadraticCurveTo(cx, midY, obsX, endY);
+    ctx.stroke();
+  });
+
+  // 中央天體
+  const rad = 11 + mass * 11;
+  if (mass >= 0.88) {
+    const g = ctx.createRadialGradient(cx, cy, rad * 0.7, cx, cy, rad * 2.1);
+    g.addColorStop(0, '#000');
+    g.addColorStop(0.55, 'rgba(255,180,70,0.85)');
+    g.addColorStop(1, 'transparent');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx, cy, rad * 2.1, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#020308';
+    ctx.beginPath(); ctx.arc(cx, cy, rad * 0.85, 0, Math.PI * 2); ctx.fill();
+  } else {
+    const col = mass >= 0.65 ? '#7dd3fc' : (mass >= 0.4 ? '#e0f2fe' : '#fbbf24');
+    const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, rad * 1.9);
+    g.addColorStop(0, col);
+    g.addColorStop(1, 'transparent');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx, cy, rad * 1.9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(cx, cy, rad * 0.75, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 觀察者（地球望遠鏡）
+  ctx.fillStyle = '#38bdf8';
+  ctx.beginPath(); ctx.arc(obsX, obsY, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  // 左側標籤（在 clip 外繪製並避碰）
+  strokeTxt(ctx, '時空彎曲與星光偏折', 16, 20, '#dbeafe', 'bold 13.5px ' + FONT, 'left');
+  placed.push(makeBox(ctx, '時空彎曲與星光偏折', 16, 20, 'bold 13.5px ' + FONT, 'left'));
+  placeLabel(ctx, placed, lw, h, '遠方星光 →', [
+    { x: 16, y: 44, align: 'left' }
+  ], '#ffd166', 'bold 12.5px ' + FONT);
+  placeLabel(ctx, placed, lw, h, '🔭 觀察者', [
+    { x: obsX - 8, y: obsY - 18, align: 'right' },
+    { x: obsX - 8, y: obsY + 20, align: 'right' }
+  ], '#8fe3f5', 'bold 12.5px ' + FONT);
+
+  // 分隔線
+  ctx.strokeStyle = 'rgba(160,180,255,0.22)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(lw + 8, 16); ctx.lineTo(lw + 8, h - 16); ctx.stroke();
+
+  // 右側：望遠鏡視角預覽框
+  const vx = 564, vy = 198, vr = 84;
+  strokeTxt(ctx, '🔭 望遠鏡看到的樣子', vx, 24, '#8fe3f5', 'bold 14px ' + FONT, 'center');
+  placed.push(makeBox(ctx, '🔭 望遠鏡看到的樣子', vx, 24, 'bold 14px ' + FONT, 'center'));
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(vx, vy, vr, 0, Math.PI * 2);
+  ctx.fillStyle = '#02040c';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(143,227,245,0.45)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.clip();
+
+  // 背景微弱星點
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  [[-48,-40],[52,-30],[-58,34],[42,50],[12,-60],[-20,62]].forEach(function(pt){
+    ctx.fillRect(vx + pt[0], vy + pt[1], 1.8, 1.8);
+  });
+
+  // 成像效果：共線時形成愛因斯坦環，偏移時變成兩道光弧
+  const ringR = 18 + mass * 34;
+  const absOff = Math.abs(state.gravOffset);
+  if (absOff < 0.06 && mass >= 0.45) {
+    ctx.strokeStyle = '#ffd166';
+    ctx.lineWidth = 3 + mass * 2.5;
+    ctx.shadowColor = '#ffd166';
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.arc(vx, vy, ringR, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  } else {
+    const dir = state.gravOffset >= 0 ? -1 : 1;
+    const arcSpread = Math.max(0.35, 1.35 - absOff * 0.9);
+    const shift = absOff * 28;
+    ctx.strokeStyle = '#ffd166';
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(vx, vy + dir * shift * 0.35, ringR + shift * 0.4, dir > 0 ? Math.PI/2 - arcSpread : -Math.PI/2 - arcSpread, dir > 0 ? Math.PI/2 + arcSpread : -Math.PI/2 + arcSpread);
+    ctx.stroke();
+
+    if (mass >= 0.4) {
+      ctx.lineWidth = 2.4;
+      ctx.globalAlpha = 0.72;
+      ctx.beginPath();
+      ctx.arc(vx, vy - dir * shift * 0.25, Math.max(10, ringR - shift * 0.35), dir > 0 ? -Math.PI/2 - arcSpread*0.6 : Math.PI/2 - arcSpread*0.6, dir > 0 ? -Math.PI/2 + arcSpread*0.6 : Math.PI/2 + arcSpread*0.6);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  // 前景中央透鏡天體
+  ctx.fillStyle = mass >= 0.88 ? '#000' : '#fbbf24';
+  ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(vx, vy, 6 + mass * 4, 0, Math.PI * 2); ctx.fill();
+  if (mass >= 0.88) ctx.stroke();
+  ctx.restore();
+
+  const viewCap = absOff < 0.06 && mass >= 0.45 ? '✨ 愛因斯坦環成形！' : '🌙 重力透鏡雙光弧';
+  placeLabel(ctx, placed, w, h, viewCap, [
+    { x: vx, y: vy + vr + 26, align: 'center' }
+  ], '#ffd166', 'bold 13px ' + FONT);
+}
+
+function drawAll() {
+  updateUIStats();
+  drawSnell();
+  drawFresnel();
+  drawGravity();
+}
+
+// === 事件綁定 ===
+function clearPresets() {
+  document.querySelectorAll('#snellPresets button').forEach(function(b){ b.classList.remove('on'); });
+}
+rngDeg.addEventListener('input', function(){ state.deg = +this.value; clearPresets(); drawAll(); });
+selN1.addEventListener('change', function(){ state.n1 = +this.value; clearPresets(); drawAll(); });
+selN2.addEventListener('change', function(){ state.n2 = +this.value; clearPresets(); drawAll(); });
+chkNormal.addEventListener('change', function(){ state.showNormal = this.checked; drawAll(); });
+chkWave.addEventListener('change', function(){ state.showWave = this.checked; drawAll(); });
+chkAlpha.addEventListener('change', function(){ state.showAlpha = this.checked; drawAll(); });
+
+document.querySelectorAll('#snellPresets button').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('#snellPresets button').forEach(function(b){ b.classList.remove('on'); });
+    btn.classList.add('on');
+    state.n1 = +btn.dataset.n1;
+    state.n2 = +btn.dataset.n2;
+    state.deg = +btn.dataset.deg;
+    drawAll();
+  });
+});
+
+// 畫布拖曳雷射筆
+let draggingSnell = false;
+function setDegFromPointer(ev) {
+  const rect = cvSnell.getBoundingClientRect();
+  const px = (ev.clientX - rect.left) * (680 / rect.width);
+  const py = (ev.clientY - rect.top) * (440 / rect.height);
+  const dx = 340 - px;
+  const dy = 220 - py;
+  if (dy > 5) {
+    let ang = Math.round(Math.atan2(Math.max(0, dx), dy) * 180 / Math.PI);
+    ang = Math.max(0, Math.min(89, ang));
+    state.deg = ang;
+    clearPresets();
+    drawAll();
+  }
+}
+cvSnell.addEventListener('pointerdown', function(ev){
+  draggingSnell = true;
+  cvSnell.setPointerCapture(ev.pointerId);
+  setDegFromPointer(ev);
+});
+cvSnell.addEventListener('pointermove', function(ev){
+  if (draggingSnell) setDegFromPointer(ev);
+});
+cvSnell.addEventListener('pointerup', function(){ draggingSnell = false; });
+cvSnell.addEventListener('pointercancel', function(){ draggingSnell = false; });
+
+// 重力控制
+rngMass.addEventListener('input', function(){
+  state.mass = +this.value;
+  document.querySelectorAll('#gravPresets button').forEach(function(b){ b.classList.remove('on'); });
+  drawAll();
+});
+rngOffset.addEventListener('input', function(){
+  state.gravOffset = +this.value;
+  drawAll();
+});
+document.querySelectorAll('#gravPresets button').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('#gravPresets button').forEach(function(b){ b.classList.remove('on'); });
+    btn.classList.add('on');
+    state.mass = +btn.dataset.m;
+    rngMass.value = state.mass;
+    drawAll();
+  });
+});
+
+// 測驗音效（Web Audio API，零外部依賴）
+let _quizAudioCtx = null;
+function playQuizSound(isCorrect) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!_quizAudioCtx) _quizAudioCtx = new AC();
+    if (_quizAudioCtx.state === 'suspended') _quizAudioCtx.resume();
+    const now = _quizAudioCtx.currentTime;
+    const notes = isCorrect ? [523.25, 659.25, 783.99] : [330, 246.94];
+    notes.forEach(function(freq, idx) {
+      const osc = _quizAudioCtx.createOscillator();
+      const gain = _quizAudioCtx.createGain();
+      osc.type = isCorrect ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+      gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+      gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.09 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + (isCorrect ? 0.22 : 0.26));
+      osc.connect(gain);
+      gain.connect(_quizAudioCtx.destination);
+      osc.start(now + idx * 0.09);
+      osc.stop(now + idx * 0.09 + (isCorrect ? 0.24 : 0.28));
+    });
+  } catch (e) {}
+}
+
+// 測驗互動
+document.querySelectorAll('.quiz-q').forEach(function(q){
+  const ans = +q.dataset.ans;
+  const fb = q.querySelector('.quiz-fb');
+  const opts = q.querySelectorAll('.quiz-opt');
+  opts.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const idx = +btn.dataset.i;
+      opts.forEach(function(o){ o.classList.remove('ok', 'no'); });
+      playQuizSound(idx === ans);
+      if (idx === ans) {
+        btn.classList.add('ok');
+        fb.classList.add('show');
+      } else {
+        btn.classList.add('no');
+        opts[ans].classList.add('ok');
+        fb.classList.add('show');
+      }
+    });
+  });
+});
+
+// 省電動畫迴圈（僅當 cvSnell 在視窗內且開啟波前時更新）
+let snellVisible = true;
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(function(entries){
+    snellVisible = entries[0].isIntersecting;
+  }, { threshold: 0.05 });
+  io.observe(cvSnell);
+}
+let lastTs = 0, rafId = 0;
+function tick(ts) {
+  if (!state.animOn) return;
+  if (!lastTs) lastTs = ts;
+  const dt = Math.min(0.05, (ts - lastTs) / 1000);
+  lastTs = ts;
+  if (snellVisible && state.showWave) {
+    state.wavePhase = (state.wavePhase + dt * 42) % 2800;
+    drawSnell();
+  }
+  rafId = requestAnimationFrame(tick);
+}
+
+drawAll();
+rafId = requestAnimationFrame(tick);
+
+// 暴露自動化測試掛鉤
+window.__page = {
+  canvases: { cvSnell, cvFresnel, cvGravity },
+  drawSnell,
+  drawFresnel,
+  drawGravity,
+  drawAll,
+  stopAnim: function(){
+    state.animOn = false;
+    if (rafId) cancelAnimationFrame(rafId);
+  },
+  setSnell: function(n1, n2, deg){
+    state.n1 = n1; state.n2 = n2; state.deg = deg;
+    drawAll();
+  },
+  setGravity: function(mass, offset){
+    state.mass = mass; state.gravOffset = offset;
+    rngMass.value = mass; rngOffset.value = offset;
+    drawAll();
+  }
+};
+</script>
+</body>
+</html>

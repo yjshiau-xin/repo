@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>電池與燈泡的串聯並聯＋電線陷阱大挑戰｜兒童科學教室</title>
+  <style>
+    :root {
+      --bg: #f0f7ff;
+      --panel: #ffffff;
+      --card: #ffffff;
+      --card-soft: #f8fbff;
+      --border: #d7e6f9;
+      --line: #d7e6f9;
+      --ink: #1e293b;
+      --text: #1e293b;
+      --muted: #516176;
+      --sun: #d97706;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --pos: #ef4444;
+      --neg: #2563eb;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --error: #dc2626;
+      --error-soft: #fee2e2;
+      --shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+      --radius: 20px;
+      --sb-w: 264px;
+
+      /* SVG 色彩變數（白桌布） */
+      --svg-wire: #475569;
+      --svg-ink: #334155;
+      --svg-muted: #516176;
+      --svg-ok: #166534;
+      --svg-warn: #9a3412;
+      --svg-danger: #dc2626;
+      --svg-bright: #b45309;
+      --svg-normal: #92400e;
+      --svg-dim: #9a3412;
+      --svg-ghost-bg: #f1f5f9;
+      --svg-ghost-ink: #64748b;
+      --svg-bulb-off: #e2e8f0;
+      --svg-bulb-stroke: #475569;
+      --svg-bat-bg: #ffffff;
+      --svg-bat-stroke: #334155;
+      --svg-bat-txt: #334155;
+    }
+
+    body.theme-dark {
+      --bg: #0a0f24;
+      --panel: rgba(22, 31, 70, 0.84);
+      --card: rgba(22, 31, 70, 0.84);
+      --card-soft: rgba(255, 255, 255, 0.06);
+      --border: rgba(160, 180, 255, 0.22);
+      --line: rgba(160, 180, 255, 0.22);
+      --ink: #f2f4ff;
+      --text: #f2f4ff;
+      --muted: #aab3dc;
+      --sun: #ffd166;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.22);
+      --success: #4ade80;
+      --success-soft: rgba(34, 197, 94, 0.16);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.16);
+      --error: #f87171;
+      --error-soft: rgba(239, 68, 68, 0.18);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+
+      /* SVG 色彩變數（黑桌布） */
+      --svg-wire: #94a3b8;
+      --svg-ink: #f1f5f9;
+      --svg-muted: #cbd5e1;
+      --svg-ok: #6ee7b7;
+      --svg-warn: #fdba74;
+      --svg-danger: #fca5a5;
+      --svg-bright: #fde047;
+      --svg-normal: #fcd34d;
+      --svg-dim: #fb923c;
+      --svg-ghost-bg: #1e293b;
+      --svg-ghost-ink: #94a3b8;
+      --svg-bulb-off: #334155;
+      --svg-bulb-stroke: #94a3b8;
+      --svg-bat-bg: #1e293b;
+      --svg-bat-stroke: #94a3b8;
+      --svg-bat-txt: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 0 0 0 var(--sb-w);
+      background:
+        radial-gradient(1100px 520px at 85% -10%, rgba(191, 219, 254, 0.65) 0%, transparent 60%),
+        radial-gradient(900px 460px at -10% 25%, rgba(219, 234, 254, 0.65) 0%, transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      font-size: 16.5px;
+      overflow-x: hidden;
+      transition: padding-left 0.22s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body.theme-dark {
+      background:
+        radial-gradient(1200px 600px at 85% -10%, #26336f 0%, transparent 60%),
+        radial-gradient(900px 500px at -10% 25%, #1a2355 0%, transparent 55%),
+        var(--bg);
+    }
+
+    body.theme-dark::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.55;
+      background-image:
+        radial-gradient(1.2px 1.2px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 140px 80px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 210px 190px, #ffeebb, transparent),
+        radial-gradient(1px 1px at 60px 220px, #fff, transparent),
+        radial-gradient(1px 1px at 180px 20px, #cfe3ff, transparent);
+      background-size: 260px 260px;
+    }
+
+    body.sb-collapsed { padding-left: 0; }
+
+    /* === 左側可收合導覽側欄 === */
+    .sb-aside {
+      position: fixed; top: 0; left: 0; bottom: 0; width: var(--sb-w); z-index: 50;
+      display: flex; flex-direction: column;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-right: 1px solid var(--line);
+      overflow-y: auto; overscroll-behavior: contain;
+      transition: transform 0.22s ease, background 0.2s ease;
+      scrollbar-width: thin; scrollbar-color: rgba(100, 116, 139, 0.25) transparent;
+    }
+    body.theme-dark .sb-aside {
+      background: rgba(10, 15, 36, 0.95);
+      scrollbar-color: rgba(160, 180, 255, 0.25) transparent;
+    }
+    .sb-aside::-webkit-scrollbar { width: 6px; }
+    .sb-aside::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.22); border-radius: 999px; }
+    body.theme-dark .sb-aside::-webkit-scrollbar-thumb { background: rgba(160, 180, 255, 0.22); }
+    body.sb-collapsed .sb-aside { transform: translateX(-100%); }
+
+    .sb-brand {
+      display: flex; align-items: center; gap: 12px;
+      padding: 16px 16px 14px; border-bottom: 1px solid var(--line);
+      text-decoration: none; color: var(--ink);
+    }
+    .sb-logo {
+      width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      border: 1px solid rgba(37, 99, 235, 0.35);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
+    body.theme-dark .sb-logo {
+      background: linear-gradient(135deg, #2a3b82, #151e48);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .sb-brand-txt { min-width: 0; }
+    .sb-brand-title { font-size: 16px; font-weight: 800; line-height: 1.25; color: var(--ink); }
+    .sb-brand-sub { font-size: 12px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+
+    .sb-tools {
+      padding: 12px 14px; border-bottom: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .sb-toggle {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 13px; border-radius: 12px; cursor: pointer; font: inherit; font-size: 13.5px;
+      background: var(--card-soft); border: 1px solid var(--line); color: var(--ink);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .sb-toggle:hover { background: var(--primary-soft); border-color: var(--primary); }
+    body.theme-dark .sb-toggle:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 209, 102, 0.45); }
+    .sb-toggle .sb-t-left { display: flex; align-items: center; gap: 7px; font-weight: 700; }
+    .sb-toggle .sb-t-right { font-size: 12px; color: var(--muted); }
+
+    .sb-sec { padding: 12px 12px 14px; border-bottom: 1px solid var(--line); }
+    .sb-sec:last-child { border-bottom: none; }
+    .sb-sec-title { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); padding: 0 6px 8px; }
+    .sb-toc, .sb-series { display: flex; flex-direction: column; gap: 3px; }
+    .sb-toc a {
+      display: flex; align-items: flex-start; gap: 9px;
+      padding: 7px 10px; border-radius: 11px; border: 1px solid transparent;
+      text-decoration: none; color: var(--muted); font-size: 13.5px; line-height: 1.45;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+    }
+    .sb-toc a:hover { background: var(--card-soft); color: var(--ink); }
+    .sb-toc a .sb-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; margin-top: 6px; background: rgba(100, 116, 139, 0.4); }
+    .sb-toc a.active { background: var(--primary-soft); border-color: rgba(37, 99, 235, 0.35); color: var(--primary); font-weight: 700; }
+    .sb-toc a.active .sb-dot { background: var(--primary); }
+
+    body.theme-dark .sb-toc a { color: #cfd6f8; }
+    body.theme-dark .sb-toc a:hover { background: rgba(255, 255, 255, 0.06); color: var(--ink); }
+    body.theme-dark .sb-toc a .sb-dot { background: rgba(170, 179, 220, 0.45); }
+    body.theme-dark .sb-toc a.active { background: rgba(255, 209, 102, 0.13); border-color: rgba(255, 209, 102, 0.42); color: var(--sun); }
+    body.theme-dark .sb-toc a.active .sb-dot { background: var(--sun); }
+
+    .sb-series a {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 10px; border-radius: 11px; border: 1px solid transparent;
+      text-decoration: none; color: var(--ink); font-size: 14px; line-height: 1.4;
+    }
+    .sb-series a:hover { background: var(--card-soft); }
+    .sb-series a .sb-num { font-size: 11.5px; color: var(--muted); min-width: 22px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .sb-series a[aria-current="page"] { background: var(--primary-soft); border-color: rgba(37, 99, 235, 0.4); color: var(--primary); font-weight: 700; }
+    .sb-series a[aria-current="page"] .sb-num { color: var(--primary); }
+
+    body.theme-dark .sb-series a { color: #dce2ff; }
+    body.theme-dark .sb-series a:hover { background: rgba(255, 255, 255, 0.06); color: var(--ink); }
+    body.theme-dark .sb-series a[aria-current="page"] { background: rgba(124, 200, 255, 0.14); border-color: rgba(124, 200, 255, 0.45); color: #9cd6ff; }
+    body.theme-dark .sb-series a[aria-current="page"] .sb-num { color: #9cd6ff; }
+
+    .sb-open {
+      position: fixed; top: 12px; left: 12px; z-index: 60;
+      display: none; align-items: center; gap: 7px;
+      padding: 7px 13px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 700;
+      background: rgba(255, 255, 255, 0.94); color: var(--ink);
+      border: 1px solid var(--border); backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+    }
+    .sb-open:hover { border-color: var(--primary); }
+    body.theme-dark .sb-open {
+      background: rgba(15, 22, 52, 0.92); color: var(--ink);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+    body.theme-dark .sb-open:hover { background: rgba(28, 39, 88, 0.96); border-color: var(--sun); }
+
+    body.sb-collapsed .sb-open { display: inline-flex; }
+    body.sb-collapsed .wrap { padding-top: 52px; }
+    .sb-backdrop { display: none; position: fixed; inset: 0; z-index: 45; background: rgba(4, 7, 20, 0.62); backdrop-filter: blur(2px); }
+
+    /* 右上角桌布切換浮動鈕 */
+    .theme-fab {
+      position: fixed; top: 12px; right: 12px; z-index: 60;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 999px; cursor: pointer;
+      font: inherit; font-size: 13.5px; font-weight: 700;
+      background: rgba(255, 255, 255, 0.94); color: var(--ink);
+      border: 1px solid var(--border); backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+      transition: background 0.15s, border-color 0.15s, transform 0.15s;
+    }
+    .theme-fab:hover { border-color: var(--primary); transform: translateY(-1px); }
+    body.theme-dark .theme-fab {
+      background: rgba(15, 22, 52, 0.92); color: var(--ink);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+    body.theme-dark .theme-fab:hover { background: rgba(28, 39, 88, 0.96); border-color: var(--sun); }
+
+    @media (max-width: 980px) {
+      body, body.sb-collapsed { padding-left: 0; }
+      .sb-aside { transform: translateX(-100%); }
+      body.sb-mobile-open .sb-aside { transform: translateX(0); }
+      body.sb-mobile-open .sb-backdrop { display: block; }
+      .sb-open { display: inline-flex; }
+      body.sb-mobile-open .sb-open { display: none; }
+      .wrap { padding-top: 56px; }
+    }
+
+    /* === 主版面 === */
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 48px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.22);
+      margin-bottom: 18px;
+    }
+    body.theme-dark .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0369a1 100%);
+      border: 1px solid rgba(143, 227, 245, 0.28);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 27px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 15.5px;
+      opacity: 0.95;
+    }
+
+    /* 垂直章節面板 */
+    .panel {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-top: 18px;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.38;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+    }
+
+    h3.sub-title {
+      margin: 18px 0 10px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* Control Rows */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 12px;
+      background: var(--card-soft);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .control-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: #1e3a8a;
+      min-width: 112px;
+    }
+    body.theme-dark .control-label {
+      color: #93c5fd;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .mode-btn {
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+    body.theme-dark .mode-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ink);
+    }
+
+    .mode-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+    }
+
+    .remove-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .remove-btn {
+      flex: 1;
+      min-width: 220px;
+      border: 2px dashed #f59e0b;
+      background: #fffbeb;
+      color: #92400e;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    body.theme-dark .remove-btn {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+      border-color: #fbbf24;
+    }
+
+    .remove-btn:hover:not(:disabled) {
+      background: #fef3c7;
+    }
+    body.theme-dark .remove-btn:hover:not(:disabled) {
+      background: rgba(245, 158, 11, 0.24);
+    }
+
+    .remove-btn.active {
+      border-style: solid;
+      border-color: var(--error);
+      background: var(--error-soft);
+      color: #991b1b;
+    }
+    body.theme-dark .remove-btn.active {
+      color: #fecaca;
+    }
+
+    .remove-btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+      border-color: #cbd5e1;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+    body.theme-dark .remove-btn:disabled {
+      border-color: rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.04);
+      color: #94a3b8;
+    }
+
+    /* SVG Stage */
+    .stage-box {
+      background: linear-gradient(180deg, #f8fbff 0%, #eef6ff 100%);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    body.theme-dark .stage-box {
+      background: linear-gradient(180deg, #0b1128 0%, #070b1b 100%);
+    }
+
+    .circuit-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -36; }
+    }
+
+    .current-flow-fast {
+      stroke-dasharray: 8 10;
+      animation: flowDash 0.42s linear infinite;
+    }
+
+    .current-flow-normal {
+      stroke-dasharray: 8 10;
+      animation: flowDash 0.9s linear infinite;
+    }
+
+    .current-flow-slow {
+      stroke-dasharray: 8 10;
+      animation: flowDash 1.7s linear infinite;
+    }
+
+    .status-banner {
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 2px solid transparent;
+    }
+
+    .status-banner.info { background: var(--primary-soft); color: #1e3a8a; border-color: #bfdbfe; }
+    .status-banner.bright { background: #fef9c3; color: #854d0e; border-color: #fde047; }
+    .status-banner.dim { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+    .status-banner.success { background: var(--success-soft); color: #166534; border-color: #bbf7d0; }
+    .status-banner.danger { background: var(--error-soft); color: #991b1b; border-color: #fecaca; }
+
+    body.theme-dark .status-banner.info { background: rgba(59, 130, 246, 0.18); color: #bfdbfe; border-color: rgba(96, 165, 250, 0.4); }
+    body.theme-dark .status-banner.bright { background: rgba(250, 204, 21, 0.16); color: #fef08a; border-color: rgba(250, 204, 21, 0.45); }
+    body.theme-dark .status-banner.dim { background: rgba(251, 146, 60, 0.16); color: #fed7aa; border-color: rgba(251, 146, 60, 0.45); }
+    body.theme-dark .status-banner.success { background: rgba(34, 197, 94, 0.16); color: #bbf7d0; border-color: rgba(74, 222, 128, 0.45); }
+    body.theme-dark .status-banner.danger { background: rgba(239, 68, 68, 0.18); color: #fecaca; border-color: rgba(248, 113, 113, 0.45); }
+
+    /* Observation Grid */
+    .obs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .obs-card {
+      background: var(--card-soft);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .obs-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .obs-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .obs-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .discovery-box {
+      background: #f0fdf4;
+      border: 2px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 15px;
+      color: #14532d;
+    }
+    body.theme-dark .discovery-box {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(74, 222, 128, 0.4);
+      color: #dcfce7;
+    }
+
+    /* Trap Challenge */
+    .trap-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .trap-tab {
+      border: 2px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .trap-tab:hover { border-color: var(--primary); }
+    .trap-tab.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .trap-tab.solved { border-color: var(--success); }
+
+    .trap-title { margin: 0 0 6px; font-size: 19px; font-weight: 800; color: var(--ink); }
+    .trap-desc { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      border: 2px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #14532d;
+    }
+    body.theme-dark .option-btn.correct { color: #bbf7d0; }
+
+    .option-btn.wrong {
+      border-color: var(--error);
+      background: var(--error-soft);
+      color: #7f1d1d;
+    }
+    body.theme-dark .option-btn.wrong { color: #fecaca; }
+
+    .option-btn:disabled { cursor: default; }
+
+    .opt-tag {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 10px;
+      border-radius: 8px;
+      flex: 0 0 auto;
+    }
+    body.theme-dark .opt-tag {
+      color: #93c5fd;
+    }
+
+    .feedback-box {
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 15px;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: var(--success-soft); border: 2px solid #86efac; color: #14532d; }
+    .feedback-box.no { background: var(--error-soft); border: 2px solid #fca5a5; color: #7f1d1d; }
+    body.theme-dark .feedback-box.ok { border-color: rgba(74, 222, 128, 0.45); color: #dcfce7; }
+    body.theme-dark .feedback-box.no { border-color: rgba(248, 113, 113, 0.45); color: #fee2e2; }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      background: var(--card);
+    }
+    body.theme-dark table {
+      background: rgba(15, 23, 54, 0.65);
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 14.5px;
+      vertical-align: top;
+      color: var(--ink);
+    }
+
+    th {
+      background: #eff6ff;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+    body.theme-dark th {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--sun);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .pill-series { background: #ffedd5; color: #9a3412; }
+    .pill-parallel { background: #dcfce7; color: #166534; }
+    body.theme-dark .pill-series { background: rgba(251, 146, 60, 0.22); color: #fdba74; }
+    body.theme-dark .pill-parallel { background: rgba(74, 222, 128, 0.22); color: #86efac; }
+
+    .tip-box {
+      background: #fefce8;
+      border: 2px solid #fde047;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .tip-box h3 { margin: 0 0 8px; font-size: 18px; color: #854d0e; }
+    .tip-box ul { margin: 0; padding-left: 20px; color: #713f12; font-size: 15px; }
+    .tip-box code { background: rgba(0, 0, 0, 0.07); padding: 1px 6px; border-radius: 5px; font-weight: 700; }
+
+    body.theme-dark .tip-box {
+      background: rgba(250, 204, 21, 0.12);
+      border-color: rgba(250, 204, 21, 0.42);
+    }
+    body.theme-dark .tip-box h3 { color: #fde047; }
+    body.theme-dark .tip-box ul { color: #fef3c7; }
+    body.theme-dark .tip-box code { background: rgba(0, 0, 0, 0.35); color: #fde047; }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .app-card {
+      background: var(--card-soft);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .app-card h4 { margin: 0 0 6px; font-size: 16px; color: var(--ink); }
+    .app-card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* Quiz */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    body.theme-dark .progress-track { background: rgba(255, 255, 255, 0.12); }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+      width: 10%;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-question { font-size: 19px; font-weight: 800; margin: 0 0 14px; color: var(--ink); }
+
+    .quiz-diagram {
+      background: #f8fbff;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      margin-bottom: 16px;
+      max-width: 520px;
+    }
+    body.theme-dark .quiz-diagram {
+      background: linear-gradient(180deg, #0b1128 0%, #070b1b 100%);
+    }
+
+    .primary-btn {
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 12px 22px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.18s ease;
+    }
+    .primary-btn:hover { background: var(--primary-hover); }
+
+    .result-box { text-align: center; padding: 20px 10px; }
+    .result-badge { font-size: 52px; margin-bottom: 8px; }
+    .result-title { font-size: 24px; font-weight: 800; margin: 0 0 8px; color: var(--ink); }
+    .result-score { font-size: 18px; color: var(--primary); font-weight: 800; margin: 0 0 12px; }
+    body.theme-dark .result-score { color: var(--sun); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 56px 12px 32px; }
+      .panel { padding: 16px 14px; }
+      .hero h1 { font-size: 22px; }
+      .obs-grid, .apps-grid { grid-template-columns: 1fr; }
+      .control-label { width: 100%; }
+      .mode-btn { flex: 1; min-width: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <script>try{if(localStorage.getItem('science_theme_v1')==='dark')document.body.classList.add('theme-dark');}catch(e){}</script>
+
+  <button type="button" class="sb-open" id="sbOpenBtn" aria-label="展開側欄">☰ 選單</button>
+  <button type="button" class="theme-fab" id="themeFabBtn" aria-label="切換桌布主題">🌙 切換黑桌布</button>
+  <div class="sb-backdrop" id="sbBackdrop"></div>
+
+  <aside class="sb-aside" id="sbAside" aria-label="課程導覽側欄">
+    <a class="sb-brand" href="../index.html">
+      <div class="sb-logo">🔬</div>
+      <div class="sb-brand-txt">
+        <div class="sb-brand-title">兒童科學教室</div>
+        <div class="sb-brand-sub">動手玩科學・互動圖解</div>
+      </div>
+    </a>
+    <div class="sb-tools">
+      <button type="button" class="sb-toggle" id="sbCloseBtn">
+        <span class="sb-t-left">◧ 收合側欄</span>
+        <span class="sb-t-right">全寬畫布</span>
+      </button>
+      <button type="button" class="sb-toggle" id="themeToggleBtn">
+        <span class="sb-t-left">🌙 切換黑桌布</span>
+        <span class="sb-t-right">桌布</span>
+      </button>
+    </div>
+    <div class="sb-sec">
+      <div class="sb-sec-title">本章節導覽</div>
+      <nav class="sb-toc" id="sbToc" aria-label="本章節導覽"></nav>
+    </div>
+    <div class="sb-sec">
+      <div class="sb-sec-title">系列選單</div>
+      <nav class="sb-series" aria-label="系列選單">
+        <a href="../index.html"><span>🏠 首頁</span></a>
+        <a href="01_light_refraction.html"><span class="sb-num">01</span><span>🔦 光的偏折與折射</span></a>
+        <a href="02_battery_circuits.html" aria-current="page"><span class="sb-num">02</span><span>⚡ 電池與燈泡的串聯並聯</span></a>
+        <a href="03_radiation_map.html"><span class="sb-num">03</span><span>☢️ 輻射到底可不可怕？</span></a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-badge">國小四年級自然科｜電與電路進階實驗室</div>
+      <h1>🔋💡 電池與燈泡的串聯並聯＋電線陷阱大挑戰</h1>
+      <p>自由組合電池和燈泡的串聯與並聯，還能挑戰 5 種「電線彎曲誤會圖」，再來玩 10 題電路小博士測驗！</p>
+    </header>
+
+    <!-- 章節一：自由組合實驗室 -->
+    <section class="panel" id="sec-lab">
+      <h2 class="section-title">⚡ 自由組合實驗室（電池 × 燈泡 9 種玩法）</h2>
+
+      <div class="control-row">
+        <div class="control-label">🔋 電池接法</div>
+        <div id="batGroup" class="btn-group">
+          <button type="button" class="mode-btn active" data-bat="single">1 顆電池</button>
+          <button type="button" class="mode-btn" data-bat="series">2 顆電池串聯</button>
+          <button type="button" class="mode-btn" data-bat="parallel">2 顆電池並聯</button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <div class="control-label">💡 燈泡接法</div>
+        <div id="bulbGroup" class="btn-group">
+          <button type="button" class="mode-btn active" data-bulb="single">1 顆燈泡</button>
+          <button type="button" class="mode-btn" data-bulb="series">2 顆燈泡串聯</button>
+          <button type="button" class="mode-btn" data-bulb="parallel">2 顆燈泡並聯</button>
+        </div>
+      </div>
+
+      <div class="remove-row">
+        <button type="button" id="removeBatBtn" class="remove-btn" disabled>🧪 拿掉 1 顆電池（需 2 顆）</button>
+        <button type="button" id="removeBulbBtn" class="remove-btn" disabled>🧪 拿掉（壞掉）1 顆燈泡（需 2 顆）</button>
+      </div>
+
+      <div class="stage-box">
+        <svg id="circuitSvg" class="circuit-svg" viewBox="0 0 620 360" role="img" aria-label="電池與燈泡自由組合電路圖"></svg>
+      </div>
+
+      <div id="statusBanner" class="status-banner info">
+        <span id="statusIcon">💡</span>
+        <span id="statusText"></span>
+      </div>
+
+      <div class="obs-grid">
+        <div class="obs-card">
+          <div class="obs-label">💡 每顆燈泡亮度</div>
+          <div id="obsBrightness" class="obs-value"></div>
+          <div id="obsBrightnessSub" class="obs-sub"></div>
+        </div>
+        <div class="obs-card">
+          <div class="obs-label">⏳ 電池續航力</div>
+          <div id="obsDuration" class="obs-value"></div>
+          <div id="obsDurationSub" class="obs-sub"></div>
+        </div>
+        <div class="obs-card">
+          <div class="obs-label">🔌 通路狀態</div>
+          <div id="obsCircuit" class="obs-value"></div>
+          <div id="obsCircuitSub" class="obs-sub"></div>
+        </div>
+      </div>
+
+      <div id="discoveryBox" class="discovery-box"></div>
+    </section>
+
+    <!-- 章節二：電線彎曲陷阱大挑戰 -->
+    <section class="panel" id="sec-trap">
+      <h2 class="section-title">🌀 電線彎曲陷阱大挑戰（5 種最容易誤會的電路）</h2>
+      <p style="margin: 0 0 14px; color: var(--muted); font-size: 15px;">
+        考試最愛把電線故意繞彎、把電池上下排或轉彎擺放！先用眼睛猜猜看，點選答案後就會亮起<strong>電流破案路線</strong>喔！
+      </p>
+
+      <div id="trapNav" class="trap-nav"></div>
+
+      <h3 id="trapTitle" class="trap-title"></h3>
+      <p id="trapDesc" class="trap-desc"></p>
+
+      <div class="stage-box">
+        <svg id="trapSvg" class="circuit-svg" viewBox="0 0 600 280" role="img" aria-label="電線彎曲陷阱電路圖"></svg>
+      </div>
+
+      <div id="trapOptions" class="options-list"></div>
+
+      <div id="trapFeedback" class="feedback-box"></div>
+    </section>
+
+    <!-- 章節三：超級比一比與破案秘訣 -->
+    <section class="panel" id="sec-compare">
+      <h2 class="section-title">📊 超級比一比與破案秘訣</h2>
+
+      <div class="tip-box">
+        <h3>🕵️ 不被彎曲電線騙到的 3 招破案秘訣</h3>
+        <ul>
+          <li><strong>第 1 招（手指走迷宮）</strong>：用手指從電池的正極（<code>+</code>）出發，順著電線一路走到負極（<code>-</code>），不要被電線轉彎嚇到！</li>
+          <li><strong>第 2 招（找岔路口）</strong>：電線全部只有一條路走到底，就是<strong>串聯</strong>；如果電線有<strong>分叉成兩條路</strong>再會合，才是<strong>並聯</strong>！</li>
+          <li><strong>第 3 招（檢查正負極與燈泡接點）</strong>：電池串聯要「<code>+</code> 接 <code>-</code>」，不能「<code>+</code> 對 <code>+</code>」；燈泡一定要一線接<strong>側邊螺紋</strong>、另一線接<strong>底部黑點</strong>才會亮！</li>
+        </ul>
+      </div>
+
+      <h3 class="sub-title">🏆 2 顆電池 × 2 顆燈泡 亮度排行榜</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>亮度排名</th>
+              <th>電池接法</th>
+              <th>燈泡接法</th>
+              <th>結果說明（每顆燈泡分到幾份電力）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>🥇 第 1 名（最亮）</strong></td>
+              <td><span class="pill pill-series">2 顆電池串聯</span></td>
+              <td><span class="pill pill-parallel">2 顆燈泡並聯</span></td>
+              <td><strong>超級亮 ⭐⭐⭐</strong>（每顆分到 <strong>2 份</strong>電力，但電池最快沒電！）</td>
+            </tr>
+            <tr>
+              <td><strong>🥈 並列第 2 名</strong></td>
+              <td><span class="pill pill-series">2 顆電池串聯</span></td>
+              <td><span class="pill pill-series">2 顆燈泡串聯</span></td>
+              <td><strong>普通亮 ⭐</strong>（電池給 2 份電力，平分給 2 顆燈泡 → 每顆 <strong>1 份</strong>，跟 1 對 1 一樣亮！）</td>
+            </tr>
+            <tr>
+              <td><strong>🥈 並列第 2 名</strong></td>
+              <td><span class="pill pill-parallel">2 顆電池並聯</span></td>
+              <td><span class="pill pill-parallel">2 顆燈泡並聯</span></td>
+              <td><strong>普通亮 ⭐</strong>（電池給 1 份電力，兩條路都能拿到完整的 <strong>1 份</strong>！）</td>
+            </tr>
+            <tr>
+              <td><strong>🥉 第 3 名（最暗）</strong></td>
+              <td><span class="pill pill-parallel">2 顆電池並聯</span></td>
+              <td><span class="pill pill-series">2 顆燈泡串聯</span></td>
+              <td><strong>變暗了 🌙</strong>（電池只有 1 份電力，又要平分給 2 顆燈泡 → 每顆只有 <strong>0.5 份</strong>！）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">🔋 電池串聯 vs. 電池並聯</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th><span class="pill pill-series">⚡ 電池串聯</span></th>
+              <th><span class="pill pill-parallel">🔋🔋 電池並聯</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>接法</strong></td>
+              <td>負極（-）接正極（+），沒有岔路口。</td>
+              <td>正極接正極、負極接負極，有分叉節點。</td>
+            </tr>
+            <tr>
+              <td><strong>效果</strong></td>
+              <td>電力相加變強（更亮），少一顆就斷路不亮。</td>
+              <td>電力不變但撐更久，少一顆照樣通路發亮。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">💡 燈泡串聯 vs. 燈泡並聯</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th><span class="pill pill-series">🔗 燈泡串聯</span></th>
+              <th><span class="pill pill-parallel">🌿 燈泡並聯</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>接法</strong></td>
+              <td>兩顆排在同一條電線上，沒有岔路口。</td>
+              <td>電線分叉成兩條路，一顆燈泡走一條路。</td>
+            </tr>
+            <tr>
+              <td><strong>效果</strong></td>
+              <td>電力被分走變暗，壞一顆全部熄滅。</td>
+              <td>每顆亮度不變，壞一顆另一顆照樣亮。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">🏠 生活裡的串聯與並聯</h3>
+      <div class="apps-grid">
+        <div class="app-card">
+          <h4>🔦 強光手電筒（電池串聯）</h4>
+          <p>需要照得很遠、很亮，會把多顆電池<strong>串聯</strong>起來。</p>
+        </div>
+        <div class="app-card">
+          <h4>⛺ 長時間露營燈（電池並聯）</h4>
+          <p>希望整晚亮很久不斷電，會用<strong>電池並聯</strong>分擔電力。</p>
+        </div>
+        <div class="app-card">
+          <h4>🏠 家裡的電燈（燈泡並聯）</h4>
+          <p>關掉房間燈，客廳燈還亮著，這就是<strong>燈泡並聯</strong>！</p>
+        </div>
+        <div class="app-card">
+          <h4>🎄 傳統聖誕燈串（燈泡串聯）</h4>
+          <p>壞掉一顆小燈泡整串就熄滅，這就是<strong>燈泡串聯</strong>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 章節四：電路小博士測驗（固定放最後） -->
+    <section class="panel" id="sec-quiz">
+      <div id="quizBody">
+        <div class="quiz-header">
+          <h2 class="section-title" style="margin: 0;">🏆 電路小博士測驗（10 題滿分 100 分）</h2>
+          <span id="quizProgressText" style="font-weight: 800; color: var(--primary);">第 1 題 / 共 10 題</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="quizProgressBar" class="progress-fill"></div>
+        </div>
+
+        <p id="quizQuestion" class="quiz-question"></p>
+
+        <div id="quizDiagramWrap" class="quiz-diagram" style="display: none;"></div>
+
+        <div id="quizOptions" class="options-list"></div>
+
+        <div id="quizFeedback" class="feedback-box"></div>
+
+        <button type="button" id="nextBtn" class="primary-btn" style="display: none;">下一題 ➜</button>
+      </div>
+
+      <div id="quizResult" class="result-box" style="display: none;">
+        <div id="resultEmoji" class="result-badge">🎉</div>
+        <h2 class="result-title" id="resultTitle">太棒了！</h2>
+        <p id="resultScore" class="result-score"></p>
+        <p id="resultMsg" style="color: var(--muted); margin: 0 0 18px;"></p>
+        <button type="button" id="retryBtn" class="primary-btn">🔄 再挑戰一次</button>
+      </div>
+    </section>
+
+    <footer>兒童科學教室｜電池與燈泡的串聯並聯＋電線陷阱大挑戰</footer>
+  </div>
+
+  <script>
+    // 繪製橫向乾電池（寬 84 高 40，預設 flip=false 時左負右正；flip=true 時左正右負）
+    function drawBattery(x, y, label, ghost = false, flip = false) {
+      if (ghost) {
+        return `
+          <g opacity="0.62">
+            <rect x="${x}" y="${y}" width="84" height="40" rx="8" fill="var(--svg-ghost-bg)" stroke="var(--svg-ghost-ink)" stroke-width="2.5" stroke-dasharray="6 5" />
+            <text x="${x + 42}" y="${y + 25}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--svg-ghost-ink)">已拿掉電池</text>
+          </g>
+        `;
+      }
+      if (flip) {
+        return `
+          <g>
+            <rect x="${x}" y="${y}" width="84" height="40" rx="7" fill="var(--svg-bat-bg)" stroke="var(--svg-bat-stroke)" stroke-width="2.5" />
+            <rect x="${x - 8}" y="${y + 11}" width="8" height="18" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.8" />
+            <rect x="${x}" y="${y}" width="28" height="40" rx="6" fill="#ef4444" />
+            <rect x="${x + 18}" y="${y}" width="10" height="40" fill="#ef4444" />
+            <rect x="${x + 58}" y="${y}" width="26" height="40" rx="6" fill="#2563eb" />
+            <rect x="${x + 58}" y="${y}" width="8" height="40" fill="#2563eb" />
+            <text x="${x + 14}" y="${y + 26}" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff">+</text>
+            <text x="${x + 43}" y="${y + 24}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--svg-bat-txt)">${label}</text>
+            <text x="${x + 71}" y="${y + 26}" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff">-</text>
+          </g>
+        `;
+      }
+      return `
+        <g>
+          <rect x="${x}" y="${y}" width="84" height="40" rx="7" fill="var(--svg-bat-bg)" stroke="var(--svg-bat-stroke)" stroke-width="2.5" />
+          <rect x="${x}" y="${y}" width="26" height="40" rx="6" fill="#2563eb" />
+          <rect x="${x + 18}" y="${y}" width="8" height="40" fill="#2563eb" />
+          <rect x="${x + 56}" y="${y}" width="28" height="40" rx="6" fill="#ef4444" />
+          <rect x="${x + 56}" y="${y}" width="10" height="40" fill="#ef4444" />
+          <rect x="${x + 84}" y="${y + 11}" width="8" height="18" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.8" />
+          <text x="${x + 13}" y="${y + 26}" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff">-</text>
+          <text x="${x + 41}" y="${y + 24}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--svg-bat-txt)">${label}</text>
+          <text x="${x + 70}" y="${y + 26}" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff">+</text>
+        </g>
+      `;
+    }
+
+    // 繪製小燈泡（cx, cy 為玻璃球中心）
+    function drawBulb(cx, cy, state, options = {}) {
+      const scale = options.scale || 1;
+      const ghost = options.ghost || false;
+      const topLabel = options.topLabel !== undefined ? options.topLabel : null;
+      const bottomLabel = options.bottomLabel || null;
+
+      if (ghost) {
+        return `
+          <g transform="translate(${cx}, ${cy}) scale(${scale}) translate(${-cx}, ${-cy})" opacity="0.7">
+            <circle cx="${cx}" cy="${cy}" r="26" fill="var(--svg-ghost-bg)" stroke="var(--svg-ghost-ink)" stroke-width="2.5" stroke-dasharray="6 4" />
+            <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--svg-ghost-ink)">已拿掉</text>
+            ${bottomLabel ? `<text x="${cx}" y="${cy + 54}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--svg-ghost-ink)">${bottomLabel}</text>` : ''}
+          </g>
+        `;
+      }
+
+      let glow = '';
+      let glassFill = 'var(--svg-bulb-off)';
+      let filamentColor = 'var(--svg-ghost-ink)';
+      let defaultTop = '熄滅 ❌';
+      let labelColor = 'var(--svg-muted)';
+
+      if (state === 'dim') {
+        glow = `<circle cx="${cx}" cy="${cy}" r="33" fill="#fef08a" opacity="0.38" />`;
+        glassFill = '#fef9c3';
+        filamentColor = '#d97706';
+        defaultTop = '變暗了 🌙';
+        labelColor = 'var(--svg-dim)';
+      } else if (state === 'normal') {
+        glow = `<circle cx="${cx}" cy="${cy}" r="40" fill="#fde047" opacity="0.52" />`;
+        glassFill = '#fef08a';
+        filamentColor = '#d97706';
+        defaultTop = '普通亮 ⭐';
+        labelColor = 'var(--svg-normal)';
+      } else if (state === 'bright') {
+        glow = `
+          <circle cx="${cx}" cy="${cy}" r="52" fill="#facc15" opacity="0.42" />
+          <circle cx="${cx}" cy="${cy}" r="39" fill="#fde047" opacity="0.72" />
+          <g stroke="#eab308" stroke-width="3.5" stroke-linecap="round">
+            <line x1="${cx}" y1="${cy - 50}" x2="${cx}" y2="${cy - 38}" />
+            <line x1="${cx - 36}" y1="${cy - 36}" x2="${cx - 27}" y2="${cy - 27}" />
+            <line x1="${cx + 36}" y1="${cy - 36}" x2="${cx + 27}" y2="${cy - 27}" />
+            <line x1="${cx - 48}" y1="${cy}" x2="${cx - 36}" y2="${cy}" />
+            <line x1="${cx + 48}" y1="${cy}" x2="${cx + 36}" y2="${cy}" />
+          </g>
+        `;
+        glassFill = '#fef08a';
+        filamentColor = '#ea580c';
+        defaultTop = '超級亮 ⭐⭐⭐';
+        labelColor = 'var(--svg-bright)';
+      }
+
+      const finalTop = topLabel === null ? defaultTop : topLabel;
+
+      return `
+        <g transform="translate(${cx}, ${cy}) scale(${scale}) translate(${-cx}, ${-cy})">
+          ${glow}
+          <circle cx="${cx}" cy="${cy}" r="26" fill="${glassFill}" stroke="var(--svg-bulb-stroke)" stroke-width="2.5" />
+          <path d="M ${cx - 9} ${cy + 13} L ${cx - 6} ${cy - 4} Q ${cx} ${cy - 11} ${cx + 6} ${cy - 4} L ${cx + 9} ${cy + 13}" fill="none" stroke="${filamentColor}" stroke-width="3" stroke-linecap="round" />
+          <rect x="${cx - 13}" y="${cy + 22}" width="26" height="14" rx="4" fill="#94a3b8" stroke="var(--svg-bulb-stroke)" stroke-width="2" />
+          <line x1="${cx - 12}" y1="${cy + 27}" x2="${cx + 12}" y2="${cy + 27}" stroke="#334155" stroke-width="1.5" />
+          <line x1="${cx - 12}" y1="${cy + 32}" x2="${cx + 12}" y2="${cy + 32}" stroke="#334155" stroke-width="1.5" />
+          <path d="M ${cx - 6} ${cy + 36} L ${cx + 6} ${cy + 36} L ${cx + 4} ${cy + 42} L ${cx - 4} ${cy + 42} Z" fill="#334155" />
+          ${finalTop ? `<text x="${cx}" y="${cy - 48}" text-anchor="middle" font-size="14" font-weight="800" fill="${labelColor}">${finalTop}</text>` : ''}
+          ${bottomLabel ? `<text x="${cx}" y="${cy + 58}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-ink)">${bottomLabel}</text>` : ''}
+        </g>
+      `;
+    }
+
+    // =============================
+    // 章節一：自由組合實驗室
+    // =============================
+    let batMode = 'single';   // 'single' | 'series' | 'parallel'
+    let bulbMode = 'single';  // 'single' | 'series' | 'parallel'
+    let removeBat = false;
+    let removeBulb = false;
+
+    const batButtons = document.querySelectorAll('#batGroup .mode-btn');
+    const bulbButtons = document.querySelectorAll('#bulbGroup .mode-btn');
+    const removeBatBtn = document.getElementById('removeBatBtn');
+    const removeBulbBtn = document.getElementById('removeBulbBtn');
+    const circuitSvg = document.getElementById('circuitSvg');
+    const statusBanner = document.getElementById('statusBanner');
+    const statusIcon = document.getElementById('statusIcon');
+    const statusText = document.getElementById('statusText');
+    const obsBrightness = document.getElementById('obsBrightness');
+    const obsBrightnessSub = document.getElementById('obsBrightnessSub');
+    const obsDuration = document.getElementById('obsDuration');
+    const obsDurationSub = document.getElementById('obsDurationSub');
+    const obsCircuit = document.getElementById('obsCircuit');
+    const obsCircuitSub = document.getElementById('obsCircuitSub');
+    const discoveryBox = document.getElementById('discoveryBox');
+
+    batButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        batMode = btn.dataset.bat;
+        removeBat = false;
+        batButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderLab();
+      });
+    });
+
+    bulbButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        bulbMode = btn.dataset.bulb;
+        removeBulb = false;
+        bulbButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderLab();
+      });
+    });
+
+    removeBatBtn.addEventListener('click', () => {
+      if (batMode === 'single') return;
+      removeBat = !removeBat;
+      renderLab();
+    });
+
+    removeBulbBtn.addEventListener('click', () => {
+      if (bulbMode === 'single') return;
+      removeBulb = !removeBulb;
+      renderLab();
+    });
+
+    function voltToState(v) {
+      if (v <= 0) return 'off';
+      if (v < 1.2) return 'dim';
+      if (v < 2.2) return 'normal';
+      return 'bright';
+    }
+
+    function flowClassForState(state) {
+      if (state === 'bright') return 'current-flow-fast';
+      if (state === 'normal') return 'current-flow-normal';
+      if (state === 'dim') return 'current-flow-slow';
+      return '';
+    }
+
+    function renderLab() {
+      if (batMode === 'single') {
+        removeBatBtn.disabled = true;
+        removeBatBtn.classList.remove('active');
+        removeBatBtn.textContent = '🧪 拿掉 1 顆電池（需 2 顆）';
+      } else {
+        removeBatBtn.disabled = false;
+        removeBatBtn.classList.toggle('active', removeBat);
+        removeBatBtn.textContent = removeBat ? '🔄 把電池裝回去' : '🧪 拿掉 1 顆電池試試看';
+      }
+
+      if (bulbMode === 'single') {
+        removeBulbBtn.disabled = true;
+        removeBulbBtn.classList.remove('active');
+        removeBulbBtn.textContent = '🧪 拿掉 1 顆燈泡（需 2 顆）';
+      } else {
+        removeBulbBtn.disabled = false;
+        removeBulbBtn.classList.toggle('active', removeBulb);
+        removeBulbBtn.textContent = removeBulb ? '🔄 把燈泡裝回去' : '🧪 拿掉（壞掉）1 顆燈泡';
+      }
+
+      const batBroken = (batMode === 'series' && removeBat);
+      const batUnits = batBroken ? 0 : (batMode === 'series' ? 2 : 1);
+
+      const bulb1Broken = (bulbMode === 'series' && removeBulb) || batBroken;
+      const bulb2Broken = (bulbMode === 'series' && removeBulb) || (bulbMode === 'parallel' && removeBulb) || batBroken;
+
+      let unitsPerActiveBulb = 0;
+      if (!batBroken) {
+        if (bulbMode === 'single') unitsPerActiveBulb = batUnits;
+        else if (bulbMode === 'series') unitsPerActiveBulb = removeBulb ? 0 : batUnits / 2;
+        else if (bulbMode === 'parallel') unitsPerActiveBulb = batUnits;
+      }
+
+      const b1State = bulb1Broken ? 'off' : voltToState(unitsPerActiveBulb * 1.5);
+      const b2State = bulb2Broken ? 'off' : voltToState(unitsPerActiveBulb * 1.5);
+      const mainFlow = flowClassForState(b1State);
+
+      const topMainY = bulbMode === 'parallel' ? 105 : 120;
+      const botMainY = 262;
+
+      let wires = `
+        <path d="M 80 ${topMainY} L 80 ${botMainY}" fill="none" stroke="var(--svg-wire)" stroke-width="6" stroke-linecap="round" />
+        <path d="M 540 ${topMainY} L 540 ${botMainY}" fill="none" stroke="var(--svg-wire)" stroke-width="6" stroke-linecap="round" />
+      `;
+      let flows = '';
+      if (mainFlow) {
+        flows += `
+          <path d="M 540 ${botMainY} L 540 ${topMainY}" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+          <path d="M 80 ${topMainY} L 80 ${botMainY}" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+        `;
+      }
+
+      let bulbsSvg = '';
+      if (bulbMode === 'single') {
+        wires += `
+          <line x1="80" y1="120" x2="306" y2="120" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="314" y1="120" x2="540" y2="120" stroke="var(--svg-wire)" stroke-width="6" />
+        `;
+        if (mainFlow) {
+          flows += `
+            <line x1="540" y1="120" x2="314" y2="120" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="306" y1="120" x2="80" y2="120" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+          `;
+        }
+        bulbsSvg = drawBulb(310, 78, b1State);
+      } else if (bulbMode === 'series') {
+        wires += `
+          <line x1="80" y1="120" x2="211" y2="120" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="219" y1="120" x2="401" y2="120" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="409" y1="120" x2="540" y2="120" stroke="var(--svg-wire)" stroke-width="6" />
+        `;
+        if (mainFlow) {
+          flows += `
+            <line x1="540" y1="120" x2="409" y2="120" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="401" y1="120" x2="219" y2="120" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="211" y1="120" x2="80" y2="120" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+          `;
+        }
+        bulbsSvg = `
+          ${drawBulb(215, 78, b1State, { scale: 0.9, bottomLabel: '燈泡 1' })}
+          ${drawBulb(405, 78, b2State, { scale: 0.9, ghost: removeBulb, bottomLabel: '燈泡 2' })}
+        `;
+      } else {
+        wires += `
+          <line x1="80" y1="105" x2="145" y2="105" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="475" y1="105" x2="540" y2="105" stroke="var(--svg-wire)" stroke-width="6" />
+          <path d="M 145 105 L 145 72 L 306 72" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+          <path d="M 314 72 L 475 72 L 475 105" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+          <path d="M 145 105 L 145 154 L 306 154" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+          <path d="M 314 154 L 475 154 L 475 105" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+        `;
+        if (mainFlow) {
+          flows += `
+            <line x1="540" y1="105" x2="475" y2="105" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="145" y1="105" x2="80" y2="105" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <path d="M 475 105 L 475 72 L 314 72" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <path d="M 306 72 L 145 72 L 145 105" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+          `;
+          if (!removeBulb) {
+            flows += `
+              <path d="M 475 105 L 475 154 L 314 154" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+              <path d="M 306 154 L 145 154 L 145 105" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            `;
+          }
+        }
+        bulbsSvg = `
+          <circle cx="145" cy="105" r="5.5" fill="#2563eb" />
+          <circle cx="475" cy="105" r="5.5" fill="#ef4444" />
+          ${drawBulb(310, 40, b1State, { scale: 0.68, topLabel: '', bottomLabel: '燈泡 1' })}
+          ${drawBulb(310, 122, b2State, { scale: 0.68, ghost: removeBulb, topLabel: '', bottomLabel: '燈泡 2' })}
+        `;
+      }
+
+      let batsSvg = '';
+      if (batMode === 'single') {
+        wires += `
+          <line x1="80" y1="262" x2="268" y2="262" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="360" y1="262" x2="540" y2="262" stroke="var(--svg-wire)" stroke-width="6" />
+        `;
+        if (mainFlow) {
+          flows += `
+            <line x1="80" y1="262" x2="268" y2="262" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="360" y1="262" x2="540" y2="262" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+          `;
+        }
+        batsSvg = drawBattery(268, 242, '1.5V');
+      } else if (batMode === 'series') {
+        wires += `
+          <line x1="80" y1="262" x2="190" y2="262" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="282" y1="262" x2="338" y2="262" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="430" y1="262" x2="540" y2="262" stroke="var(--svg-wire)" stroke-width="6" />
+        `;
+        if (mainFlow) {
+          flows += `
+            <line x1="80" y1="262" x2="190" y2="262" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="282" y1="262" x2="338" y2="262" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="430" y1="262" x2="540" y2="262" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+          `;
+        }
+        batsSvg = `
+          ${drawBattery(190, 242, '電池1')}
+          ${drawBattery(338, 242, '電池2', removeBat)}
+        `;
+      } else {
+        wires += `
+          <line x1="80" y1="262" x2="170" y2="262" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="450" y1="262" x2="540" y2="262" stroke="var(--svg-wire)" stroke-width="6" />
+          <path d="M 170 262 L 170 230 L 268 230" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+          <path d="M 360 230 L 450 230 L 450 262" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+          <path d="M 170 262 L 170 294 L 268 294" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+          <path d="M 360 294 L 450 294 L 450 262" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+        `;
+        if (mainFlow) {
+          flows += `
+            <line x1="80" y1="262" x2="170" y2="262" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="450" y1="262" x2="540" y2="262" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <path d="M 170 262 L 170 230 L 268 230" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <path d="M 360 230 L 450 230 L 450 262" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+          `;
+          if (!removeBat) {
+            flows += `
+              <path d="M 170 262 L 170 294 L 268 294" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+              <path d="M 360 294 L 450 294 L 450 262" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            `;
+          }
+        }
+        batsSvg = `
+          <circle cx="170" cy="262" r="5.5" fill="#2563eb" />
+          <circle cx="450" cy="262" r="5.5" fill="#ef4444" />
+          ${drawBattery(268, 210, '電池1')}
+          ${drawBattery(268, 274, '電池2', removeBat)}
+        `;
+      }
+
+      const batLabelMap = { single: '1 顆電池', series: '2 顆電池串聯', parallel: '2 顆電池並聯' };
+      const bulbLabelMap = { single: '1 顆燈泡', series: '2 顆燈泡串聯', parallel: '2 顆燈泡並聯' };
+
+      circuitSvg.innerHTML = `
+        ${wires}
+        ${flows}
+        ${bulbsSvg}
+        ${batsSvg}
+        <text x="310" y="344" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-ink)">
+          目前組合：${batLabelMap[batMode]} ＋ ${bulbLabelMap[bulbMode]}
+        </text>
+      `;
+
+      if (b1State === 'off') {
+        statusBanner.className = 'status-banner danger';
+        statusIcon.textContent = '❌';
+        statusText.textContent = batBroken
+          ? '電池串聯少了一顆電池，變成斷路！電流過不去，燈泡全部熄滅！'
+          : '燈泡串聯少了一顆燈泡，整條路變成斷路！另一顆燈泡也熄滅了！';
+        obsBrightness.textContent = '熄滅 ❌';
+        obsBrightnessSub.textContent = '每顆分到 0 份電力';
+        obsDuration.textContent = '不會耗電';
+        obsDurationSub.textContent = '電路沒有接通';
+        obsCircuit.textContent = '斷路 ❌';
+        obsCircuitSub.textContent = '串聯少一顆就整組斷掉';
+        discoveryBox.innerHTML = '<strong>🔍 觀察發現：</strong>只要是「串聯」，不管是電池串聯還是燈泡串聯，少掉一顆就會變成<strong>斷路</strong>！';
+      } else {
+        if (b1State === 'bright') {
+          statusBanner.className = 'status-banner bright';
+          statusIcon.textContent = '✨';
+          obsBrightness.textContent = '超級亮 ⭐⭐⭐';
+          obsBrightnessSub.textContent = '每顆分到 2 份電力！';
+        } else if (b1State === 'normal') {
+          statusBanner.className = 'status-banner success';
+          statusIcon.textContent = '⭐';
+          obsBrightness.textContent = '普通亮 ⭐';
+          obsBrightnessSub.textContent = '每顆分到 1 份標準電力';
+        } else {
+          statusBanner.className = 'status-banner dim';
+          statusIcon.textContent = '🌙';
+          obsBrightness.textContent = '變暗了 🌙';
+          obsBrightnessSub.textContent = '每顆只分到 0.5 份電力';
+        }
+
+        const activeBats = (batMode === 'parallel' && !removeBat) ? 2 : (batMode === 'series' ? 2 : 1);
+        const activeBulbs = (bulbMode === 'parallel' && !removeBulb) ? 2 : (bulbMode === 'series' ? 2 : 1);
+
+        if (batMode === 'parallel' && !removeBat && bulbMode !== 'parallel') {
+          obsDuration.textContent = '超級持久 🔋🔋';
+          obsDurationSub.textContent = '2 顆電池輪流分擔';
+        } else if (batMode === 'series' && bulbMode === 'parallel' && !removeBulb) {
+          obsDuration.textContent = '最快沒電 ⚡⚡';
+          obsDurationSub.textContent = '同時供給兩顆超亮燈泡！';
+        } else if (bulbMode === 'series') {
+          obsDuration.textContent = '用得較久 🔋';
+          obsDurationSub.textContent = '燈泡串聯電流較小';
+        } else {
+          obsDuration.textContent = activeBats === 2 && activeBulbs === 2 ? '標準時間 🔋' : '普通 / 較快';
+          obsDurationSub.textContent = `目前 ${activeBats} 顆電池供 ${activeBulbs} 顆燈泡`;
+        }
+
+        obsCircuit.textContent = '通路 ✅';
+        obsCircuitSub.textContent = removeBat || removeBulb ? '並聯少一顆依然是通路！' : '電流順利流動中';
+
+        if (batMode === 'series' && bulbMode === 'series') {
+          statusText.textContent = '【電池串聯 ＋ 燈泡串聯】兩顆電池變強，但電力要平分給兩顆燈泡 → 跟 1 顆接 1 顆一樣亮！';
+          discoveryBox.innerHTML = '<strong>🤯 驚喜發現：</strong>2 顆電池串聯（2 份電力）÷ 2 顆燈泡串聯 ＝ 每顆燈泡還是分到 <strong>1 份電力</strong>，所以是「普通亮 ⭐」喔！';
+        } else if (batMode === 'series' && bulbMode === 'parallel') {
+          statusText.textContent = removeBulb
+            ? '【電池串聯 ＋ 燈泡並聯】拿掉燈泡 2，燈泡 1 依然超級亮！'
+            : '【電池串聯 ＋ 燈泡並聯】兩顆燈泡各自都拿到 2 份電力 → 兩顆都超級亮！';
+          discoveryBox.innerHTML = '<strong>🏆 亮度冠軍：</strong>「電池串聯 ＋ 燈泡並聯」是 4 種雙顆組合中最亮的，兩顆都超級亮 ⭐⭐⭐，不過電池也會最快沒電喔！';
+        } else if (batMode === 'parallel' && bulbMode === 'series') {
+          statusText.textContent = '【電池並聯 ＋ 燈泡串聯】電池只有 1 份電力，又要分給兩顆燈泡 → 兩顆都變暗了！';
+          discoveryBox.innerHTML = '<strong>🌙 省電慢跑組：</strong>電池並聯只給出 1 份電力，再被 2 顆串聯燈泡平分，每顆只有 <strong>0.5 份電力</strong>，所以最暗但能亮很久！';
+        } else if (batMode === 'parallel' && bulbMode === 'parallel') {
+          statusText.textContent = '【電池並聯 ＋ 燈泡並聯】兩條路各自拿到 1 份標準電力，兩顆都普通亮，而且少一顆也不會斷！';
+          discoveryBox.innerHTML = '<strong>🛡️ 最穩固組合：</strong>電池並聯＋燈泡並聯，就算各拿掉一顆電池和一顆燈泡，剩下的燈泡依然會亮 ✅！';
+        } else {
+          statusText.textContent = '通路成功！試著把電池和燈泡同時選「2 顆串聯」或「2 顆並聯」看看會發生什麼事！';
+          discoveryBox.innerHTML = '<strong>💡 小提示：</strong>試試看上方「2 顆電池串聯 ＋ 2 顆燈泡串聯」，猜猜看燈泡會變亮還是普通亮？';
+        }
+      }
+    }
+
+    // =============================
+    // 章節二：電線彎曲陷阱大挑戰
+    // =============================
+    const trapsData = [
+      {
+        tab: '陷阱 1：上下並排電池',
+        title: '陷阱 1：電池上下並排，電線彎成 S 型！',
+        desc: '兩顆電池上下平行放著，看起來好像「並聯」，但仔細看電線怎麼接的？',
+        options: [
+          '電池並聯（燈泡普通亮）',
+          '電池串聯（燈泡超級亮）',
+          '電池裝反了，燈泡不會亮'
+        ],
+        answer: 1,
+        explain: '別被「上下並排」騙了！用手指從電池 1 的正極（+）出發 → 經過燈泡 → 進到電池 2 的負極（-） → 從電池 2 的正極（+）出來，斜斜的電線又連回電池 1 的負極（-）！<strong>沒有任何岔路口</strong>，所以其實是「電池串聯」喔！',
+        renderSvg: (revealed) => {
+          const flow = revealed
+            ? `
+              <path d="M 352 150 L 480 150 L 480 65 L 304 65" fill="none" stroke="#facc15" stroke-width="4.5" class="current-flow-fast" />
+              <path d="M 296 65 L 120 65 L 120 218 L 260 218" fill="none" stroke="#facc15" stroke-width="4.5" class="current-flow-fast" />
+              <path d="M 352 218 L 395 218 L 395 184 L 210 184 L 210 150 L 260 150" fill="none" stroke="#facc15" stroke-width="4.5" class="current-flow-fast" />
+            `
+            : '';
+          const badge = revealed
+            ? `<text x="300" y="264" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-warn)">✅ 破案：電線只是轉彎，沒有岔路口 → 這是「電池串聯」！</text>`
+            : `<text x="300" y="264" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-muted)">❓ 請用手指順著電線走一遍，猜猜這是什麼接法？</text>`;
+          return `
+            <path d="M 352 150 L 480 150 L 480 65 L 304 65" fill="none" stroke="var(--svg-wire)" stroke-width="6" stroke-linejoin="round" />
+            <path d="M 296 65 L 120 65 L 120 218 L 260 218" fill="none" stroke="var(--svg-wire)" stroke-width="6" stroke-linejoin="round" />
+            <path d="M 352 218 L 395 218 L 395 184 L 210 184 L 210 150 L 260 150" fill="none" stroke="var(--svg-wire)" stroke-width="6" stroke-linejoin="round" />
+            ${flow}
+            ${drawBattery(260, 130, '電池1')}
+            ${drawBattery(260, 198, '電池2')}
+            ${drawBulb(300, 32, revealed ? 'bright' : 'off', { scale: 0.72, topLabel: revealed ? '超級亮 ⭐⭐⭐' : '？' })}
+            ${badge}
+          `;
+        }
+      },
+      {
+        tab: '陷阱 2：橫排燈泡分叉線',
+        title: '陷阱 2：兩顆燈泡排成一橫排，看起來像串聯？',
+        desc: '兩顆燈泡左右排在一起，但看看電線是從哪裡接過去的！',
+        options: [
+          '燈泡串聯（兩顆都變暗）',
+          '燈泡並聯（兩顆一樣亮）',
+          '電路短路了，不會亮'
+        ],
+        answer: 1,
+        explain: '雖然兩顆燈泡排成一橫排，但你仔細看左邊和右邊各有「藍色與紅色分叉節點」！電線分成了兩條獨立路線分別給燈泡 1 和燈泡 2，所以其實是「燈泡並聯」喔！',
+        renderSvg: (revealed) => {
+          const flow = revealed
+            ? `
+              <path d="M 346 210 L 500 210 L 500 95 L 440 95" fill="none" stroke="#facc15" stroke-width="4" class="current-flow-normal" />
+              <path d="M 160 95 L 100 95 L 100 210 L 254 210" fill="none" stroke="#facc15" stroke-width="4" class="current-flow-normal" />
+              <path d="M 440 95 L 440 50 L 220 50 L 220 95 L 214 95" fill="none" stroke="#facc15" stroke-width="4" class="current-flow-normal" />
+              <path d="M 206 95 L 160 95" fill="none" stroke="#facc15" stroke-width="4" class="current-flow-normal" />
+              <path d="M 440 95 L 394 95" fill="none" stroke="#facc15" stroke-width="4" class="current-flow-normal" />
+              <path d="M 386 95 L 386 142 L 160 142 L 160 95" fill="none" stroke="#facc15" stroke-width="4" class="current-flow-normal" />
+            `
+            : '';
+          const nodes = revealed
+            ? `<circle cx="160" cy="95" r="7" fill="#2563eb" /><circle cx="440" cy="95" r="7" fill="#ef4444" />`
+            : `<circle cx="160" cy="95" r="5" fill="var(--svg-wire)" /><circle cx="440" cy="95" r="5" fill="var(--svg-wire)" />`;
+          const badge = revealed
+            ? `<text x="300" y="264" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-ok)">✅ 破案：找到兩個分叉節點！這是「燈泡並聯」！</text>`
+            : `<text x="300" y="264" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-muted)">❓ 兩顆燈泡排一排，真的是串聯嗎？</text>`;
+          return `
+            <path d="M 346 210 L 500 210 L 500 95 L 440 95" fill="none" stroke="var(--svg-wire)" stroke-width="6" stroke-linejoin="round" />
+            <path d="M 160 95 L 100 95 L 100 210 L 254 210" fill="none" stroke="var(--svg-wire)" stroke-width="6" stroke-linejoin="round" />
+            <path d="M 440 95 L 440 50 L 220 50 L 220 95 L 214 95" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+            <line x1="160" y1="95" x2="206" y2="95" stroke="var(--svg-wire)" stroke-width="5" />
+            <line x1="440" y1="95" x2="394" y2="95" stroke="var(--svg-wire)" stroke-width="5" />
+            <path d="M 386 95 L 386 142 L 160 142 L 160 95" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+            ${flow}
+            ${nodes}
+            ${drawBattery(254, 190, '1.5V')}
+            ${drawBulb(210, 62, revealed ? 'normal' : 'off', { scale: 0.72, topLabel: '', bottomLabel: '燈泡1' })}
+            ${drawBulb(390, 62, revealed ? 'normal' : 'off', { scale: 0.72, topLabel: '', bottomLabel: '燈泡2' })}
+            ${badge}
+          `;
+        }
+      },
+      {
+        tab: '陷阱 3：L 型轉彎大迷宮',
+        title: '陷阱 3：一顆在左、一顆在上，電線轉了好多個彎！',
+        desc: '電線轉了好多個 90 度直角，兩顆燈泡也擺在不同方向，這是哪一種接法？',
+        options: [
+          '燈泡串聯（兩顆都變暗）',
+          '燈泡並聯（兩顆一樣亮）',
+          '斷路不會亮'
+        ],
+        answer: 0,
+        explain: '電線轉彎再多次，只要「沒有分叉出第二條路」，就通通都是同一條路！兩顆燈泡依序串在同一條線上，所以是「燈泡串聯」，兩顆都會變暗喔！',
+        renderSvg: (revealed) => {
+          const flow = revealed
+            ? `
+              <path d="M 346 210 L 490 210 L 490 66 L 304 66" fill="none" stroke="#facc15" stroke-width="4" class="current-flow-slow" />
+              <path d="M 296 66 L 120 66 L 120 136" fill="none" stroke="#facc15" stroke-width="4" class="current-flow-slow" />
+              <path d="M 128 136 L 180 136 L 180 210 L 254 210" fill="none" stroke="#facc15" stroke-width="4" class="current-flow-slow" />
+            `
+            : '';
+          const badge = revealed
+            ? `<text x="300" y="264" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-warn)">✅ 破案：完全沒有岔路口！轉彎再多也還是「燈泡串聯」！</text>`
+            : `<text x="300" y="264" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-muted)">❓ 電線轉了這麼多彎，到底有沒有分叉呢？</text>`;
+          return `
+            <path d="M 346 210 L 490 210 L 490 66 L 304 66" fill="none" stroke="var(--svg-wire)" stroke-width="6" stroke-linejoin="round" />
+            <path d="M 296 66 L 120 66 L 120 136" fill="none" stroke="var(--svg-wire)" stroke-width="6" stroke-linejoin="round" />
+            <path d="M 128 136 L 180 136 L 180 210 L 254 210" fill="none" stroke="var(--svg-wire)" stroke-width="6" stroke-linejoin="round" />
+            ${flow}
+            ${drawBattery(254, 190, '1.5V')}
+            ${drawBulb(300, 34, revealed ? 'dim' : 'off', { scale: 0.72, topLabel: revealed ? '變暗 🌙' : '？', bottomLabel: '燈泡1' })}
+            ${drawBulb(124, 102, revealed ? 'dim' : 'off', { scale: 0.72, topLabel: '', bottomLabel: '燈泡2' })}
+            ${badge}
+          `;
+        }
+      },
+      {
+        tab: '陷阱 4：裝反的串聯電池',
+        title: '陷阱 4：兩顆電池排成一直線，但小心看正負極！',
+        desc: '兩顆電池排在一直線上，電線也都有接好，燈泡會超級亮嗎？',
+        options: [
+          '電池串聯，燈泡超級亮',
+          '電池裝反了（+ 對 +），燈泡不會亮',
+          '變成電池並聯，燈泡普通亮'
+        ],
+        answer: 1,
+        explain: '抓到陷阱了！電池 1 的紅色正極（+）竟然頂著電池 2 的紅色正極（+）！兩顆電池方向相反，推力互相抵銷，所以燈泡<strong>不會亮</strong>！',
+        renderSvg: (revealed) => {
+          const mark = revealed
+            ? `<circle cx="300" cy="200" r="24" fill="none" stroke="var(--svg-danger)" stroke-width="4" />
+               <text x="300" y="168" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-danger)">⚠️ + 對 + 裝反了！</text>`
+            : '';
+          const badge = revealed
+            ? `<text x="300" y="264" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-danger)">❌ 破案：兩顆電池正極對正極互相抵銷 → 燈泡不會亮！</text>`
+            : `<text x="300" y="264" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-muted)">❓ 排成一直線就一定是通路嗎？放大看看電池符號！</text>`;
+          return `
+            <path d="M 186 200 L 110 200 L 110 92 L 296 92" fill="none" stroke="var(--svg-wire)" stroke-width="6" stroke-linejoin="round" />
+            <path d="M 414 200 L 490 200 L 490 92 L 304 92" fill="none" stroke="var(--svg-wire)" stroke-width="6" stroke-linejoin="round" />
+            <line x1="278" y1="200" x2="322" y2="200" stroke="var(--svg-wire)" stroke-width="6" />
+            ${drawBattery(186, 180, '電池1', false, false)}
+            ${drawBattery(330, 180, '電池2', false, true)}
+            ${drawBulb(300, 56, 'off', { scale: 0.82, topLabel: revealed ? '不會亮 ❌' : '？' })}
+            ${mark}
+            ${badge}
+          `;
+        }
+      },
+      {
+        tab: '陷阱 5：燈泡接錯位置',
+        title: '陷阱 5：電線都有接到燈泡，怎麼還是不亮？',
+        desc: '電池只有 1 顆也接成一個圈圈了，但仔細看電線接到燈泡的哪裡！',
+        options: [
+          '燈泡接成通路，會正常發亮',
+          '兩條電線都接到側邊螺紋，沒接底部黑點 → 不會亮',
+          '電池沒電了'
+        ],
+        answer: 1,
+        explain: '小燈泡一定要一條電線接「側邊金屬螺紋」，另一條電線接「最下面的黑色接點」，電流才會經過燈絲！兩條都接在側邊金屬螺紋，電流直接繞過去，燈泡就<strong>不會亮</strong>喔！',
+        renderSvg: (revealed) => {
+          const mark = revealed
+            ? `<circle cx="300" cy="116" r="14" fill="none" stroke="var(--svg-danger)" stroke-width="3.5" stroke-dasharray="4 3" />
+               <text x="418" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="var(--svg-danger)">⚠️ 底部接點沒接到！</text>`
+            : '';
+          const badge = revealed
+            ? `<text x="300" y="264" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-danger)">❌ 破案：電流沒經過燈絲，燈泡不會亮！</text>`
+            : `<text x="300" y="264" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-muted)">❓ 放大看看電線接到燈泡的哪兩個地方？</text>`;
+          return `
+            <path d="M 254 205 L 130 205 L 130 98 L 288 98" fill="none" stroke="var(--svg-wire)" stroke-width="6" stroke-linejoin="round" />
+            <path d="M 346 205 L 470 205 L 470 98 L 312 98" fill="none" stroke="var(--svg-wire)" stroke-width="6" stroke-linejoin="round" />
+            ${drawBattery(254, 185, '1.5V')}
+            ${drawBulb(300, 72, 'off', { scale: 1.0, topLabel: revealed ? '不會亮 ❌' : '？' })}
+            <circle cx="288" cy="98" r="5" fill="#ef4444" />
+            <circle cx="312" cy="98" r="5" fill="#ef4444" />
+            ${mark}
+            ${badge}
+          `;
+        }
+      }
+    ];
+
+    let currentTrapIdx = 0;
+    const trapSolved = new Array(trapsData.length).fill(false);
+
+    const trapNav = document.getElementById('trapNav');
+    const trapTitle = document.getElementById('trapTitle');
+    const trapDesc = document.getElementById('trapDesc');
+    const trapSvg = document.getElementById('trapSvg');
+    const trapOptions = document.getElementById('trapOptions');
+    const trapFeedback = document.getElementById('trapFeedback');
+
+    function renderTrap() {
+      trapNav.innerHTML = '';
+      trapsData.forEach((t, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'trap-tab' + (idx === currentTrapIdx ? ' active' : '') + (trapSolved[idx] ? ' solved' : '');
+        btn.textContent = (trapSolved[idx] ? '✅ ' : '') + t.tab;
+        btn.addEventListener('click', () => {
+          currentTrapIdx = idx;
+          renderTrap();
+        });
+        trapNav.appendChild(btn);
+      });
+
+      const trap = trapsData[currentTrapIdx];
+      trapTitle.textContent = trap.title;
+      trapDesc.textContent = trap.desc;
+      trapSvg.innerHTML = trap.renderSvg(trapSolved[currentTrapIdx]);
+
+      trapOptions.innerHTML = '';
+      const labels = ['A', 'B', 'C'];
+      trap.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        if (trapSolved[currentTrapIdx] && idx === trap.answer) {
+          btn.classList.add('correct');
+        }
+        btn.disabled = trapSolved[currentTrapIdx];
+        btn.innerHTML = `<span class="opt-tag">${labels[idx]}</span><span>${opt}</span>`;
+        btn.addEventListener('click', () => handleTrapAnswer(idx));
+        trapOptions.appendChild(btn);
+      });
+
+      if (trapSolved[currentTrapIdx]) {
+        trapFeedback.className = 'feedback-box show ok';
+        trapFeedback.innerHTML = `<strong>🔍 破案秘訣：</strong>${trap.explain}`;
+      } else {
+        trapFeedback.className = 'feedback-box';
+        trapFeedback.innerHTML = '';
+      }
+    }
+
+    // 小測驗與陷阱音效（Web Audio API，零外部依賴）
+    let _quizAudioCtx = null;
+    function playQuizSound(isCorrect) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!_quizAudioCtx) _quizAudioCtx = new AC();
+        if (_quizAudioCtx.state === 'suspended') _quizAudioCtx.resume();
+        const now = _quizAudioCtx.currentTime;
+        const notes = isCorrect ? [523.25, 659.25, 783.99] : [330, 246.94];
+        notes.forEach((freq, idx) => {
+          const osc = _quizAudioCtx.createOscillator();
+          const gain = _quizAudioCtx.createGain();
+          osc.type = isCorrect ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.09 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + (isCorrect ? 0.22 : 0.26));
+          osc.connect(gain);
+          gain.connect(_quizAudioCtx.destination);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + (isCorrect ? 0.24 : 0.28));
+        });
+      } catch (e) {}
+    }
+
+    function handleTrapAnswer(selectedIdx) {
+      const trap = trapsData[currentTrapIdx];
+      trapSolved[currentTrapIdx] = true;
+      trapSvg.innerHTML = trap.renderSvg(true);
+
+      const buttons = trapOptions.querySelectorAll('.option-btn');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === trap.answer) btn.classList.add('correct');
+        else if (idx === selectedIdx) btn.classList.add('wrong');
+      });
+
+      const isOk = selectedIdx === trap.answer;
+      playQuizSound(isOk);
+      trapFeedback.className = isOk ? 'feedback-box show ok' : 'feedback-box show no';
+      trapFeedback.innerHTML = isOk
+        ? `<strong>⭕ 太厲害了，你沒被騙到！</strong> ${trap.explain}`
+        : `<strong>❌ 差一點被電線騙到囉！</strong> ${trap.explain}`;
+
+      const navBtns = trapNav.querySelectorAll('.trap-tab');
+      if (navBtns[currentTrapIdx]) {
+        navBtns[currentTrapIdx].classList.add('solved');
+        navBtns[currentTrapIdx].textContent = '✅ ' + trap.tab;
+      }
+    }
+
+    // =============================
+    // 章節四：電路小博士測驗（10 題）
+    // =============================
+    const quizData = [
+      {
+        question: '1. 觀察下面這張電路圖，兩顆電池是「負極(-) 接 正極(+)」排成一列，請問這是哪一種接法？',
+        diagram: `
+          <svg viewBox="0 0 420 110" width="100%" height="auto" role="img" aria-label="兩顆電池正極接負極圖示">
+            <line x1="20" y1="55" x2="80" y2="55" stroke="var(--svg-wire)" stroke-width="4" />
+            <line x1="172" y1="55" x2="220" y2="55" stroke="var(--svg-wire)" stroke-width="4" />
+            <line x1="312" y1="55" x2="395" y2="55" stroke="var(--svg-wire)" stroke-width="4" />
+            ${drawBattery(80, 35, '電池1')}
+            ${drawBattery(220, 35, '電池2')}
+          </svg>
+        `,
+        options: ['電池串聯', '電池並聯', '燈泡並聯'],
+        answer: 0,
+        explain: '一顆電池的負極（-）接另一顆電池的正極（+），沒有分叉，就是「電池串聯」。'
+      },
+      {
+        question: '2. 用 2 顆相同的電池接 1 個小燈泡，請問哪一種接法會讓小燈泡「最亮」？',
+        diagram: '',
+        options: ['2 顆電池並聯', '2 顆電池串聯', '兩種接法一樣亮'],
+        answer: 1,
+        explain: '電池串聯會把兩顆電池的電力加在一起，推力變大，所以小燈泡會「超級亮」！'
+      },
+      {
+        question: '3. 小明想要帶手電筒去露營，希望燈泡「亮得最久」不要太快沒電，他應該把 2 顆電池怎麼接？',
+        diagram: '',
+        options: ['2 顆電池並聯', '2 顆電池串聯', '把兩顆電池正極對正極直接頂在一起'],
+        answer: 0,
+        explain: '電池並聯時兩顆電池並肩分擔電力，雖然亮度跟 1 顆差不多，但可以使用得「最久」喔！'
+      },
+      {
+        question: '4. 觀察下面的「電池並聯」電路圖，如果把下面那顆「電池 2」拿掉，小燈泡會怎樣？',
+        diagram: `
+          <svg viewBox="0 0 420 130" width="100%" height="auto" role="img" aria-label="電池並聯拿掉一顆示意圖">
+            <path d="M 40 65 L 110 65" stroke="var(--svg-wire)" stroke-width="4" />
+            <path d="M 310 65 L 380 65" stroke="var(--svg-wire)" stroke-width="4" />
+            <path d="M 110 65 L 110 35 L 160 35" fill="none" stroke="var(--svg-wire)" stroke-width="4" />
+            <path d="M 252 35 L 310 35 L 310 65" fill="none" stroke="var(--svg-wire)" stroke-width="4" />
+            <path d="M 110 65 L 110 95 L 160 95" fill="none" stroke="var(--svg-wire)" stroke-width="4" />
+            <path d="M 252 95 L 310 95 L 310 65" fill="none" stroke="var(--svg-wire)" stroke-width="4" />
+            ${drawBattery(160, 15, '電池1')}
+            ${drawBattery(160, 75, '電池2', true)}
+          </svg>
+        `,
+        options: ['立刻熄滅，變成斷路', '繼續發亮，而且亮度差不多', '會變得比原本亮 2 倍'],
+        answer: 1,
+        explain: '因為電池並聯有兩條路，拿掉下面這顆電池，上面那條路還是完整通路，所以燈泡會繼續亮！'
+      },
+      {
+        question: '5. 觀察下面這張電路圖，兩顆燈泡各自走上下兩條分開的電線，請問這是哪一種接法？',
+        diagram: `
+          <svg viewBox="0 0 420 160" width="100%" height="auto" role="img" aria-label="兩顆燈泡並聯示意圖">
+            <path d="M 40 80 L 110 80" stroke="var(--svg-wire)" stroke-width="4" />
+            <path d="M 310 80 L 380 80" stroke="var(--svg-wire)" stroke-width="4" />
+            <path d="M 110 80 L 110 48 L 205 48" fill="none" stroke="var(--svg-wire)" stroke-width="4" />
+            <path d="M 215 48 L 310 48 L 310 80" fill="none" stroke="var(--svg-wire)" stroke-width="4" />
+            <path d="M 110 80 L 110 124 L 205 124" fill="none" stroke="var(--svg-wire)" stroke-width="4" />
+            <path d="M 215 124 L 310 124 L 310 80" fill="none" stroke="var(--svg-wire)" stroke-width="4" />
+            <circle cx="110" cy="80" r="5" fill="#2563eb" />
+            <circle cx="310" cy="80" r="5" fill="#ef4444" />
+            ${drawBulb(210, 22, 'normal', { scale: 0.65, topLabel: '' })}
+            ${drawBulb(210, 98, 'normal', { scale: 0.65, topLabel: '' })}
+          </svg>
+        `,
+        options: ['燈泡串聯', '燈泡並聯', '電池串聯'],
+        answer: 1,
+        explain: '電線分叉成兩條路，讓兩顆燈泡各自走一條路再匯合，這就是「燈泡並聯」！'
+      },
+      {
+        question: '6. 用 1 顆電池接 2 顆相同的燈泡，請問哪一種接法會讓每顆燈泡「變暗」？',
+        diagram: '',
+        options: ['2 顆燈泡串聯', '2 顆燈泡並聯', '兩種接法一樣亮'],
+        answer: 0,
+        explain: '燈泡串聯時，1 顆電池的電力要分給兩顆燈泡用，所以每顆燈泡都會比只接 1 顆時更暗！'
+      },
+      {
+        question: '7. 如果是「2 顆燈泡串聯」接成通路，突然其中 1 顆燈泡壞掉了，另一顆燈泡會怎樣？',
+        diagram: '',
+        options: ['不會亮，因為整條路變成斷路了', '繼續亮，而且變得更亮', '亮度不變'],
+        answer: 0,
+        explain: '燈泡串聯時兩顆燈泡走在同一條路上，只要壞掉一顆，整條路就斷了，另一顆也不會亮！'
+      },
+      {
+        question: '8. 家裡客廳和房間的電燈，關掉房間的燈時，客廳的燈還是亮的。請問家裡的電燈是哪一種接法？',
+        diagram: '',
+        options: ['燈泡串聯', '燈泡並聯', '電池串聯'],
+        answer: 1,
+        explain: '家裡的電燈是「燈泡並聯」，各有獨立的路線與開關，所以關掉一盞燈不會影響另一盞燈！'
+      },
+      {
+        question: '9. 把「2 顆電池串聯」起來，接上「2 顆燈泡串聯」，每顆燈泡的亮度和「1 顆電池接 1 顆燈泡」比起來會怎樣？',
+        diagram: '',
+        options: ['差不多一樣亮（普通亮）', '暗到幾乎看不見', '亮到會爆炸'],
+        answer: 0,
+        explain: '2 顆電池串聯提供 2 份電力，平分給 2 顆串聯的燈泡，每顆剛好分到 1 份電力，所以和 1 對 1 差不多亮喔！'
+      },
+      {
+        question: '10. 魔王陷阱題！看看下圖兩顆上下並排的電池，電線把上面電池的負極(-) 彎下去接下面電池的正極(+)，沒有岔路口，這是哪一種接法？',
+        diagram: `
+          <svg viewBox="0 0 420 150" width="100%" height="auto" role="img" aria-label="S型彎曲電池串聯圖">
+            <path d="M 246 42 L 360 42" stroke="var(--svg-wire)" stroke-width="4" />
+            <path d="M 60 110 L 160 110" stroke="var(--svg-wire)" stroke-width="4" />
+            <path d="M 252 110 L 295 110 L 295 76 L 125 76 L 125 42 L 160 42" fill="none" stroke="var(--svg-wire)" stroke-width="4" stroke-linejoin="round" />
+            ${drawBattery(160, 22, '電池1')}
+            ${drawBattery(160, 90, '電池2')}
+          </svg>
+        `,
+        options: ['電池串聯', '電池並聯', '電池裝反了'],
+        answer: 0,
+        explain: '電線只是彎下去連接，完全沒有分叉節點，而且是「負極接正極」，所以是「電池串聯」！'
+      }
+    ];
+
+    let quizIndex = 0;
+    let quizScore = 0;
+    let answered = false;
+
+    const quizBody = document.getElementById('quizBody');
+    const quizResult = document.getElementById('quizResult');
+    const quizProgressText = document.getElementById('quizProgressText');
+    const quizProgressBar = document.getElementById('quizProgressBar');
+    const quizQuestion = document.getElementById('quizQuestion');
+    const quizDiagramWrap = document.getElementById('quizDiagramWrap');
+    const quizOptions = document.getElementById('quizOptions');
+    const quizFeedback = document.getElementById('quizFeedback');
+    const nextBtn = document.getElementById('nextBtn');
+    const retryBtn = document.getElementById('retryBtn');
+
+    function renderQuiz() {
+      const q = quizData[quizIndex];
+      answered = false;
+
+      quizProgressText.textContent = `第 ${quizIndex + 1} 題 / 共 ${quizData.length} 題`;
+      quizProgressBar.style.width = `${((quizIndex + 1) / quizData.length) * 100}%`;
+      quizQuestion.textContent = q.question;
+
+      if (q.diagram) {
+        quizDiagramWrap.style.display = 'block';
+        quizDiagramWrap.innerHTML = q.diagram;
+      } else {
+        quizDiagramWrap.style.display = 'none';
+        quizDiagramWrap.innerHTML = '';
+      }
+
+      quizOptions.innerHTML = '';
+      const labels = ['A', 'B', 'C'];
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="opt-tag">${labels[idx]}</span><span>${opt}</span>`;
+        btn.addEventListener('click', () => handleAnswer(idx));
+        quizOptions.appendChild(btn);
+      });
+
+      quizFeedback.className = 'feedback-box';
+      quizFeedback.textContent = '';
+      nextBtn.style.display = 'none';
+      nextBtn.textContent = quizIndex === quizData.length - 1 ? '看測驗成績 🏆' : '下一題 ➜';
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (answered) return;
+      answered = true;
+
+      const q = quizData[quizIndex];
+      const buttons = quizOptions.querySelectorAll('.option-btn');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.answer) btn.classList.add('correct');
+        else if (idx === selectedIdx) btn.classList.add('wrong');
+      });
+
+      const isCorrect = selectedIdx === q.answer;
+      playQuizSound(isCorrect);
+      if (isCorrect) {
+        quizScore += 1;
+        quizFeedback.className = 'feedback-box show ok';
+        quizFeedback.innerHTML = `<strong>⭕ 答對了！</strong> ${q.explain}`;
+      } else {
+        quizFeedback.className = 'feedback-box show no';
+        quizFeedback.innerHTML = `<strong>❌ 再想想看！</strong> ${q.explain}`;
+      }
+
+      nextBtn.style.display = 'inline-block';
+    }
+
+    nextBtn.addEventListener('click', () => {
+      quizIndex += 1;
+      if (quizIndex < quizData.length) {
+        renderQuiz();
+      } else {
+        showResult();
+      }
+    });
+
+    function showResult() {
+      quizBody.style.display = 'none';
+      quizResult.style.display = 'block';
+
+      const total = quizData.length;
+      const points = quizScore * 10;
+      let emoji = '🌟';
+      let title = '表現不錯喔！';
+      let msg = '再回實驗室和電線陷阱區玩一下，很快就能拿 100 分！';
+
+      if (quizScore === total) {
+        emoji = '🏆';
+        title = '100 分！你是超級電路小博士！';
+        msg = '電池、燈泡的串並聯還有彎曲電線陷阱都難不倒你，太厲害了！';
+      } else if (quizScore >= 7) {
+        emoji = '👏';
+        title = '很棒！電路小達人！';
+        msg = '已經掌握大部分重點了，再挑戰一次就能拿滿分！';
+      }
+
+      document.getElementById('resultEmoji').textContent = emoji;
+      document.getElementById('resultTitle').textContent = title;
+      document.getElementById('resultScore').textContent = `你的成績：${points} 分（答對 ${quizScore} / ${total} 題）`;
+      document.getElementById('resultMsg').textContent = msg;
+    }
+
+    retryBtn.addEventListener('click', () => {
+      quizIndex = 0;
+      quizScore = 0;
+      quizBody.style.display = 'block';
+      quizResult.style.display = 'none';
+      renderQuiz();
+    });
+
+    // 初始化互動實驗室、陷阱與測驗
+    renderLab();
+    renderTrap();
+    renderQuiz();
+  </script>
+
+  <!-- 側欄自動目錄、收合與雙桌布主題同步 -->
+  <script>
+  (function(){
+    var SB_KEY = 'science_sb_collapsed_v1';
+    var THEME_KEY = 'science_theme_v1';
+    var body = document.body;
+    var closeBtn = document.getElementById('sbCloseBtn');
+    var openBtn = document.getElementById('sbOpenBtn');
+    var backdrop = document.getElementById('sbBackdrop');
+    var tocEl = document.getElementById('sbToc');
+    var themeToggleBtn = document.getElementById('themeToggleBtn');
+    var themeFabBtn = document.getElementById('themeFabBtn');
+    var mq = window.matchMedia('(max-width: 980px)');
+
+    function syncThemeButtons() {
+      var isDark = body.classList.contains('theme-dark');
+      var label = isDark ? '☀️ 切換白桌布' : '🌙 切換黑桌布';
+      if (themeToggleBtn) {
+        var leftSpan = themeToggleBtn.querySelector('.sb-t-left');
+        if (leftSpan) leftSpan.textContent = label;
+        else themeToggleBtn.textContent = label;
+      }
+      if (themeFabBtn) themeFabBtn.textContent = label;
+    }
+
+    function toggleTheme() {
+      var isDark = body.classList.toggle('theme-dark');
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch(e){}
+      syncThemeButtons();
+    }
+
+    syncThemeButtons();
+    if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
+    if (themeFabBtn) themeFabBtn.addEventListener('click', toggleTheme);
+
+    function notifyResize(){
+      setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 240);
+    }
+    try {
+      if (!mq.matches && localStorage.getItem(SB_KEY) === '1') body.classList.add('sb-collapsed');
+    } catch(e){}
+
+    if (closeBtn) closeBtn.addEventListener('click', function(){
+      if (mq.matches) { body.classList.remove('sb-mobile-open'); }
+      else {
+        body.classList.add('sb-collapsed');
+        try { localStorage.setItem(SB_KEY, '1'); } catch(e){}
+        notifyResize();
+      }
+    });
+    if (openBtn) openBtn.addEventListener('click', function(){
+      if (mq.matches) { body.classList.add('sb-mobile-open'); }
+      else {
+        body.classList.remove('sb-collapsed');
+        try { localStorage.setItem(SB_KEY, '0'); } catch(e){}
+        notifyResize();
+      }
+    });
+    if (backdrop) backdrop.addEventListener('click', function(){ body.classList.remove('sb-mobile-open'); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') body.classList.remove('sb-mobile-open'); });
+
+    if (tocEl) {
+      var headings = Array.prototype.slice.call(document.querySelectorAll('h2')).filter(function(h){
+        return !h.closest('a.card') && !h.closest('.sb-aside');
+      });
+      var items = [], usedIds = {};
+      headings.forEach(function(h, idx){
+        var target = h.closest('section[id]') || h;
+        if (target !== h && usedIds[target.id]) target = h;
+        if (!target.id) { h.id = 'sb-sec-' + (idx + 1); target = h; }
+        usedIds[target.id] = true;
+        var label = h.textContent.replace(/\s+/g, ' ').trim();
+        if (!label) return;
+        var a = document.createElement('a');
+        a.href = '#' + target.id;
+        a.innerHTML = '<span class="sb-dot"></span><span></span>';
+        a.querySelector('span:last-child').textContent = label;
+        a.addEventListener('click', function(ev){
+          ev.preventDefault();
+          var el = document.getElementById(target.id);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setActive(idx);
+          if (mq.matches) body.classList.remove('sb-mobile-open');
+        });
+        tocEl.appendChild(a);
+        items.push({ el: target, link: a });
+      });
+      function setActive(activeIdx){
+        items.forEach(function(it, i){ it.link.classList.toggle('active', i === activeIdx); });
+      }
+      if (items.length) setActive(0);
+      var ticking = false;
+      window.addEventListener('scroll', function(){
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(function(){
+            ticking = false;
+            var y = window.scrollY + 120, cur = 0;
+            for (var i = 0; i < items.length; i++) {
+              if (items[i].el.getBoundingClientRect().top + window.scrollY <= y) cur = i;
+            }
+            setActive(cur);
+          });
+        }
+      }, { passive: true });
+    }
+  })();
+  </script>
+</body>
+</html>

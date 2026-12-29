@@ -1,0 +1,1959 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八大行星</title>
+<style>
+  :root{
+    --bg:#0a0f24;
+    --panel:rgba(22,31,70,.78);
+    --panel2:rgba(255,255,255,.05);
+    --line:rgba(160,180,255,.18);
+    --ink:#f2f4ff;
+    --muted:#aab3dc;
+    --sun:#ffd166;
+    --ok:#6ee7b7;
+    --no:#ff9ec4;
+    --ccw:#6ee7b7;
+    --cw:#ff9ec4;
+    --side:#7cc8ff;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-width:1280px;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, #26336f 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 25%, #1a2355 0%, transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+    font-size:17px;line-height:1.7;min-height:100vh;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.55;
+    background-image:
+      radial-gradient(1.2px 1.2px at 20px 30px,#fff,transparent),
+      radial-gradient(1px 1px at 140px 80px,#fff,transparent),
+      radial-gradient(1.5px 1.5px at 210px 190px,#ffeebb,transparent),
+      radial-gradient(1px 1px at 60px 220px,#fff,transparent),
+      radial-gradient(1px 1px at 180px 20px,#cfe3ff,transparent);
+    background-size:260px 260px;
+  }
+  .wrap{max-width:1760px;margin:0 auto;padding:0 20px 40px}
+  nav.top{display:flex;gap:6px;padding:8px 0;flex-wrap:wrap}
+  nav.top a{color:var(--muted);text-decoration:none;padding:4px 11px;border-radius:999px;border:1px solid var(--line);font-size:14.5px;white-space:nowrap}
+  nav.top a[aria-current]{color:#0a0f24;background:var(--sun);border-color:transparent;font-weight:700}
+
+  h2{font-size:19px;margin:0 0 8px;line-height:1.4}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .detail-panel,.panel.orbit{margin-top:14px}
+  .detail-panel{padding:10px 18px}
+
+  .btn{
+    background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--ink);
+    border-radius:12px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer
+  }
+  .btn:hover{background:rgba(255,255,255,.14)}
+  .btn.primary{background:var(--sun);color:#1d1a0b;border-color:transparent;font-weight:700}
+  .btn:disabled{opacity:.5;cursor:default}
+  .check{cursor:pointer;font-size:15px;color:var(--muted)}
+  .check input{width:18px;height:18px;accent-color:var(--sun);vertical-align:-3px}
+  .seg{display:inline-flex;background:rgba(255,255,255,.06);border-radius:999px;padding:4px;border:1px solid var(--line)}
+  .seg button{border:0;background:transparent;color:var(--muted);padding:5px 13px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+  .seg button.active{background:var(--sun);color:#1d1a0b;font-weight:700}
+
+  /* ---------- 行星外觀 ---------- */
+  /* .tilt 整個照自轉軸的角度轉，花紋和光環跟著斜；打光（::after）轉回來，亮面固定在左上 */
+  .planet{position:relative;width:var(--s);height:var(--s);flex:none}
+  .planet .tilt{position:absolute;inset:0;transform:rotate(var(--tilt,0deg))}
+  .planet .body{position:absolute;inset:0;border-radius:50%;z-index:2;overflow:hidden;background-size:100% 100%;background-repeat:no-repeat}
+  .planet .ring{
+    position:absolute;left:-55%;right:-55%;top:24%;bottom:24%;
+    background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;
+  }
+  .planet .ring.back{z-index:1}
+  .planet .ring.front{z-index:3}
+  .p-uranus .ring{left:-35%;right:-35%;top:36%;bottom:36%}
+  .planet svg.axis{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:5}
+  svg.axis line,svg.axis path{vector-effect:non-scaling-stroke;fill:none;stroke-linecap:round}
+  svg.axis .ax{stroke:#fff;stroke-width:2.5px}
+  svg.axis .ref{stroke:var(--sun);stroke-width:1.5px;stroke-dasharray:4 4}
+  svg.axis .arc{stroke:var(--sun);stroke-width:2px}
+  svg.axis text{font-size:9px;font-weight:700}
+  svg.axis .deg{fill:var(--sun)}
+  svg.axis .np{fill:#fff}
+  svg.axis .spin{stroke-width:2.5px}
+  svg.axis .ccw{stroke:var(--ccw)} svg.axis .cw{stroke:var(--cw)} svg.axis .side{stroke:var(--side)}
+  svg.axis polygon.side{fill:var(--side);stroke:none}
+  .c-side{color:var(--side)!important}
+  svg.axis polygon.ccw{fill:var(--ccw);stroke:none} svg.axis polygon.cw{fill:var(--cw);stroke:none}
+  .c-ccw{color:var(--ccw)!important} .c-cw{color:var(--cw)!important}
+  .legend-dot{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
+
+  /* 自轉軸和光環會伸出行星外面，四周留白才不會壓到旁邊 */
+  .planet.ax-on{margin:calc(var(--s) * .24) 0}
+  .planet.p-jupiter.ax-on{margin:calc(var(--s) * .215) 0}
+  .planet.p-saturn{margin-left:calc(var(--s) * .52);margin-right:calc(var(--s) * .52)}
+  .planet.p-uranus{margin:calc(var(--s) * .38) calc(var(--s) * .22)}
+
+  /* ---------- 太陽系一排 ---------- */
+  .system{position:relative;overflow:hidden;padding:0}
+  .system-inner{display:flex;align-items:stretch;justify-content:space-between;gap:6px;padding:2px 18px 4px 0;overflow-x:auto;scrollbar-width:thin}
+  /* 最左邊一欄：上面是太陽，下面是「自轉軸傾斜」「寬度」兩個列標題，高度和右邊每顆行星的數字列對齊 */
+  .lead{flex:none;width:128px;display:flex;flex-direction:column;padding-bottom:8px}
+  .lead .sunbox{flex:1;display:flex;align-items:center}
+  .lead .rl,.pick .rv{height:26px;line-height:26px;font-size:14px;border-top:1px solid var(--line);align-self:stretch;white-space:nowrap}
+  .lead .sp{height:48px}
+  .lead .rl{color:var(--muted);padding-left:14px;text-align:left}
+  .pick .rv{color:#fff;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+  .pick .rv.tl{margin-top:4px}
+  .lead .rl.first{margin-top:4px}
+  .lead .rl + .rl{margin-top:2px}
+  .sun{flex:none;width:96px;height:240px;border-radius:0 240px 240px 0;
+    background:radial-gradient(circle at 0% 50%, #fff7d1 0, #ffd166 45%, #ff9f43 100%);
+    box-shadow:0 0 60px 10px rgba(255,190,80,.35);display:flex;align-items:center;justify-content:center;color:#7a3f00;font-weight:800}
+  .pick{border:2px solid transparent;border-radius:16px;padding:6px 0;color:var(--ink);font:inherit;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:2px;flex:none;min-width:86px;transition:background .2s,border-color .2s,transform .2s}
+  /* 三種行星用背景顏色分類，同一類連成一整塊：岩石行星（橘紅）、氣體巨行星（紫）、冰巨行星（青藍） */
+  .k-rock{--kbg:rgba(175,215,60,.24);--kfg:#d2f07a}
+  .k-gas{--kbg:rgba(170,120,255,.24);--kfg:#c9a6ff}
+  .k-ice{--kbg:rgba(60,200,235,.22);--kfg:#8fe3f5}
+  .grp{display:flex;flex-direction:column;flex:1 1 auto;background:var(--kbg);border-radius:18px;padding:0 6px}
+  .grp .gh{text-align:center;font-size:17px;font-weight:800;line-height:26px;color:var(--kfg);letter-spacing:2px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .grp .gr{flex:1;display:flex;align-items:stretch;justify-content:space-around;gap:6px}
+  .pick{background:none}
+  .pick:hover{background:rgba(255,255,255,.08)}
+  .pick.sel{border-color:var(--sun);background:rgba(255,255,255,.07)}
+  .tag.kind{background:var(--kbg);border-color:var(--kfg);color:var(--kfg);font-weight:700}
+  .pick.talking{transform:translateY(-6px)}
+  .pick .num{font-size:20px;font-weight:800;color:var(--kfg,#fff);margin-right:5px;font-variant-numeric:tabular-nums}
+  .pick b{white-space:nowrap}
+  .pick .pw{flex:1;display:flex;align-items:center;justify-content:center}
+  .pick b{font-size:17px;height:24px;line-height:24px}
+  .pick small.en{color:var(--sun);font-size:14px;font-weight:700;height:20px;line-height:20px}
+
+  /* ---------- 詳細介紹 ---------- */
+  .detail{display:grid;grid-template-columns:230px minmax(0,1fr) clamp(290px,23vw,350px) clamp(150px,12vw,180px);gap:16px;align-items:center;min-height:300px}
+  .stage{display:flex;align-items:center;justify-content:center;height:280px}
+  .names .step{display:flex;gap:6px;align-self:center;flex:none}
+  .names .step .btn{font-size:14px;padding:6px 10px;white-space:nowrap}
+  .names{display:flex;align-items:baseline;gap:10px;flex-wrap:nowrap;white-space:nowrap}
+  .zh{font-size:clamp(32px,2.75vw,42px);font-weight:900;line-height:1.1}
+  .en{font-size:clamp(23px,2vw,30px);font-weight:700;color:var(--sun);font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+  .say{flex:none;align-self:center;width:42px;height:42px;border-radius:50%;border:0;background:var(--sun);font-size:22px;line-height:1;cursor:pointer;padding:0}
+  .say:hover{filter:brightness(1.1)}
+  .myth{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:4px}
+  .myth div{background:rgba(124,200,255,.09);border:1px solid rgba(124,200,255,.25);border-radius:12px;padding:3px 12px}
+  .myth dt{font-size:13px;color:var(--muted)}
+  .myth dd{margin:0;font-weight:700;font-size:16.5px;line-height:1.45}
+  .myth p{grid-column:1 / -1;margin:0;color:#dfe4ff;font-size:16px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+  .tag{font-size:14px;padding:2px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+  .speak{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px;align-items:center}
+  .speak .btn{font-size:17px;padding:9px 16px}
+  .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
+  .facts .wide{grid-column:1 / -1}
+  .facts div{background:var(--panel2);border-radius:12px;padding:4px 12px}
+  .facts dt{font-size:13px;color:var(--muted)}
+  .facts dd{margin:0;font-weight:700;font-size:16.5px;line-height:1.45}
+  .fun{margin:2px 0 0;padding:0;list-style:none}
+  .fun li{background:rgba(255,209,102,.08);border-left:4px solid var(--sun);border-radius:8px;padding:3px 12px;margin-top:5px;font-size:17px;line-height:1.5}
+  .fun em,.myth em{font-style:normal;color:var(--sun);font-weight:700}
+  .compare h2{font-size:15px;color:var(--muted);font-weight:400;margin:0}
+  .compare{text-align:center}
+  .compare-row{display:flex;align-items:flex-end;justify-content:center;gap:16px;min-height:110px;padding:6px 0}
+  .compare-row figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .compare-row figcaption{font-size:14px;color:var(--muted)}
+
+  /* ---------- 軌道圖 ---------- */
+  .orbit-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .orbit-head h2{margin:0}
+  .orbit-head > span{color:var(--sun);font-weight:700;font-variant-numeric:tabular-nums;min-width:108px}
+  .view-row{flex:1;min-width:380px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+  .view-row input{flex:1;accent-color:var(--sun)}
+  .view-row b{color:var(--sun);min-width:118px;text-align:right}
+  .orbit-grid{display:grid;grid-template-columns:1fr 1fr 420px;gap:14px;margin-top:8px;align-items:center}
+  .orbit-box{position:relative;height:500px;background:rgba(7,11,30,.45);border-radius:14px}
+  .orbit-box canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+  .side-col h2{font-size:16px}
+  .side-box{position:relative;height:220px}
+  .side-box canvas{position:absolute;inset:0;width:100%;height:100%}
+  .hint{color:var(--muted);font-size:13px}
+
+
+  /* ---------- 兩個小行星帶、木星守門員（從銀河系頁搬過來；樣式只套用在 .mv 這兩塊） ---------- */
+  .mv{margin-top:16px;--cyan:#8fe3f5}
+  .mv h2{font-size:22px;margin:0 0 6px}
+  .mv h3{font-size:18px;margin:0 0 4px;color:var(--sun)}
+  .mv em{font-style:normal;color:var(--sun)}
+  .mv .lead-txt{color:var(--muted);margin:0 0 12px}
+  .mv .ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .mv .ctrl .read{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+  .mv .cap{color:var(--muted);font-size:13.5px;margin:6px 2px 0}
+  .mv .card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+  .mv .card p{margin:0}
+  .mv .card + .card{margin-top:10px}
+  .mv .cvbox{position:relative;border-radius:16px;overflow:hidden;background:#03050d}
+  .mv .cvbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  /* 小行星帶 */
+  .mv .sd-grid{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:18px;align-items:start;margin-top:10px}
+  .mv .sd-box{aspect-ratio:1/1}
+  .mv .sd-stats{margin-top:0}
+  .mv .sd-now{font-size:18px;font-weight:700;margin-bottom:10px}
+  .mv .sd-now.day{border-color:rgba(255,209,102,.7)} .mv .sd-now.night{border-color:rgba(130,150,255,.5)}
+  .mv .card + .card{margin-top:10px}
+  .mv .belt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .mv .belt-box{height:520px}
+  .mv .belt-col h2{font-size:20px}
+  .mv .belt-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+  .mv .belt-cards .card + .card{margin-top:0}
+  /* 木星守門員 */
+  .mv .jup-grid{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:18px;align-items:start}
+  .mv .jup-box{aspect-ratio:1/1}
+  .mv .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+  .mv .stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+  .mv .stat small{display:block;color:var(--muted);font-size:13.5px}
+  .mv .stat b{font-size:26px;font-variant-numeric:tabular-nums}
+  .mv .stat.earth b{color:var(--ok)} .mv .stat.hit b{color:#ffb15c} .mv .stat.out b{color:var(--cyan)}
+  .mv .cmp{margin:12px 0}
+  .mv .cmp-row{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;align-items:center;gap:8px;margin:6px 0;font-size:15px}
+  .mv .cmp-bar{height:18px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}
+  .mv .cmp-bar i{display:block;height:100%;width:0;border-radius:9px;transition:width .4s}
+  .mv .cmp-row b{text-align:right;font-variant-numeric:tabular-nums}
+  .mv .cmp-msg{min-height:1.7em;font-weight:700;color:var(--sun)}
+  footer{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
+
+  /* === 左側可收合導覽側欄（維持原有深藍太空配色） === */
+  :root{--sb-w:264px}
+  body{padding-left:var(--sb-w);transition:padding-left .22s ease}
+  body.sb-collapsed{padding-left:0}
+  .sb-aside{
+    position:fixed;top:0;left:0;bottom:0;width:var(--sb-w);z-index:50;
+    display:flex;flex-direction:column;
+    background:rgba(10,15,36,.95);backdrop-filter:blur(12px);
+    border-right:1px solid var(--line);
+    overflow-y:auto;overscroll-behavior:contain;
+    transition:transform .22s ease;
+    scrollbar-width:thin;scrollbar-color:rgba(160,180,255,.25) transparent;
+  }
+  .sb-aside::-webkit-scrollbar{width:6px}
+  .sb-aside::-webkit-scrollbar-thumb{background:rgba(160,180,255,.22);border-radius:999px}
+  body.sb-collapsed .sb-aside{transform:translateX(-100%)}
+  .sb-brand{
+    display:flex;align-items:center;gap:12px;
+    padding:16px 16px 14px;border-bottom:1px solid var(--line);
+    text-decoration:none;color:var(--ink);
+  }
+  .sb-logo{
+    width:42px;height:42px;flex:0 0 42px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+    background:linear-gradient(135deg,#2a3b82,#151e48);
+    border:1px solid rgba(255,209,102,.35);
+    box-shadow:0 4px 12px rgba(0,0,0,.3);
+  }
+  .sb-brand-txt{min-width:0}
+  .sb-brand-title{font-size:16px;font-weight:800;line-height:1.25;color:var(--ink)}
+  .sb-brand-sub{font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
+  .sb-tools{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .sb-toggle{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:9px 13px;border-radius:12px;cursor:pointer;font:inherit;font-size:13.5px;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink);
+    transition:background .15s,border-color .15s;
+  }
+  .sb-toggle:hover{background:rgba(255,255,255,.1);border-color:rgba(255,209,102,.45)}
+  .sb-toggle .sb-t-left{display:flex;align-items:center;gap:7px;font-weight:700}
+  .sb-toggle .sb-t-right{font-size:12px;color:var(--muted)}
+  .sb-sec{padding:12px 12px 14px;border-bottom:1px solid var(--line)}
+  .sb-sec:last-child{border-bottom:none}
+  .sb-sec-title{
+    font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);
+    padding:0 6px 8px;
+  }
+  .sb-toc,.sb-series{display:flex;flex-direction:column;gap:3px}
+  .sb-toc a{
+    display:flex;align-items:flex-start;gap:9px;
+    padding:7px 10px;border-radius:11px;border:1px solid transparent;
+    text-decoration:none;color:#cfd6f8;font-size:13.5px;line-height:1.45;
+    transition:background .14s,border-color .14s,color .14s;
+  }
+  .sb-toc a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+  .sb-toc a .sb-dot{
+    width:7px;height:7px;flex:0 0 7px;border-radius:50%;margin-top:6px;
+    background:rgba(170,179,220,.45);transition:background .14s;
+  }
+  .sb-toc a.active{
+    background:rgba(255,209,102,.13);border-color:rgba(255,209,102,.42);
+    color:var(--sun,#ffd166);font-weight:700;
+  }
+  .sb-toc a.active .sb-dot{background:var(--sun,#ffd166)}
+  .sb-series a{
+    display:flex;align-items:center;gap:8px;
+    padding:7px 10px;border-radius:11px;border:1px solid transparent;
+    text-decoration:none;color:#dce2ff;font-size:14px;line-height:1.4;
+    transition:background .14s,border-color .14s,color .14s;
+  }
+  .sb-series a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+  .sb-series a .sb-num{
+    font-size:11.5px;color:var(--muted);min-width:22px;white-space:nowrap;font-variant-numeric:tabular-nums;
+  }
+  .sb-series a[aria-current="page"]{
+    background:rgba(124,200,255,.14);border-color:rgba(124,200,255,.45);
+    color:#9cd6ff;font-weight:700;
+  }
+  .sb-series a[aria-current="page"] .sb-num{color:#9cd6ff}
+  .sb-open{
+    position:fixed;top:12px;left:12px;z-index:60;
+    display:none;align-items:center;gap:7px;
+    padding:7px 13px;border-radius:999px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700;
+    background:rgba(15,22,52,.92);color:var(--ink);
+    border:1px solid rgba(255,209,102,.45);backdrop-filter:blur(8px);
+    box-shadow:0 4px 16px rgba(0,0,0,.45);
+    transition:background .15s,border-color .15s;
+  }
+  .sb-open:hover{background:rgba(28,39,88,.96);border-color:var(--sun,#ffd166)}
+  body.sb-collapsed .sb-open{display:inline-flex}
+  body.sb-collapsed .wrap{padding-top:46px}
+  .sb-backdrop{
+    display:none;position:fixed;inset:0;z-index:45;
+    background:rgba(4,7,20,.62);backdrop-filter:blur(2px);
+  }
+  .sb-ctrlbar{
+    position:sticky;top:0;z-index:25;
+    display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;
+    padding:8px 16px;margin:0 0 8px;
+    background:rgba(10,15,36,.88);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  body.sb-collapsed .sb-ctrlbar{padding-left:130px}
+  body.sb-collapsed .wrap.has-ctrlbar{padding-top:0}
+  @media (max-width:980px){
+    body,body.sb-collapsed{padding-left:0}
+    .sb-aside{transform:translateX(-100%)}
+    body.sb-mobile-open .sb-aside{transform:translateX(0)}
+    body.sb-mobile-open .sb-backdrop{display:block}
+    .sb-open{display:inline-flex}
+    body.sb-mobile-open .sb-open{display:none}
+    .wrap{padding-top:50px}
+    .wrap.has-ctrlbar{padding-top:0}
+    .sb-ctrlbar{padding-left:120px}
+  }
+</style>
+</head>
+<body>
+<button type="button" class="sb-open" id="sbOpenBtn" aria-label="展開側欄">☰ 選單</button>
+<div class="sb-backdrop" id="sbBackdrop"></div>
+<aside class="sb-aside" id="sbAside" aria-label="課程導覽側欄">
+  <a class="sb-brand" href="../moon_and_planet.html">
+    <div class="sb-logo">🌙</div>
+    <div class="sb-brand-txt">
+      <div class="sb-brand-title">兒童天文教室</div>
+      <div class="sb-brand-sub">月亮與行星・互動圖解</div>
+    </div>
+  </a>
+  <div class="sb-tools">
+    <button type="button" class="sb-toggle" id="sbCloseBtn">
+      <span class="sb-t-left">◧ 收合側欄</span>
+      <span class="sb-t-right">全寬畫布</span>
+    </button>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-sec-title">本章節導覽</div>
+    <nav class="sb-toc" id="sbToc" aria-label="本章節導覽"></nav>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-sec-title">系列選單</div>
+    <nav class="sb-series" aria-label="系列選單">
+      <a href="../moon_and_planet.html"><span>🏠 首頁</span></a>
+      <a href="01_moon-phases.html"><span class="sb-num">01</span><span>🌙 月亮</span></a>
+      <a href="tides.html"><span class="sb-num">01 延伸</span><span>🌊 潮汐</span></a>
+      <a href="02_earth-moon-orbit.html"><span class="sb-num">02</span><span>🌍 地球公轉</span></a>
+      <a href="03_eclipses.html"><span class="sb-num">03</span><span>📅 未來20年日食月食</span></a>
+      <a href="total-eclipses.html"><span class="sb-num">03 延伸</span><span>🌘 日全食月全食</span></a>
+      <a href="04_planets.html" aria-current="page"><span class="sb-num">04</span><span>🪐 八大行星</span></a>
+      <a href="gravity.html"><span class="sb-num">04 延伸</span><span>🚀 重力與太空</span></a>
+      <a href="05_pluto.html"><span class="sb-num">05</span><span>🧊 冥王星</span></a>
+      <a href="06_milky-way.html"><span class="sb-num">06</span><span>🌌 銀河系</span></a>
+      <a href="07_universe.html"><span class="sb-num">07</span><span>🌠 宇宙</span></a>
+      <a href="08_quiz.html"><span class="sb-num">08</span><span>⭐ 小測驗</span></a>
+    </nav>
+  </div>
+</aside>
+<div class="wrap">
+<section class="panel system">
+    <div class="system-inner" id="system">
+      <div class="lead">
+        <div class="sunbox"><div class="sun" aria-hidden="true">太陽</div></div>
+        <div class="sp"></div>
+        <div class="rl first">自轉軸傾斜</div>
+        <div class="rl">寬度（地球＝1）</div>
+        <div class="rl">自轉（從北邊看）</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel detail-panel" id="detailPanel">
+    <div class="detail">
+      <div class="stage" id="stage"></div>
+      <div class="info">
+        <div class="names">
+          <span class="zh" id="dZh"></span><span class="en" id="dEn"></span>
+          <button class="say" id="sayEn" aria-label="聽英文怎麼唸" title="聽英文怎麼唸">🔊</button>
+          <span class="step"><button class="btn" id="prevP">◀ 上一顆</button><button class="btn" id="nextP">下一顆 ▶</button></span>
+        </div>
+        <div class="myth" id="dMyth"></div>
+        <div class="tags" id="dTags"></div>
+        <ul class="fun" id="dFun"></ul>
+      </div>
+      <dl class="facts">
+        <div><dt>離太陽</dt><dd id="dDist"></dd></div>
+        <div><dt>衛星（月亮）</dt><dd id="dMoons"></dd></div>
+        <div><dt>自轉一圈</dt><dd id="dDay"></dd></div>
+        <div><dt>繞太陽一圈（一年）</dt><dd id="dYear"></dd></div>
+        <div><dt>自轉軸傾斜</dt><dd id="dTilt"></dd></div>
+        <div><dt>自轉方向（從北邊往下看）</dt><dd id="dSpin"></dd></div>
+        <div class="wide"><dt>軌道面和黃道面的夾角</dt><dd id="dInc"></dd></div>
+      </dl>
+      <div class="compare">
+        <h2>📏 跟地球比大小（真實比例）</h2>
+        <div class="compare-row" id="compare"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel orbit">
+    <div class="orbit-head">
+      <h2>🌀 太陽系的軌道（黃道面）</h2>
+      <span id="oDate"></span>
+      <button class="btn primary" id="oPlay">▶ 播放</button>
+      <div class="seg" id="oSpeed">
+        <button data-v="0.0833">每秒 1 個月</button>
+        <button data-v="0.5" class="active">每秒半年</button>
+        <button data-v="5">每秒 5 年</button>
+      </div>
+      <button class="btn" id="oToday">回到今天</button>
+      <div class="seg" id="oLang" aria-label="行星名字的語言">
+        <button data-v="zh" class="active">名字：中文</button>
+        <button data-v="en">English</button>
+      </div>
+      <div class="view-row">
+        <span>觀看角度：側面</span>
+        <input type="range" id="oView" min="0" max="90" step="1" value="90" aria-label="觀看角度，從側面到從北邊往下看">
+        <span>從北邊往下看</span>
+        <b id="oViewInfo"></b>
+      </div>
+    </div>
+    <div class="orbit-grid">
+      <div class="orbit-box"><canvas id="orbitCanvas" aria-label="八大行星繞太陽的軌道圖，真實比例，畫到海王星"></canvas></div>
+      <div class="orbit-box"><canvas id="innerCanvas" aria-label="內圈四顆行星的軌道圖，真實比例，畫到火星"></canvas></div>
+      <div class="side-col">
+        <h2>從側面看：八條軌道幾乎在同一個平面</h2>
+        <div class="side-box"><canvas id="sideCanvas" aria-label="從側面看各行星軌道面和黃道面的夾角"></canvas></div>
+        <p class="hint">距離和橢圓軌道都照真實比例；太陽和行星的圓點有放大，不然會小到看不見。公轉方向：從北邊看都是逆時針。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ 兩個小行星帶 -->
+  <section class="panel mv" id="belts">
+    <div class="orbit-head">
+      <h2 style="margin:0">🪨 太陽系裡的兩個小行星帶</h2>
+      <div class="seg" id="bSpeed" aria-label="轉動速度">
+        <button data-v="0.0833">每秒 1 個月</button>
+        <button data-v="0.5" class="active">每秒半年</button>
+        <button data-v="5">每秒 5 年</button>
+      </div>
+      <div class="seg" id="bLang" aria-label="行星名字的語言">
+        <button data-v="zh" class="active">名字：中文</button>
+        <button data-v="en">English</button>
+      </div>
+    </div>
+    <p class="lead-txt" style="margin:8px 0 10px">太陽系裡有兩圈「碎石帶」：裡面一圈在<em>火星和木星中間</em>，外面一圈在<em>海王星外面</em>。</p>
+    <div class="belt-grid">
+      <div class="belt-col">
+        <div class="ctrl">
+          <h2 style="margin:0">① 主小行星帶</h2>
+          <span class="read" id="inRead"></span>
+        </div>
+        <div class="cvbox belt-box"><canvas id="inCanvas" aria-label="內太陽系：水星到木星，以及火星和木星中間的主小行星帶"></canvas></div>
+      </div>
+      <div class="belt-col">
+        <div class="ctrl">
+          <h2 style="margin:0">② 古柏帶</h2>
+          <span class="read" id="outRead"></span>
+        </div>
+        <div class="cvbox belt-box"><canvas id="outCanvas" aria-label="外太陽系：木星到海王星，以及海王星外面的古柏帶和冥王星"></canvas></div>
+      </div>
+    </div>
+    <p class="cap">距離照真實比例（1 天文單位＝地球到太陽的距離，大約 1.5 億公里）；行星的圓點有放大，不然會小到看不見。兩張圖的比例尺不一樣：右邊那張把左邊整張縮在中間一點點。</p>
+    <div class="belt-cards">
+      <div class="card"><h3>🪨 主小行星帶</h3><p>在火星和木星中間，離太陽大約 <em>2.2～3.3 天文單位</em>，有<em>幾百萬顆</em>岩石小行星。最大的是<em>穀神星</em>（直徑約 940 公里，現在算矮行星）。全部加起來還不到月球的 5% 重，彼此離得很遠，太空船飛過去不會撞到。</p></div>
+      <div class="card"><h3>🧊 古柏帶</h3><p>在海王星外面，大約 <em>30～50 天文單位</em>，住著很多<em>冰凍的小天體</em>，像太陽系的冷凍庫。<em>冥王星</em>就住在這裡（虛線是它扁扁的軌道）。2019 年，新視野號飛過一顆叫「阿羅科斯」的古柏帶天體，長得像<em>雪人</em>！</p></div>
+      <div class="card"><h3>🪐 木星留下的痕跡</h3><p>主小行星帶裡有幾條<em>空隙</em>（柯克伍德空隙）：在那裡繞一圈的時間剛好跟木星成簡單的比例（例如木星繞 1 圈、它繞 3 圈），一直被木星拉，就被清空了。木星<em>前面和後面 60 度</em>，還有兩群「<em>特洛伊小行星</em>」跟著木星一起跑。</p></div>
+    </div>
+  </section>
+
+  <!-- ④ 木星守門員 -->
+  <section class="panel mv" id="jupiter">
+    <h2>🛡️ 木星是太陽系的守門員？</h2>
+    <div class="jup-grid">
+      <div>
+        <div class="ctrl">
+          <button class="btn primary" id="jStart">▶ 放出 40 顆彗星</button>
+          <div class="seg" id="jMode">
+            <button data-v="1" class="active">🪐 有木星</button>
+            <button data-v="0">🚫 拿掉木星</button>
+          </div>
+          <div class="seg" id="jSpeed">
+            <button data-v="5">每秒 5 年</button>
+            <button data-v="15" class="active">每秒 15 年</button>
+            <button data-v="30">每秒 30 年</button>
+          </div>
+          <button class="btn" id="jNew">🎲 換一批彗星</button>
+        </div>
+        <div class="cvbox jup-box"><canvas id="jupCanvas" aria-label="彗星飛進太陽系，經過木星附近時被吸過去或甩出去的動畫"></canvas></div>
+        <p class="cap">示意動畫：為了看得清楚，<em>木星的引力放大了 10 倍</em>，撞上木星的範圍也放大了；距離也有壓縮，越外面縮得越多。</p>
+      </div>
+      <div>
+        <div class="card">
+          <h3>木星是怎麼「守門」的？</h3>
+          <p>木星是最重的行星，比其他七顆行星加起來還重<em>兩倍多</em>，引力很大。從太陽系外圍飛進來的彗星，經過木星附近時，可能<em>被吸過去撞上木星</em>，或像盪鞦韆一樣<em>被甩出太陽系</em>。這樣它們就沒辦法一次又一次回來，經過地球附近。</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>經過時間</small><b id="jYears">0</b> 年 / 300 年</div>
+          <div class="stat earth"><small>彗星穿過地球軌道</small><b id="jCross">0</b> 次</div>
+          <div class="stat hit"><small>撞上木星</small><b id="jHit">0</b> 顆</div>
+          <div class="stat out"><small>被甩出太陽系</small><b id="jOut">0</b> 顆</div>
+        </div>
+        <div class="card cmp">
+          <h3>比一比：300 年裡，彗星穿過地球軌道幾次？</h3>
+          <div class="cmp-row"><span>🪐 有木星</span><div class="cmp-bar"><i id="barWith" style="background:var(--ok)"></i></div><b id="cmpWith">—</b></div>
+          <div class="cmp-row"><span>🚫 拿掉木星</span><div class="cmp-bar"><i id="barWithout" style="background:var(--no)"></i></div><b id="cmpWithout">—</b></div>
+          <div class="cmp-msg" id="cmpMsg">先放一次「有木星」，再按「拿掉木星」放一次，看看差多少！（兩次放的是同一批彗星）</div>
+        </div>
+        <div class="card">
+          <h3>真的發生過！</h3>
+          <p>1994 年，「<em>舒梅克-李維 9 號</em>」彗星被木星的引力扯成 20 多塊，一塊一塊撞上木星，在木星上留下比地球還大的黑色疤痕。</p>
+        </div>
+        <div class="card">
+          <h3>🪐 土星呢？二號守門員！</h3>
+          <p>土星也會幫忙，但力氣比較小，像「<em>二號守門員</em>」：土星大約 95 個地球重，只有木星（約 318 個地球重）的<em>三成</em>；它離太陽也更遠（約 9.5 天文單位，木星是 5.2），繞一圈要 29.5 年，遇到飛進來的彗星機會少很多。土星能幫忙把一些冰凍的彗星甩出太陽系，不過有時候也會把它們往裡面推，交給木星「接手」。</p>
+        </div>
+        <div class="card">
+          <h3>小提醒</h3>
+          <p>掉到地上的太空石頭叫「<em>隕石</em>」，大部分其實來自主小行星帶。木星清掉了很多經過的彗星，但它<em>不是完美的盾牌</em>：科學家發現，木星有時候也會把小行星推往地球的方向。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel mv" id="solarday">
+    <div class="orbit-head">
+      <h2 style="margin:0">🕐 水星和金星的「一天」有多長？</h2>
+      <div class="seg" id="sdPlanet">
+        <button data-v="mercury" class="active">水星 Mercury</button>
+        <button data-v="venus">金星 Venus</button>
+      </div>
+      <div class="seg" id="sdSpeed">
+        <button data-v="5">每秒 5 天</button>
+        <button data-v="15" class="active">每秒 15 天</button>
+      </div>
+      <button class="btn primary" id="sdPlay">⏸ 暫停</button>
+      <button class="btn" id="sdReset">↺ 重來</button>
+    </div>
+    <div class="sd-grid">
+      <div class="cvbox sd-box"><canvas id="sdCanvas" aria-label="水星或金星繞太陽，表面站著一個小人，看他多久才看到下一次日出"></canvas></div>
+      <div>
+        <div class="stats sd-stats">
+          <div class="stat"><small>經過</small><b id="sdDays">0</b> 個地球天</div>
+          <div class="stat"><small>繞太陽（一年）</small><b id="sdYears">0.00</b> 圈</div>
+          <div class="stat"><small>自轉</small><b id="sdSpins">0.00</b> 圈</div>
+          <div class="stat earth"><small>小人看到日出</small><b id="sdRises">0</b> 次</div>
+        </div>
+        <div class="card sd-now" id="sdNow"></div>
+        <div class="card" id="sdInfo"></div>
+        <div class="card">
+          <h3>「自轉一圈」不等於「一天」</h3>
+          <p><em>自轉一圈</em>是對著遠方的星星轉一圈；<em>一天</em>是從日出到下一次日出。因為行星一邊自轉、一邊繞太陽，兩個不一樣長。地球也一樣：自轉一圈是 23 小時 56 分，一天是 24 小時，只是差得很少。</p>
+        </div>
+      </div>
+    </div>
+    <p class="cap">示意圖：從太陽系北邊往下看；行星畫得很大，軌道畫成圓形（水星真實的軌道比較扁，但平均算起來一樣是 176 個地球天）。小人站的地方照到太陽是白天，背對太陽是晚上。</p>
+  </section>
+
+  <footer>☀️ 冥王星以前也算行星，2006 年起被改叫「矮行星」，所以現在是八大行星喔！</footer>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const DEG = Math.PI / 180, TAU = Math.PI * 2;
+
+  // tilt：自轉軸傾斜（度）；inc：軌道面和黃道面的夾角（度）；node：升交點黃經（度）；T：公轉週期（年）；L0：2000 年初的平黃經（度）
+  // a：軌道半長軸（天文單位）；e：離心率（橢圓有多扁）；peri：近日點黃經（度）
+  const PLANETS = [
+    { id: 'mercury', zh: '水星', en: 'Mercury', myth: ['跑得最快的行星，用<em>眾神的信使</em>來命名', '墨丘利 Mercury：眾神的信使', '荷米斯 Hermes'], type: '岩石行星', d: 0.38, km: 4879,
+      au: 0.39, day: '約 59 天', year: '88 天', moons: '0 顆', tilt: 0.03, tiltNote: '幾乎直立', inc: 7.0, node: 48.33, a: 0.3871, e: 0.2056, peri: 77.46, T: 0.2408467, L0: 252.25, col: '#b9b2aa',
+      fun: ['<em>離太陽最近</em>，繞太陽<em>跑得最快</em>。', '幾乎沒有空氣，白天約 <em>430°C</em>，晚上會降到 <em>−180°C</em>。'] },
+    { id: 'venus', zh: '金星', en: 'Venus', myth: ['夜空中最亮、最美的行星，用<em>愛與美的女神</em>來命名', '維納斯 Venus：愛與美的女神', '阿芙蘿黛蒂 Aphrodite'], type: '岩石行星', d: 0.95, km: 12104,
+      au: 0.72, day: '約 243 天', year: '225 天', moons: '0 顆', tilt: 177.4, tiltNote: '幾乎整個倒過來', inc: 3.4, node: 76.68, a: 0.7233, e: 0.0068, peri: 131.53, T: 0.61519726, L0: 181.98, col: '#e9c77e',
+      fun: ['太陽系<em>最熱的行星</em>，約 <em>465°C</em>，比水星還熱！', '自轉方向<em>跟地球相反</em>，在金星上太陽是<em>從西邊升起</em>的。', '是夜空中<em>最亮的行星</em>：傍晚叫「<em>長庚星</em>」，清晨叫「<em>啟明星</em>」。'] },
+    { id: 'earth', zh: '地球', en: 'Earth', myth: ['<em>唯一不是用神命名</em>的行星，Earth 是古英語的「<em>土地</em>」', '特拉 Terra：大地女神', '蓋亞 Gaia：大地女神'], type: '岩石行星', d: 1, km: 12742,
+      au: 1, day: '約 24 小時', year: '365 天', moons: '1 顆', tilt: 23.4, tiltNote: '所以有四季', inc: 0, node: 0, a: 1.0, e: 0.0167, peri: 102.95, T: 1.0000174, L0: 100.46, col: '#5aa9f0',
+      fun: ['我們的家！目前<em>唯一知道有生命</em>的星球。', '表面大約 <em>70% 是海洋</em>，從太空看是一顆藍色的星球。'] },
+    { id: 'mars', zh: '火星', en: 'Mars', myth: ['紅得像血，用<em>戰神</em>來命名', '瑪爾斯 Mars：戰神', '阿瑞斯 Ares'], type: '岩石行星', d: 0.53, km: 6779,
+      au: 1.52, day: '約 24 小時 37 分', year: '687 天', moons: '2 顆', tilt: 25.2, tiltNote: '和地球差不多，也有四季', inc: 1.85, node: 49.56, a: 1.5237, e: 0.0934, peri: 336.04, T: 1.8808476, L0: 355.43, col: '#e8743f',
+      fun: ['土壤裡有很多<em>鐵鏽</em>，所以看起來紅紅的。', '有太陽系<em>最高的火山</em>「奧林帕斯山」，大約是聖母峰的 <em>2.5 倍</em>高。'] },
+    { id: 'jupiter', zh: '木星', en: 'Jupiter', myth: ['最大的行星，用<em>眾神之王</em>來命名', '朱比特 Jupiter：眾神之王', '宙斯 Zeus'], type: '氣體巨行星', d: 11.0, km: 139820,
+      au: 5.2, day: '約 10 小時', year: '約 12 年', moons: '90 多顆', tilt: 3.1, tiltNote: '幾乎直立', inc: 1.3, node: 100.47, a: 5.2026, e: 0.0484, peri: 14.75, T: 11.862615, L0: 34.40, col: '#dcb88c',
+      fun: ['<em>最大的行星</em>，裡面可以裝下 <em>1300 多個地球</em>！', '「<em>大紅斑</em>」是一個<em>比地球還大</em>的超級風暴，已經吹了好幾百年。'] },
+    { id: 'saturn', zh: '土星', en: 'Saturn', myth: ['用<em>農業之神</em>來命名，他是<em>朱比特的父親</em>', '薩圖恩 Saturn：農業之神', '克洛諾斯 Cronus'], type: '氣體巨行星', d: 9.14, km: 116460,
+      au: 9.54, day: '約 10.7 小時', year: '約 29 年', moons: '270 多顆', tilt: 26.7, tiltNote: '光環跟著一起斜', inc: 2.5, node: 113.66, a: 9.5371, e: 0.0542, peri: 92.43, T: 29.447498, L0: 49.94, col: '#ead9a0',
+      fun: ['有美麗的<em>光環</em>，是由好多<em>冰塊和石頭</em>組成的。', '它很「輕」，平均<em>密度比水還小</em>。如果有夠大的浴缸，它<em>會浮起來</em>！'] },
+    { id: 'uranus', zh: '天王星', en: 'Uranus', myth: ['<em>唯一直接用希臘神名</em>的行星，他是<em>克洛諾斯的父親</em>', '凱路斯 Caelus：天空之神', '烏拉諾斯 Ouranos：天空之神'], type: '冰巨行星', d: 4.0, km: 50724,
+      au: 19.2, day: '約 17 小時', year: '約 84 年', moons: '20 多顆', tilt: 97.8, tiltNote: '躺著轉', inc: 0.77, node: 74.02, a: 19.1913, e: 0.0472, peri: 170.96, T: 84.016846, L0: 313.23, col: '#8fdfe6',
+      fun: ['是「<em>躺著</em>」滾著轉的行星，自轉軸倒了大約 <em>98 度</em>。', '大氣裡的<em>甲烷</em>讓它看起來是<em>藍綠色</em>的。'] },
+    { id: 'neptune', zh: '海王星', en: 'Neptune', myth: ['藍得像海，用<em>海神</em>來命名', '涅普頓 Neptune：海神', '波塞頓 Poseidon'], type: '冰巨行星', d: 3.88, km: 49244,
+      au: 30.1, day: '約 16 小時', year: '約 165 年', moons: '16 顆', tilt: 28.3, tiltNote: '和地球差不多', inc: 1.77, node: 131.78, a: 30.069, e: 0.0086, peri: 44.97, T: 164.79132, L0: 304.88, col: '#6f95ff',
+      fun: ['<em>風最強</em>的行星，風速每小時超過 <em>2000 公里</em>。', '科學家先<em>用數學算出</em>它在哪裡，才用望遠鏡找到它。'] },
+  ];
+  const kindCls = p => p.type === '岩石行星' ? 'k-rock' : p.type === '氣體巨行星' ? 'k-gas' : 'k-ice';
+  const tiltText = p => p.tilt < 1 ? '約 0°' : p.tilt.toFixed(1) + '°';
+  // 傾斜超過 90° 就是「倒過來」：從黃道面北邊往下看，它是順時針自轉（金星、天王星）
+  // 天王星的自轉軸幾乎倒在軌道面上（97.8°），說順時針或逆時針都不貼切，所以另外寫「躺著轉」
+  const spinKind = p => p.tilt > 80 && p.tilt < 100 ? 'side' : p.tilt > 90 ? 'cw' : 'ccw';
+  const spinCls = p => 'c-' + spinKind(p);
+  const spinText = p => ({ ccw: '逆時針', cw: '順時針', side: '躺著轉' })[spinKind(p)];
+
+  // 自轉軸（白線，只畫露在行星外面的兩段）、垂直軌道面的方向（黃色虛線）、夾角的弧線
+  // 座標單位：行星半徑 = 50。full = true 時多寫度數和「北極」
+  function axisSvg(p, full, size) {
+    const t = p.tilt * DEG, sx = Math.sin(t), sy = -Math.cos(t), f = n => n.toFixed(1);
+    let s = `<svg class="axis" viewBox="-50 -50 100 100" aria-hidden="true">`;
+    if (p.tilt >= 1) {
+      s += `<line class="ref" x1="0" y1="-50" x2="0" y2="-72"/>`;
+      s += `<path class="arc" d="M0 -61 A61 61 0 0 1 ${f(61 * sx)} ${f(61 * sy)}"/>`;
+    }
+    s += `<line class="ax" x1="${f(50 * sx)}" y1="${f(50 * sy)}" x2="${f(68 * sx)}" y2="${f(68 * sy)}"/>`;
+    s += `<line class="ax" x1="${f(-50 * sx)}" y1="${f(-50 * sy)}" x2="${f(-68 * sx)}" y2="${f(-68 * sy)}"/>`;
+    // 自轉方向的箭頭：畫在北極那一端，跟著自轉軸一起斜。從行星自己的北極看一定是逆時針，
+    // 所以靠近我們的這一面是由左往右；金星、天王星倒過來之後，畫面上就變成反方向
+    const c = spinKind(p);
+    // 小行星上的箭頭會小到看不見，所以以北極為中心放大（最多 3 倍），讓箭頭至少約 7 像素
+    const k = Math.min(3, Math.max(1, 90 / size));
+    s += `<g transform="rotate(${p.tilt}) translate(0 -60) scale(${k.toFixed(2)}) translate(0 60)"><path class="spin ${c}" d="M-15 -60 A15 5 0 0 0 13 -58.2"/><polygon class="${c}" points="19,-61.5 11,-63.5 12.5,-54.5"/></g>`;
+    if (full) {
+      // 自轉軸接近直立時（水星、木星），自轉箭頭就在正上方，度數要往左讓開
+      s += `<text class="deg" x="${p.tilt < 12 ? -19 : -5}" y="-64" text-anchor="end">${tiltText(p)}</text>`;
+      // 自轉軸接近水平時（天王星），「北極」放在軸端的下方、往行星這邊靠，才不會伸到隔壁欄位
+      const flat = Math.abs(sx) > 0.8;
+      const nx = flat ? 72 * sx : 78 * sx, ny = flat ? 60 * sy + 31 : 78 * sy + 3;
+      const anchor = flat ? (sx > 0 ? 'end' : 'start') : Math.abs(sx) < 0.15 ? 'middle' : sx > 0 ? 'start' : 'end';
+      s += `<text class="np" x="${f(nx)}" y="${f(ny)}" text-anchor="${anchor}">北極</text>`;
+    }
+    return s + '</svg>';
+  }
+
+  // ---------- 3D 球體材質與光環繪製（每顆行星只算一次並快取 DataURL） ----------
+  const _texCache = {}, _ringCache = {};
+  const _clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const _mix = (a, b, t) => a + (b - a) * t;
+  const _smooth = (a, b, v) => { const t = _clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  function _hash3(ix, iy, iz) {
+    let n = Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(iz, 2147483647);
+    n = (n ^ (n >>> 13)) * 1274126177;
+    return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+  }
+  function _noise3(x, y, z) {
+    const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
+    const fx = x - ix, fy = y - iy, fz = z - iz;
+    const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy), uz = fz * fz * (3 - 2 * fz);
+    const n000 = _hash3(ix, iy, iz), n100 = _hash3(ix + 1, iy, iz);
+    const n010 = _hash3(ix, iy + 1, iz), n110 = _hash3(ix + 1, iy + 1, iz);
+    const n001 = _hash3(ix, iy, iz + 1), n101 = _hash3(ix + 1, iy, iz + 1);
+    const n011 = _hash3(ix, iy + 1, iz + 1), n111 = _hash3(ix + 1, iy + 1, iz + 1);
+    const nx00 = n000 + (n100 - n000) * ux, nx10 = n010 + (n110 - n010) * ux;
+    const nx01 = n001 + (n101 - n001) * ux, nx11 = n011 + (n111 - n011) * ux;
+    const nxy0 = nx00 + (nx10 - nx00) * uy, nxy1 = nx01 + (nx11 - nx01) * uy;
+    return nxy0 + (nxy1 - nxy0) * uz;
+  }
+  function _fbm3(x, y, z, oct = 4) {
+    let v = 0, amp = 0.5, f = 1;
+    for (let i = 0; i < oct; i++) {
+      v += amp * _noise3(x * f, y * f, z * f);
+      f *= 2.07; amp *= 0.5;
+    }
+    return v;
+  }
+
+  // 水星坑洞清單：[cx, cy, cz, r, ray]
+  const _MERCURY_CRATERS = [
+    [-0.28, -0.18, 0.94, 0.22, 1], [0.34, 0.22, 0.91, 0.19, 1], [-0.46, 0.35, 0.82, 0.16, 0],
+    [0.12, -0.45, 0.88, 0.15, 1], [0.55, -0.16, 0.82, 0.17, 0], [-0.12, 0.52, 0.85, 0.14, 0],
+    [-0.62, -0.05, 0.78, 0.18, 0], [0.22, 0.58, 0.78, 0.13, 0], [-0.32, -0.58, 0.75, 0.14, 0],
+    [0.02, 0.08, 0.99, 0.11, 0], [-0.18, 0.16, 0.97, 0.09, 0], [0.42, -0.42, 0.80, 0.12, 0],
+    [-0.52, -0.36, 0.77, 0.11, 0], [0.64, 0.28, 0.71, 0.14, 0], [-0.05, -0.25, 0.97, 0.08, 0],
+    [0.25, -0.05, 0.97, 0.08, 0], [-0.38, 0.08, 0.92, 0.09, 0], [0.08, 0.34, 0.94, 0.09, 0]
+  ].map(([x, y, z, r, ray]) => { const l = Math.hypot(x, y, z); return [x / l, y / l, z / l, r, ray]; });
+
+  // 地球大陸簡化高斯區塊：[latDeg, lonDeg, rLat, rLon, w]（聚焦東亞／台灣、歐亞、非、澳）
+  const _EARTH_LAND = [
+    [24, 121, 5.5, 4.2, 1.15],   // 台灣與琉球弧
+    [35, 138, 6, 4.5, 0.95],     // 日本列島
+    [32, 110, 16, 18, 1.35],     // 東亞與中國大陸
+    [15, 103, 10, 8, 1.05],      // 中南半島
+    [22, 79, 11, 9, 1.15],       // 印度半島
+    [52, 92, 16, 36, 1.35],      // 西伯利亞與北亞
+    [42, 65, 14, 24, 1.25],      // 中亞
+    [25, 45, 10, 12, 1.15],      // 阿拉伯半島
+    [50, 22, 12, 18, 1.15],      // 歐洲
+    [12, 18, 16, 22, 1.35],      // 北非／撒哈拉
+    [-12, 24, 18, 12, 1.25],     // 南非
+    [-2, 115, 8, 14, 0.88],      // 印尼／婆羅洲／菲律賓
+    [-25, 134, 11, 16, 1.25],    // 澳洲
+    [82, 0, 10, 180, 1.4],       // 北極冰冠
+    [-82, 0, 12, 180, 1.5]       // 南極洲
+  ];
+
+  function getPlanetTex(p) {
+    if (_texCache[p.id]) return _texCache[p.id];
+    const S = 220, cv = document.createElement('canvas');
+    cv.width = cv.height = S;
+    const ctx = cv.getContext('2d'), img = ctx.createImageData(S, S), d = img.data;
+    // 螢幕光源固定在左上方 (-0.38, -0.35, 0.856)，逆轉 --tilt 讓每顆行星轉正後陽光方向都一致
+    const ang = p.tilt * DEG, ca = Math.cos(ang), sa = Math.sin(ang);
+    const lsx = -0.38, lsy = -0.35, lsz = 0.856;
+    const lx = lsx * ca + lsy * sa, ly = -lsx * sa + lsy * ca, lz = lsz;
+    const id = p.id;
+
+    for (let py = 0; py < S; py++) {
+      const ny = (py + 0.5 - S / 2) / (S / 2 - 1);
+      for (let px = 0; px < S; px++) {
+        const nx = (px + 0.5 - S / 2) / (S / 2 - 1);
+        const r2 = nx * nx + ny * ny;
+        if (r2 > 1.02) continue;
+        const edgeAA = _clamp((1.01 - Math.sqrt(r2)) * (S * 0.45), 0, 1);
+        const nz = Math.sqrt(Math.max(0.0001, 1 - Math.min(1, r2)));
+        const lat = Math.asin(_clamp(-ny, -1, 1)); // 北緯為正 (-pi/2 .. +pi/2)
+        const lon = Math.atan2(nx, nz);            // 經度 (-pi .. +pi)
+        let r = 128, g = 128, b = 128;
+        let bnx = nx, bny = ny, bnz = nz;
+        let spec = 0, rimR = 0, rimG = 0, rimB = 0, rimA = 0, limbPow = 0.22, amb = 0.15;
+
+        if (id === 'mercury') {
+          const n1 = _fbm3(nx * 3.2 + 1.3, ny * 3.2 - 0.7, nz * 3.2 + 2.1, 5);
+          const n2 = _fbm3(nx * 11 + 4.1, ny * 11 + 1.9, nz * 11 - 3.4, 3);
+          let alb = 0.52 + (n1 - 0.5) * 0.34 + (n2 - 0.5) * 0.16;
+          // 撞擊坑與明亮輻射紋
+          for (let k = 0; k < _MERCURY_CRATERS.length; k++) {
+            const c = _MERCURY_CRATERS[k];
+            const dx = nx - c[0], dy = ny - c[1], dz = nz - c[2];
+            const dist = Math.hypot(dx, dy, dz), cr = c[3];
+            if (dist < cr * 2.8) {
+              const u = dist / cr;
+              if (u < 1.0) {
+                const bowl = Math.sin(u * Math.PI * 0.5);
+                const slope = Math.cos(u * Math.PI * 0.5) * 0.42 / (dist + 0.001);
+                bnx -= dx * slope; bny -= dy * slope;
+                alb -= (1 - u * u) * 0.08;
+              } else if (u < 1.32) {
+                const rim = Math.sin((u - 1) / 0.32 * Math.PI);
+                const slope = Math.cos((u - 1) / 0.32 * Math.PI) * 0.32 / (dist + 0.001);
+                bnx += dx * slope; bny += dy * slope;
+                alb += rim * 0.11;
+              }
+              if (c[4] && u > 0.85 && u < 2.8) {
+                const angC = Math.atan2(dy, dx);
+                const ray = Math.pow(Math.max(0, Math.cos(angC * 7 + k) * 0.5 + Math.cos(angC * 11 - k) * 0.5), 2);
+                alb += ray * (1 - (u - 0.85) / 1.95) * 0.16;
+              }
+            }
+          }
+          // 微地形法線擾動
+          bnx += (n2 - 0.5) * 0.18; bny += (_noise3(nx * 14, ny * 14, nz * 14) - 0.5) * 0.18;
+          const nl = Math.hypot(bnx, bny, bnz); bnx /= nl; bny /= nl; bnz /= nl;
+          r = 205 * alb; g = 196 * alb; b = 186 * alb;
+          limbPow = 0.08; amb = 0.12;
+
+        } else if (id === 'venus') {
+          // 金星：濃密硫酸雲層＋赤道 V 字形（人字形）高速雲帶
+          const vShift = Math.cos(lat * 1.35) * 1.35;
+          const w = _fbm3(nx * 2.4 + 3.1, ny * 2.4, nz * 2.4 + 1.7, 4);
+          const streak = _fbm3(Math.cos(lon + vShift) * 2.2 + w * 0.9, ny * 5.2 + w * 0.6, Math.sin(lon + vShift) * 2.2, 4);
+          const fine = _fbm3(nx * 7 + streak, ny * 10, nz * 7, 3);
+          const polar = _smooth(0.95, 1.35, Math.abs(lat));
+          const v = _clamp(streak * 0.65 + fine * 0.35 + polar * 0.22 - 0.1, 0, 1);
+          r = _mix(168, 252, v);
+          g = _mix(112, 226, v);
+          b = _mix(48, 168, Math.pow(v, 1.15));
+          rimR = 255; rimG = 222; rimB = 150; rimA = 0.32; limbPow = 0.28; amb = 0.18;
+
+        } else if (id === 'earth') {
+          // 地球：真實感大陸分佈（東亞／台灣、歐亞、非洲、澳洲）＋地形生物群系＋氣旋白雲＋藍天大氣光暈
+          const latD = lat / DEG, lonD = lon / DEG + 98; // 中心對準東經約 98°（東亞、台灣、印度洋、西太平洋）
+          let land = 0;
+          for (let k = 0; k < _EARTH_LAND.length; k++) {
+            const L = _EARTH_LAND[k];
+            const dLat = (latD - L[0]) / L[2];
+            let dLon = ((lonD - L[1] + 540) % 360 - 180) / L[3];
+            const d2 = dLat * dLat + dLon * dLon;
+            if (d2 < 3.2) land += L[4] * Math.exp(-d2 * 1.25);
+          }
+          const coastN = _fbm3(nx * 4.2 + 2.3, ny * 4.2 - 1.4, nz * 4.2 + 0.8, 5);
+          const detailN = _fbm3(nx * 12 + 5.1, ny * 12 + 3.2, nz * 12 - 2.7, 3);
+          const hVal = land * 0.68 + (coastN - 0.45) * 0.65 + (detailN - 0.5) * 0.22;
+          const absLat = Math.abs(latD);
+          if (absLat > 71 + (coastN - 0.5) * 9) {
+            // 南北極冰冠
+            r = 240; g = 246; b = 255;
+          } else if (hVal > 0.36) {
+            // 陸地：依緯度與濕度區分森林綠地、撒哈拉／中亞沙漠、高山雪峰
+            const arid = _smooth(14, 34, absLat) * (1 - _smooth(34, 52, absLat)) * _smooth(20, 92, 110 - lonD) + (coastN - 0.5) * 0.45;
+            const elev = _clamp((hVal - 0.36) * 2.2, 0, 1);
+            let lr = _mix(38, 86, detailN), lg = _mix(118, 158, coastN), lb = _mix(42, 56, detailN);
+            const dMask = _clamp(arid, 0, 1);
+            lr = _mix(lr, 212, dMask); lg = _mix(lg, 176, dMask); lb = _mix(lb, 112, dMask);
+            if (elev > 0.55) {
+              const m = _smooth(0.55, 0.92, elev);
+              lr = _mix(lr, 138, m); lg = _mix(lg, 122, m); lb = _mix(lb, 108, m);
+            }
+            r = lr; g = lg; b = lb;
+            bnx += (detailN - 0.5) * 0.14; bny += (coastN - 0.5) * 0.14;
+          } else {
+            // 海洋：深海藍＋大陸棚淺海松石藍＋陽光海面反光
+            const shelf = _smooth(0.22, 0.36, hVal);
+            r = _mix(12, 36, shelf);
+            g = _mix(58, 146, shelf);
+            b = _mix(138, 198, shelf);
+            spec = 0.38 * (1 - shelf * 0.5);
+          }
+          // 旋渦雲層（含赤道間熱帶輻合帶與中緯度氣旋雲系）
+          const swirl = _fbm3(nx * 3.1 - 1.8, ny * 3.8 + 0.9, nz * 3.1 + 4.2, 4);
+          const cRaw = _fbm3(nx * 5.5 + swirl * 1.1, ny * 6.5 - swirl * 0.8, nz * 5.5 + swirl, 4);
+          const itcz = Math.exp(-Math.pow(latD / 11, 2)) * 0.12;
+          const cloud = _smooth(0.50, 0.74, cRaw + itcz);
+          r = _mix(r, 250, cloud * 0.92);
+          g = _mix(g, 252, cloud * 0.92);
+          b = _mix(b, 255, cloud * 0.94);
+          spec *= (1 - cloud * 0.85);
+          rimR = 88; rimG = 178; rimB = 255; rimA = 0.52; limbPow = 0.18; amb = 0.16;
+
+        } else if (id === 'mars') {
+          // 火星：氧化鐵橘紅沙漠＋暗色玄武岩平原（大瑟提斯）＋水手號大峽谷＋南北極冠
+          const latD = lat / DEG, lonD = lon / DEG;
+          const n1 = _fbm3(nx * 3.0 + 0.7, ny * 3.0 - 2.1, nz * 3.0 + 1.4, 5);
+          const n2 = _fbm3(nx * 9.5 - 1.2, ny * 9.5 + 3.4, nz * 9.5, 3);
+          // 暗色高反照差區（大瑟提斯與南方暗帶）
+          const syrtis = Math.exp(-Math.pow((latD - 8) / 18, 2) - Math.pow((lonD - 18) / 14, 2)) * 0.55;
+          const mareS = Math.exp(-Math.pow((latD + 22) / 14, 2) - Math.pow((lonD + 12) / 36, 2)) * 0.45;
+          // 水手號峽谷（Valles Marineris）：赤道南側橫向深谷
+          const canyon = Math.exp(-Math.pow((latD + 11 - Math.sin(lon * 2) * 2.5) / 2.2, 2) - Math.pow((lonD + 18) / 24, 2));
+          // 奧林帕斯山與塔爾西斯火山
+          const olympus = Math.exp(-Math.pow((latD - 18) / 5.5, 2) - Math.pow((lonD + 42) / 5.5, 2));
+          const shade = _clamp(n1 * 0.75 + n2 * 0.25 - syrtis - mareS - canyon * 0.45 + olympus * 0.18, 0.08, 1);
+          r = _mix(92, 238, shade);
+          g = _mix(44, 128, Math.pow(shade, 1.15));
+          b = _mix(28, 74, Math.pow(shade, 1.3));
+          if (canyon > 0.2) { bny += (latD + 11) * 0.06 * canyon; }
+          bnx += (n2 - 0.5) * 0.2; bny += (n1 - 0.5) * 0.2;
+          // 南北極乾冰／水冰極冠
+          const cap = _smooth(70, 81, Math.abs(latD) + (n1 - 0.5) * 12);
+          r = _mix(r, 252, cap); g = _mix(g, 244, cap); b = _mix(b, 236, cap);
+          rimR = 245; rimG = 158; rimB = 104; rimA = 0.26; limbPow = 0.16; amb = 0.14;
+
+        } else if (id === 'jupiter') {
+          // 木星：真實感赤道區與雲帶（Zones & Belts）、藍灰羽狀雲（Festoons）與南半球大紅斑（Great Red Spot）
+          const latD = lat / DEG, lonD = lon / DEG;
+          const warp = (_fbm3(nx * 2.8, ny * 6.5, nz * 2.8, 4) - 0.5) * 7.5;
+          const eddy = (_fbm3(nx * 5.5 + warp * 0.15, ny * 18, nz * 5.5, 3) - 0.5) * 3.2;
+          const yL = latD + warp + eddy;
+          // 緯度雲帶色彩曲線（EZ 乳白、NEB/SEB 紅棕、NTB/STB 褐橘、極區灰褐）
+          let br = 236, bg = 220, bb = 192;
+          const belt = Math.sin(yL * 0.21) * 0.5 + Math.cos(yL * 0.37 - 0.6) * 0.35 + Math.sin(yL * 0.62 + 1.1) * 0.15;
+          const seb = Math.exp(-Math.pow((yL + 16) / 6.5, 2));
+          const neb = Math.exp(-Math.pow((yL - 13) / 6.0, 2));
+          const ez = Math.exp(-Math.pow(yL / 7.5, 2));
+          const ntb = Math.exp(-Math.pow((yL - 28) / 4.2, 2));
+          const stb = Math.exp(-Math.pow((yL + 31) / 4.5, 2));
+          const pol = _smooth(46, 78, Math.abs(latD));
+          const bMix = _clamp(0.42 - belt * 0.35 + (seb + neb) * 0.52 + (ntb + stb) * 0.32 - ez * 0.38, 0, 1);
+          br = _mix(244, 172, bMix);
+          bg = _mix(230, 102, bMix);
+          bb = _mix(202, 62, bMix);
+          // NEB 南緣藍灰羽狀結構 (festoons)
+          const fest = Math.exp(-Math.pow((yL - 7.5) / 2.8, 2)) * Math.max(0, Math.sin(lon * 9 + warp * 0.5));
+          br = _mix(br, 118, fest * 0.55); bg = _mix(bg, 134, fest * 0.55); bb = _mix(bb, 158, fest * 0.55);
+          // 極區灰藍琥珀霧氣
+          br = _mix(br, 156, pol * 0.65); bg = _mix(bg, 142, pol * 0.65); bb = _mix(bb, 128, pol * 0.55);
+          // 大紅斑（Great Red Spot）：位於南緯 22°、偏右下方，具螺旋結構與外圍淺色環
+          const gx = (lonD - 16) / 17.5, gy = (latD + 22) / 9.2;
+          const gr = Math.hypot(gx, gy);
+          if (gr < 1.45) {
+            const gAng = Math.atan2(gy, gx) + (1.45 - gr) * 2.8;
+            const sw = _noise3(Math.cos(gAng) * 2.5 + gr * 3, Math.sin(gAng) * 2.5, gr * 4);
+            if (gr < 1.0) {
+              const core = 1 - gr * gr;
+              const grR = _mix(218, 178, core * 0.5 + sw * 0.35);
+              const grG = _mix(86, 48, core * 0.6 + sw * 0.3);
+              const grB = _mix(52, 32, core * 0.6);
+              const m = _smooth(1.0, 0.72, gr);
+              br = _mix(br, grR, m); bg = _mix(bg, grG, m); bb = _mix(bb, grB, m);
+            } else {
+              const collar = Math.sin((gr - 1.0) / 0.45 * Math.PI);
+              br = _mix(br, 248, collar * 0.65); bg = _mix(bg, 236, collar * 0.65); bb = _mix(bb, 214, collar * 0.65);
+            }
+          }
+          r = br; g = bg; b = bb;
+          rimR = 245; rimG = 220; rimB = 175; rimA = 0.2; limbPow = 0.34; amb = 0.15;
+
+        } else if (id === 'saturn') {
+          // 土星：細緻柔和的奶油金／琥珀條紋＋北極六角形暗冠＋光環投射在北半球的半透明陰影
+          const latD = lat / DEG;
+          const w = (_fbm3(nx * 2.2, ny * 9, nz * 2.2, 3) - 0.5) * 2.8;
+          const yL = latD + w;
+          const band = Math.sin(yL * 0.24) * 0.35 + Math.cos(yL * 0.48 + 0.4) * 0.25 + Math.sin(yL * 0.95) * 0.12;
+          const eqBright = Math.exp(-Math.pow(yL / 14, 2)) * 0.22;
+          const pol = _smooth(54, 82, Math.abs(latD));
+          const t = _clamp(0.52 + band * 0.32 + eqBright - pol * 0.28, 0, 1);
+          r = _mix(186, 248, t);
+          g = _mix(154, 226, t);
+          b = _mix(104, 174, Math.pow(t, 1.1));
+          r = _mix(r, 142, pol * 0.55); g = _mix(g, 146, pol * 0.45); b = _mix(b, 132, pol * 0.35);
+          // 光環在土星本體上的細緻投影陰影帶
+          const ringShadow = Math.exp(-Math.pow((latD - 18 + nx * nx * 6) / 4.2, 2)) * 0.32;
+          r *= (1 - ringShadow); g *= (1 - ringShadow); b *= (1 - ringShadow);
+          rimR = 248; rimG = 228; rimB = 180; rimA = 0.22; limbPow = 0.36; amb = 0.16;
+
+        } else if (id === 'uranus') {
+          // 天王星：柔滑青藍甲烷大氣＋微弱緯度雲帶＋偏亮的北極雲冠（Voyager 2 / HST 特徵）
+          const latD = lat / DEG;
+          const w = (_fbm3(nx * 2.5, ny * 6, nz * 2.5, 3) - 0.5) * 0.06;
+          const hood = _smooth(38, 72, latD) * 0.22;
+          const band = Math.cos(lat * 3.2) * 0.05 + hood + w;
+          const cloudSpeck = Math.exp(-Math.pow((latD - 32) / 3.5, 2) - Math.pow((lon / DEG - 24) / 7, 2)) * 0.22;
+          const v = _clamp(0.58 + band + cloudSpeck, 0, 1);
+          r = _mix(88, 224, v);
+          g = _mix(188, 248, v);
+          b = _mix(204, 252, v);
+          rimR = 165; rimG = 248; rimB = 255; rimA = 0.32; limbPow = 0.34; amb = 0.18;
+
+        } else if (id === 'neptune') {
+          // 海王星：深邃鈷藍／寶藍大氣＋高速噴流暗帶＋大暗斑（Great Dark Spot）＋高空白色甲烷卷雲（Scooter）
+          const latD = lat / DEG, lonD = lon / DEG;
+          const w = (_fbm3(nx * 3.0, ny * 8.5, nz * 3.0, 4) - 0.5) * 4.2;
+          const yL = latD + w;
+          const band = Math.sin(yL * 0.26) * 0.28 + Math.cos(yL * 0.55 - 0.8) * 0.18;
+          let v = _clamp(0.48 + band * 0.35, 0, 1);
+          r = _mix(18, 78, v);
+          g = _mix(58, 146, v);
+          b = _mix(168, 252, v);
+          // 大暗斑（Great Dark Spot，南緯 20°）與伴隨的高空白色甲烷冰晶卷雲
+          const gx = (lonD + 14) / 16, gy = (latD + 20) / 8.5;
+          const gr = Math.hypot(gx, gy);
+          if (gr < 1.15) {
+            const m = _smooth(1.15, 0.45, gr);
+            r = _mix(r, 12, m * 0.72); g = _mix(g, 32, m * 0.72); b = _mix(b, 112, m * 0.65);
+          }
+          // 大暗斑邊緣白雲＋南緯 42° Scooter 白斑＋中緯度細長白色卷雲條
+          const compCloud = Math.exp(-Math.pow((latD + 13) / 2.2, 2) - Math.pow((lonD + 11 + w) / 9, 2)) * 0.85;
+          const scooter = Math.exp(-Math.pow((latD + 41) / 2.6, 2) - Math.pow((lonD - 18) / 5.5, 2)) * 0.8;
+          const streak1 = Math.exp(-Math.pow((yL - 26) / 1.6, 2) - Math.pow((lonD - 8) / 22, 2)) * 0.65;
+          const streak2 = Math.exp(-Math.pow((yL + 31) / 1.5, 2) - Math.pow((lonD + 26) / 18, 2)) * 0.55;
+          const cw = _clamp(compCloud + scooter + streak1 + streak2, 0, 0.92);
+          r = _mix(r, 242, cw); g = _mix(g, 248, cw); b = _mix(b, 255, cw);
+          rimR = 110; rimG = 182; rimB = 255; rimA = 0.38; limbPow = 0.32; amb = 0.16;
+        }
+
+        // 3D 球面漫反射、晨昏線柔化、邊緣減光（Limb Darkening）與大氣邊緣散射（Fresnel Rim）
+        const ndotl = bnx * lx + bny * ly + bnz * lz;
+        const diff = _smooth(-0.22, 0.88, ndotl);
+        const limb = Math.pow(nz, limbPow);
+        const shade = (amb + (1 - amb) * diff) * limb;
+        r *= shade; g *= shade; b *= shade;
+
+        if (spec > 0 && ndotl > 0) {
+          const hx = lx, hy = ly, hz = lz + 1, hl = Math.hypot(hx, hy, hz);
+          const sDot = Math.max(0, (bnx * hx + bny * hy + bnz * hz) / hl);
+          const sVal = Math.pow(sDot, 28) * spec * diff;
+          r += 255 * sVal; g += 245 * sVal; b += 220 * sVal;
+        }
+        if (rimA > 0) {
+          const fres = Math.pow(1 - nz, 2.8) * rimA * (0.35 + 0.65 * _clamp(ndotl + 0.35, 0, 1));
+          r = _mix(r, rimR, fres); g = _mix(g, rimG, fres); b = _mix(b, rimB, fres);
+        }
+
+        const idx = (py * S + px) * 4;
+        d[idx] = _clamp(Math.round(r), 0, 255);
+        d[idx + 1] = _clamp(Math.round(g), 0, 255);
+        d[idx + 2] = _clamp(Math.round(b), 0, 255);
+        d[idx + 3] = Math.round(255 * edgeAA);
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return (_texCache[p.id] = cv.toDataURL());
+  }
+
+  // 土星（含 C 環、B 環、卡西尼縫、A 環、恩克縫與球體陰影）與天王星細光環材質
+  function getRingTex(id, isFront) {
+    const key = id + (isFront ? '_f' : '_b');
+    if (_ringCache[key]) return _ringCache[key];
+    const W = 360, H = 120, cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d'), img = ctx.createImageData(W, H), d = img.data;
+    const isSat = id === 'saturn';
+    for (let py = 0; py < H; py++) {
+      const ny = (py + 0.5 - H / 2) / (H / 2 - 2);
+      // back 只畫上半圈（行星後方），front 只畫下半圈（跨過行星前方）
+      if (isFront ? ny < -0.02 : ny > 0.02) continue;
+      const seamFade = isFront ? _smooth(-0.02, 0.04, ny) : _smooth(0.02, -0.04, ny);
+      for (let px = 0; px < W; px++) {
+        const nx = (px + 0.5 - W / 2) / (W / 2 - 2);
+        const r = Math.hypot(nx, ny);
+        if (r < 0.48 || r > 0.995) continue;
+        let rr = 230, rg = 210, rb = 165, a = 0;
+        if (isSat) {
+          // C 環 (0.49..0.60)、B 環 (0.60..0.785)、卡西尼縫 (0.785..0.825)、A 環 (0.825..0.965，含恩克縫 0.935)、F 環 (0.982)
+          const groove = Math.sin(r * 210) * 0.06 + Math.sin(r * 430 + 1.2) * 0.04;
+          if (r >= 0.49 && r < 0.60) {
+            const u = (r - 0.49) / 0.11;
+            a = _smooth(0.49, 0.52, r) * (0.16 + 0.14 * u + groove * 0.5);
+            rr = 185; rg = 168; rb = 138;
+          } else if (r >= 0.60 && r < 0.785) {
+            const u = (r - 0.60) / 0.185;
+            const bEdge = _smooth(0.60, 0.618, r) * _smooth(0.785, 0.772, r);
+            a = bEdge * (0.78 + 0.16 * Math.sin(u * Math.PI) + groove);
+            rr = _mix(232, 248, u) + groove * 90;
+            rg = _mix(206, 228, u) + groove * 80;
+            rb = _mix(156, 182, u) + groove * 60;
+          } else if (r >= 0.785 && r < 0.825) {
+            // 卡西尼縫（Cassini Division）
+            a = 0.05; rr = 140; rg = 126; rb = 100;
+          } else if (r >= 0.825 && r <= 0.965) {
+            const aEdge = _smooth(0.825, 0.838, r) * _smooth(0.965, 0.952, r);
+            const encke = 1 - 0.78 * Math.exp(-Math.pow((r - 0.935) / 0.0055, 2));
+            a = aEdge * encke * (0.58 + groove * 0.7);
+            rr = 224 + groove * 70; rg = 204 + groove * 60; rb = 166 + groove * 50;
+          } else if (r > 0.974 && r < 0.992) {
+            a = Math.exp(-Math.pow((r - 0.983) / 0.004, 2)) * 0.28;
+            rr = 236; rg = 218; rb = 178;
+          }
+          // 土星本體投射在後方光環右上側的陰影
+          if (!isFront && nx > 0.05 && ny < 0) {
+            const sh = _smooth(0.52, 0.18, nx + ny * 0.45);
+            rr *= (1 - sh * 0.68); rg *= (1 - sh * 0.68); rb *= (1 - sh * 0.68);
+          }
+        } else {
+          // 天王星：細緻同心暗冰環（α, β, η, γ, δ 與最亮的外層 ε 環）
+          const r1 = Math.exp(-Math.pow((r - 0.68) / 0.012, 2)) * 0.28;
+          const r2 = Math.exp(-Math.pow((r - 0.75) / 0.011, 2)) * 0.34;
+          const r3 = Math.exp(-Math.pow((r - 0.82) / 0.012, 2)) * 0.38;
+          const eps = Math.exp(-Math.pow((r - 0.91) / 0.018, 2)) * 0.68;
+          const dust = (r > 0.65 && r < 0.93) ? 0.08 : 0;
+          a = _clamp(r1 + r2 + r3 + eps + dust, 0, 0.78);
+          rr = 195; rg = 238; rb = 246;
+        }
+        a = _clamp(a * seamFade, 0, 1);
+        if (a <= 0.004) continue;
+        const idx = (py * W + px) * 4;
+        d[idx] = _clamp(Math.round(rr), 0, 255);
+        d[idx + 1] = _clamp(Math.round(rg), 0, 255);
+        d[idx + 2] = _clamp(Math.round(rb), 0, 255);
+        d[idx + 3] = Math.round(255 * a);
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return (_ringCache[key] = cv.toDataURL());
+  }
+
+  // axis：'none' 不畫軸、'line' 畫軸和弧線、'full' 再加上度數文字
+  function planetEl(p, size, axis = 'none') {
+    const el = document.createElement('div');
+    el.className = `planet p-${p.id}` + (axis !== 'none' ? ' ax-on' : '');
+    el.style.setProperty('--s', size + 'px');
+    el.style.setProperty('--tilt', p.tilt + 'deg');
+    const hasRing = p.id === 'saturn' || p.id === 'uranus';
+    const bUrl = getPlanetTex(p);
+    const rBack = hasRing ? `<span class="ring back" style="background-image:url(${getRingTex(p.id, false)})"></span>` : '';
+    const rFront = hasRing ? `<span class="ring front" style="background-image:url(${getRingTex(p.id, true)})"></span>` : '';
+    el.innerHTML = `<span class="tilt">${rBack}<span class="body" style="background-image:url(${bUrl})"></span>${rFront}</span>`
+      + (axis !== 'none' ? axisSvg(p, axis === 'full', size) : '');
+    el.setAttribute('aria-hidden', 'true');
+    return el;
+  }
+  // 上面那一排的大小：直徑的 0.4 次方。小行星放大到看得清楚花紋，木星仍然是地球的 2.6 倍寬、一眼看得出最大
+  // 整排要剛好放進視窗寬度，所以倍率跟著視窗寬度調（1512 寬約 58，很寬的螢幕固定 73）
+  const stripK = () => Math.max(40, Math.min(73, (window.innerWidth - 630) / 14.9));
+  let stripMul = 1;
+  // 木星再放大兩成多、土星縮小一成多：土星的光環很佔位置，讓它小一點，木星才看得出是最大的
+  const STRIP_ADJ = { jupiter: 1.4, saturn: 0.88 };
+  let stripCap = Infinity;
+  const stripSize = p => Math.min(stripCap, Math.round(stripK() * stripMul * Math.pow(p.d, 0.4) * (STRIP_ADJ[p.id] || 1)));
+  // 量量看有沒有超出去，超出就整排一起縮一點，直到剛好放得下
+  function fitStrip() {
+    const box = document.querySelector('#system');
+    stripMul = 1; stripCap = Infinity;
+    for (let n = 0; n < 12; n++) {
+      picks.forEach((bn, i) => bn.querySelector('.planet').style.setProperty('--s', stripSize(PLANETS[i]) + 'px'));
+      if (box.scrollWidth <= box.clientWidth) break;
+      stripMul *= 0.96;
+    }
+    // 再看高度：行星那一排加上介紹區要擠進同一個畫面。這一排有多高只看最大的那顆（木星），
+    // 所以放不下時只把「最大可以多大」往下壓，比較小的行星不用跟著縮
+    const panel = document.querySelector('#detailPanel');
+    const bottom = () => panel.getBoundingClientRect().bottom + window.scrollY;
+    const floor = stripSize(PLANETS[2]) * 2;   // 再怎麼壓，最大的也要有地球的兩倍
+    stripCap = Math.max(...PLANETS.map(stripSize));
+    for (let n = 0; n < 40 && bottom() > window.innerHeight - 6 && stripCap > floor; n++) {
+      stripCap = Math.max(floor, stripCap - 4);
+      picks.forEach((bn, i) => bn.querySelector('.planet').style.setProperty('--s', stripSize(PLANETS[i]) + 'px'));
+    }
+  }
+
+  // ---------- 聲音（只唸英文）----------
+  // 預先錄好的英文語音（已經把音量調大），不靠瀏覽器的語音朗讀，所以每台電腦聽到的都一樣
+  const AUDIO = {
+    Mercury: "AAAAHGZ0eXBNNEEgAAAAAE00QSBtcDQyaXNvbQAAA4Jtb292AAAAbG12aGQAAAAA5x9yrOcfcqwAAFYiAABAAAABAAABAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAACFHRyYWsAAABcdGtoZAAAAAfnH3Ks5x9yrAAAAAEAAAAAAABAAAAAAAAAAAAAAAAAAAEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAbBtZGlhAAAAIG1kaGQAAAAA5x9yrOcfcqwAAFYiAABAAAAAAAAAAAAiaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAAAAAAABZm1pbmYAAAAQc21oZAAAAAAAAAAAAAAAJGRpbmYAAAAcZHJlZgAAAAAAAAABAAAADHVybCAAAAABAAABKnN0YmwAAAB2c3RzZAAAAAAAAAABAAAAZm1wNGEAAAAAAAAAAQAAAAAAAAAAAAIAEAAAAABWIgAAAAAAM2VzZHMAAAAAA4CAgCIAAAAEgICAFEAUABgAAAA/oAAAu4AFgICAAhOIBoCAgAECAAAAD3NidGQAAAAASTE2AAAAGHN0dHMAAAAAAAAAAQAAABAAAAQAAAAAKHN0c2MAAAAAAAAAAgAAAAEAAAALAAAAAQAAAAIAAAAFAAAAAQAAAFRzdHN6AAAAAAAAAAAAAAAQAAAABAAAApkAAAKzAAABlAAAARAAAAD1AAAB2gAAAXIAAAEYAAAA9wAAAPYAAAECAAAA5gAAAPgAAAD0AAAAdgAAABhzdGNvAAAAAAAAAAIAABAAAAAfOgAAAPp1ZHRhAAAA8m1ldGEAAAAAAAAAImhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAAAMRpbHN0AAAAvC0tLS0AAAAcbWVhbgAAAABjb20uYXBwbGUuaVR1bmVzAAAAFG5hbWUAAAAAaVR1blNNUEIAAACEZGF0YQAAAAEAAAAAIDAwMDAwMDAwIDAwMDAwODQwIDAwMDAwMDkyIDAwMDAwMDAwMDAwMDM3MkUgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAAAAxaZnJlZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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",
+    Venus: "AAAAHGZ0eXBNNEEgAAAAAE00QSBtcDQyaXNvbQAAA35tb292AAAAbG12aGQAAAAA5x9yrOcfcqwAAFYiAAA8AAABAAABAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAACEHRyYWsAAABcdGtoZAAAAAfnH3Ks5x9yrAAAAAEAAAAAAAA8AAAAAAAAAAAAAAAAAAEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAaxtZGlhAAAAIG1kaGQAAAAA5x9yrOcfcqwAAFYiAAA8AAAAAAAAAAAiaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAAAAAAABYm1pbmYAAAAQc21oZAAAAAAAAAAAAAAAJGRpbmYAAAAcZHJlZgAAAAAAAAABAAAADHVybCAAAAABAAABJnN0YmwAAAB2c3RzZAAAAAAAAAABAAAAZm1wNGEAAAAAAAAAAQAAAAAAAAAAAAIAEAAAAABWIgAAAAAAM2VzZHMAAAAAA4CAgCIAAAAEgICAFEAUABgAAAAgIAAAu4AFgICAAhOIBoCAgAECAAAAD3NidGQAAAAASTE2AAAAGHN0dHMAAAAAAAAAAQAAAA8AAAQAAAAAKHN0c2MAAAAAAAAAAgAAAAEAAAALAAAAAQAAAAIAAAAEAAAAAQAAAFBzdHN6AAAAAAAAAAAAAAAPAAAABAAAAQkAAAG4AAABPwAAAQ8AAAEJAAABRgAAASoAAAD5AAABjwAAATcAAAE8AAABEwAAAQUAAAAEAAAAGHN0Y28AAAAAAAAAAgAAEAAAABxLAAAA+nVkdGEAAADybWV0YQAAAAAAAAAiaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAAxGlsc3QAAAC8LS0tLQAAABxtZWFuAAAAAGNvbS5hcHBsZS5pVHVuZXMAAAAUbmFtZQAAAABpVHVuU01QQgAAAIRkYXRhAAAAAQAAAAAgMDAwMDAwMDAgMDAwMDA4NDAgMDAwMDAzOEUgMDAwMDAwMDAwMDAwMzAzMiAwMDAwMDAwMCAwMDAwMDAwMCAwMDAwMDAwMCAwMDAwMDAwMCAwMDAwMDAwMCAwMDAwMDAwMCAwMDAwMDAwMCAwMDAwMDAwMAAADF5mcmVlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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",
+    Earth: "AAAAHGZ0eXBNNEEgAAAAAE00QSBtcDQyaXNvbQAAA15tb292AAAAbG12aGQAAAAA5x9yrOcfcqwAAFYiAAAsAAABAAABAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAB8HRyYWsAAABcdGtoZAAAAAfnH3Ks5x9yrAAAAAEAAAAAAAAsAAAAAAAAAAAAAAAAAAEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAYxtZGlhAAAAIG1kaGQAAAAA5x9yrOcfcqwAAFYiAAAsAAAAAAAAAAAiaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAAAAAAABQm1pbmYAAAAQc21oZAAAAAAAAAAAAAAAJGRpbmYAAAAcZHJlZgAAAAAAAAABAAAADHVybCAAAAABAAABBnN0YmwAAAB2c3RzZAAAAAAAAAABAAAAZm1wNGEAAAAAAAAAAQAAAAAAAAAAAAIAEAAAAABWIgAAAAAAM2VzZHMAAAAAA4CAgCIAAAAEgICAFEAUABgAAAAAAAAAu4AFgICAAhOIBoCAgAECAAAAD3NidGQAAAAASTE2AAAAGHN0dHMAAAAAAAAAAQAAAAsAAAQAAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAALAAAAAQAAAEBzdHN6AAAAAAAAAAAAAAALAAAABAAAATAAAAF2AAABBAAAAPYAAAENAAABUAAAARgAAAEWAAAA+wAAAAQAAAAUc3RjbwAAAAAAAAABAAAQAAAAAPp1ZHRhAAAA8m1ldGEAAAAAAAAAImhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAAAMRpbHN0AAAAvC0tLS0AAAAcbWVhbgAAAABjb20uYXBwbGUuaVR1bmVzAAAAFG5hbWUAAAAAaVR1blNNUEIAAACEZGF0YQAAAAEAAAAAIDAwMDAwMDAwIDAwMDAwODQwIDAwMDAwM0UzIDAwMDAwMDAwMDAwMDFGREQgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAAAAx+ZnJlZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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",
+    Mars: "AAAAHGZ0eXBNNEEgAAAAAE00QSBtcDQyaXNvbQAAA3ptb292AAAAbG12aGQAAAAA5x9yrOcfcqwAAFYiAAA4AAABAAABAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAACDHRyYWsAAABcdGtoZAAAAAfnH3Ks5x9yrAAAAAEAAAAAAAA4AAAAAAAAAAAAAAAAAAEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAahtZGlhAAAAIG1kaGQAAAAA5x9yrOcfcqwAAFYiAAA4AAAAAAAAAAAiaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAAAAAAABXm1pbmYAAAAQc21oZAAAAAAAAAAAAAAAJGRpbmYAAAAcZHJlZgAAAAAAAAABAAAADHVybCAAAAABAAABInN0YmwAAAB2c3RzZAAAAAAAAAABAAAAZm1wNGEAAAAAAAAAAQAAAAAAAAAAAAIAEAAAAABWIgAAAAAAM2VzZHMAAAAAA4CAgCIAAAAEgICAFEAUABgAAAAn6AAAu4AFgICAAhOIBoCAgAECAAAAD3NidGQAAAAASTE2AAAAGHN0dHMAAAAAAAAAAQAAAA4AAAQAAAAAKHN0c2MAAAAAAAAAAgAAAAEAAAALAAAAAQAAAAIAAAADAAAAAQAAAExzdHN6AAAAAAAAAAAAAAAOAAAABAAAAo8AAAJqAAABIAAAAQcAAAD4AAABAgAAARsAAAEcAAABWgAAAT8AAAFIAAABBAAAAC8AAAAYc3RjbwAAAAAAAAACAAAQAAAAHe4AAAD6dWR0YQAAAPJtZXRhAAAAAAAAACJoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAADEaWxzdAAAALwtLS0tAAAAHG1lYW4AAAAAY29tLmFwcGxlLmlUdW5lcwAAABRuYW1lAAAAAGlUdW5TTVBCAAAAhGRhdGEAAAABAAAAACAwMDAwMDAwMCAwMDAwMDg0MCAwMDAwMDI4OCAwMDAwMDAwMDAwMDAyRDM4IDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwAAAMYmZyZWUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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",
+    Jupiter: "AAAAHGZ0eXBNNEEgAAAAAE00QSBtcDQyaXNvbQAAA4Jtb292AAAAbG12aGQAAAAA5x9yrOcfcqwAAFYiAABAAAABAAABAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAACFHRyYWsAAABcdGtoZAAAAAfnH3Ks5x9yrAAAAAEAAAAAAABAAAAAAAAAAAAAAAAAAAEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAbBtZGlhAAAAIG1kaGQAAAAA5x9yrOcfcqwAAFYiAABAAAAAAAAAAAAiaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAAAAAAABZm1pbmYAAAAQc21oZAAAAAAAAAAAAAAAJGRpbmYAAAAcZHJlZgAAAAAAAAABAAAADHVybCAAAAABAAABKnN0YmwAAAB2c3RzZAAAAAAAAAABAAAAZm1wNGEAAAAAAAAAAQAAAAAAAAAAAAIAEAAAAABWIgAAAAAAM2VzZHMAAAAAA4CAgCIAAAAEgICAFEAUABgAAAAlcAAAu4AFgICAAhOIBoCAgAECAAAAD3NidGQAAAAASTE2AAAAGHN0dHMAAAAAAAAAAQAAABAAAAQAAAAAKHN0c2MAAAAAAAAAAgAAAAEAAAALAAAAAQAAAAIAAAAFAAAAAQAAAFRzdHN6AAAAAAAAAAAAAAAQAAAABAAAAUkAAAEyAAABHgAAAREAAAEBAAABsgAAAZsAAAEJAAABBAAAASoAAAESAAABBwAAARYAAADfAAAADQAAABhzdGNvAAAAAAAAAAIAABAAAAAcMwAAAPp1ZHRhAAAA8m1ldGEAAAAAAAAAImhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAAAMRpbHN0AAAAvC0tLS0AAAAcbWVhbgAAAABjb20uYXBwbGUuaVR1bmVzAAAAFG5hbWUAAAAAaVR1blNNUEIAAACEZGF0YQAAAAEAAAAAIDAwMDAwMDAwIDAwMDAwODQwIDAwMDAwMzlBIDAwMDAwMDAwMDAwMDM0MjYgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAgMDAwMDAwMDAAAAxaZnJlZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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",
+    Saturn: "AAAAHGZ0eXBNNEEgAAAAAE00QSBtcDQyaXNvbQAAA4Ztb292AAAAbG12aGQAAAAA5x9yrOcfcqwAAFYiAABEAAABAAABAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAACGHRyYWsAAABcdGtoZAAAAAfnH3Ks5x9yrAAAAAEAAAAAAABEAAAAAAAAAAAAAAAAAAEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAbRtZGlhAAAAIG1kaGQAAAAA5x9yrOcfcqwAAFYiAABEAAAAAAAAAAAiaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAAAAAAABam1pbmYAAAAQc21oZAAAAAAAAAAAAAAAJGRpbmYAAAAcZHJlZgAAAAAAAAABAAAADHVybCAAAAABAAABLnN0YmwAAAB2c3RzZAAAAAAAAAABAAAAZm1wNGEAAAAAAAAAAQAAAAAAAAAAAAIAEAAAAABWIgAAAAAAM2VzZHMAAAAAA4CAgCIAAAAEgICAFEAUABgAAAA0gAAAu4AFgICAAhOIBoCAgAECAAAAD3NidGQAAAAASTE2AAAAGHN0dHMAAAAAAAAAAQAAABEAAAQAAAAAKHN0c2MAAAAAAAAAAgAAAAEAAAALAAAAAQAAAAIAAAAGAAAAAQAAAFhzdHN6AAAAAAAAAAAAAAARAAAABAAAATkAAAEtAAABfwAAAZoAAAENAAAA8wAAAQ8AAAE+AAABCgAAAQIAAAELAAABDAAAAQwAAAEHAAAAjwAAAAQAAAAYc3RjbwAAAAAAAAACAAAQAAAAG9wAAAD6dWR0YQAAAPJtZXRhAAAAAAAAACJoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAADEaWxzdAAAALwtLS0tAAAAHG1lYW4AAAAAY29tLmFwcGxlLmlUdW5lcwAAABRuYW1lAAAAAGlUdW5TTVBCAAAAhGRhdGEAAAABAAAAACAwMDAwMDAwMCAwMDAwMDg0MCAwMDAwMDNCNSAwMDAwMDAwMDAwMDAzODBCIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwAAAMVmZyZWUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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",
+    Uranus: "AAAAHGZ0eXBNNEEgAAAAAE00QSBtcDQyaXNvbQAAA4Ztb292AAAAbG12aGQAAAAA5x9yrecfcq0AAFYiAABEAAABAAABAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAACGHRyYWsAAABcdGtoZAAAAAfnH3Kt5x9yrQAAAAEAAAAAAABEAAAAAAAAAAAAAAAAAAEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAbRtZGlhAAAAIG1kaGQAAAAA5x9yrecfcq0AAFYiAABEAAAAAAAAAAAiaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAAAAAAABam1pbmYAAAAQc21oZAAAAAAAAAAAAAAAJGRpbmYAAAAcZHJlZgAAAAAAAAABAAAADHVybCAAAAABAAABLnN0YmwAAAB2c3RzZAAAAAAAAAABAAAAZm1wNGEAAAAAAAAAAQAAAAAAAAAAAAIAEAAAAABWIgAAAAAAM2VzZHMAAAAAA4CAgCIAAAAEgICAFEAUABgAAAA1IAAAu4AFgICAAhOIBoCAgAECAAAAD3NidGQAAAAASTE2AAAAGHN0dHMAAAAAAAAAAQAAABEAAAQAAAAAKHN0c2MAAAAAAAAAAgAAAAEAAAALAAAAAQAAAAIAAAAGAAAAAQAAAFhzdHN6AAAAAAAAAAAAAAARAAAABAAAASgAAAI6AAABHgAAARMAAAENAAABCAAAAQkAAAE7AAABSgAAAQgAAAF+AAABEwAAATUAAAE0AAAA/QAAAAwAAAAYc3RjbwAAAAAAAAACAAAQAAAAHEIAAAD6dWR0YQAAAPJtZXRhAAAAAAAAACJoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAADEaWxzdAAAALwtLS0tAAAAHG1lYW4AAAAAY29tLmFwcGxlLmlUdW5lcwAAABRuYW1lAAAAAGlUdW5TTVBCAAAAhGRhdGEAAAABAAAAACAwMDAwMDAwMCAwMDAwMDg0MCAwMDAwMDM5MyAwMDAwMDAwMDAwMDAzODJEIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwAAAMVmZyZWUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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",
+    Neptune: "AAAAHGZ0eXBNNEEgAAAAAE00QSBtcDQyaXNvbQAAA4ptb292AAAAbG12aGQAAAAA5x9yrecfcq0AAFYiAABIAAABAAABAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAACHHRyYWsAAABcdGtoZAAAAAfnH3Kt5x9yrQAAAAEAAAAAAABIAAAAAAAAAAAAAAAAAAEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAbhtZGlhAAAAIG1kaGQAAAAA5x9yrecfcq0AAFYiAABIAAAAAAAAAAAiaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAAAAAAABbm1pbmYAAAAQc21oZAAAAAAAAAAAAAAAJGRpbmYAAAAcZHJlZgAAAAAAAAABAAAADHVybCAAAAABAAABMnN0YmwAAAB2c3RzZAAAAAAAAAABAAAAZm1wNGEAAAAAAAAAAQAAAAAAAAAAAAIAEAAAAABWIgAAAAAAM2VzZHMAAAAAA4CAgCIAAAAEgICAFEAUABgAAAA/2AAAu4AFgICAAhOIBoCAgAECAAAAD3NidGQAAAAASTE2AAAAGHN0dHMAAAAAAAAAAQAAABIAAAQAAAAAKHN0c2MAAAAAAAAAAgAAAAEAAAALAAAAAQAAAAIAAAAHAAAAAQAAAFxzdHN6AAAAAAAAAAAAAAASAAAABAAAAe8AAAGAAAABGAAAAQcAAAD2AAABcwAAAcMAAAFeAAABDwAAAPgAAAEEAAABBAAAAQ8AAAEFAAABQAAAAOoAAAAOAAAAGHN0Y28AAAAAAAAAAgAAEAAAAB0jAAAA+nVkdGEAAADybWV0YQAAAAAAAAAiaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAAxGlsc3QAAAC8LS0tLQAAABxtZWFuAAAAAGNvbS5hcHBsZS5pVHVuZXMAAAAUbmFtZQAAAABpVHVuU01QQgAAAIRkYXRhAAAAAQAAAAAgMDAwMDAwMDAgMDAwMDA4NDAgMDAwMDAzNTUgMDAwMDAwMDAwMDAwM0M2QiAwMDAwMDAwMCAwMDAwMDAwMCAwMDAwMDAwMCAwMDAwMDAwMCAwMDAwMDAwMCAwMDAwMDAwMCAwMDAwMDAwMCAwMDAwMDAwMAAADFJmcmVlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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"
+  };
+  const synth = window.speechSynthesis;
+  let speakToken = 0, curAudio = null, curDone = null;
+  function fallbackSpeak(text) {
+    return new Promise(resolve => {
+      if (!synth) return resolve();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      const vs = synth.getVoices();
+      const v = vs.find(x => /Samantha/i.test(x.name)) || vs.find(x => x.lang.replace('_', '-').toLowerCase() === 'en-us');
+      if (v) u.voice = v;
+      u.rate = 0.8; u.pitch = 1.1; u.volume = 1;
+      u.onend = u.onerror = () => resolve();
+      synth.speak(u);
+    });
+  }
+  function speak(name) {
+    return new Promise(resolve => {
+      let done = false;
+      const finish = () => { if (!done) { done = true; if (curDone === finish) { curDone = null; curAudio = null; } resolve(); } };
+      const a = new Audio('data:audio/mp4;base64,' + AUDIO[name]);
+      a.volume = 1;
+      a.onended = finish;
+      a.onerror = () => fallbackSpeak(name).then(finish);
+      curAudio = a; curDone = finish;
+      const pr = a.play();
+      if (pr && pr.catch) pr.catch(() => { if (!done && curAudio === a) fallbackSpeak(name).then(finish); });
+    });
+  }
+  function stopSpeaking() {
+    speakToken++;
+    if (curAudio) { curAudio.onerror = null; curAudio.pause(); }
+    if (curDone) curDone();
+    if (synth) synth.cancel();
+    document.querySelectorAll('.pick.talking').forEach(b => b.classList.remove('talking'));
+  }
+  const pause = ms => new Promise(r => setTimeout(r, ms));
+  async function sayPlanet(p) {
+    stopSpeaking();
+    const token = speakToken;
+    const pick = picks[PLANETS.indexOf(p)];
+    pick.classList.add('talking');
+    await speak(p.en);
+    if (token === speakToken) pick.classList.remove('talking');
+    return token === speakToken;
+  }
+
+  // ---------- 太陽系一排 ----------
+  const system = $('#system');
+  const picks = PLANETS.map((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pick';
+    b.setAttribute('aria-label', `${p.zh} ${p.en}`);
+    b.innerHTML = `<span class="pw"></span>`;
+    b.querySelector('.pw').append(planetEl(p, stripSize(p), 'line'));
+    b.insertAdjacentHTML('beforeend', `<b><span class="num">${i + 1}</span>${p.zh}</b><small class="en">${p.en}</small><span class="rv tl">${tiltText(p)}</span><span class="rv">${p.d} 倍</span><span class="rv ${spinCls(p)}">${spinText(p)}</span>`);
+    b.addEventListener('click', () => select(i));
+    // 同一類的行星放進同一個群組，底色才會連成一整塊
+    let grp = system.lastElementChild;
+    if (!grp.classList.contains('grp') || !grp.classList.contains(kindCls(p))) {
+      grp = document.createElement('div'); grp.className = 'grp ' + kindCls(p);
+      grp.innerHTML = `<div class="gh">${p.type}</div><div class="gr"></div>`;   // 分類名稱每一塊只寫一次
+      system.append(grp);
+    }
+    grp.querySelector('.gr').append(b);
+    return b;
+  });
+
+  // ---------- 詳細介紹 ----------
+  let cur = 2;
+  function select(i) {
+    cur = i;
+    const p = PLANETS[i];
+    picks.forEach((b, k) => b.classList.toggle('sel', k === i));
+    const stage = $('#stage');
+    stage.innerHTML = '';
+    stage.append(planetEl(p, p.id === 'saturn' ? 118 : p.id === 'uranus' ? 150 : 160, 'full'));
+    $('#dZh').textContent = p.zh;
+    $('#dEn').textContent = p.en;
+    $('#dMyth').innerHTML = `<div><dt>羅馬神話</dt><dd>${p.myth[1]}</dd></div><div><dt>希臘神話</dt><dd>${p.myth[2]}</dd></div><p>${p.myth[0]}</p>`;
+    $('#dTags').innerHTML = `<span class="tag kind ${kindCls(p)}">${p.type}</span><span class="tag">直徑約 ${p.km.toLocaleString()} 公里</span>`;
+    $('#dDist').textContent = p.au === 1 ? '1.5 億公里' : `地球到太陽距離的 ${p.au} 倍`;
+    $('#dDay').textContent = p.day;
+    $('#dYear').textContent = p.year;
+    $('#dTilt').textContent = `${tiltText(p)}（${p.tiltNote}）`;
+    $('#dSpin').textContent = spinText(p) + ({ cw: '（和大多數行星相反）', side: '（自轉軸幾乎倒在軌道面上）', ccw: '' })[spinKind(p)]; $('#dSpin').className = spinCls(p);
+    $('#dInc').textContent = p.id === 'earth' ? '0°（地球的軌道面就是黃道面）' : p.inc + '°';
+    $('#dMoons').textContent = p.moons;
+    $('#dFun').innerHTML = p.fun.map(f => `<li>💡 ${f}</li>`).join('');
+
+    // 真實比例：大的那顆畫 72px
+    const max = 72;
+    const big = Math.max(p.d, 1);
+    const cmp = $('#compare');
+    cmp.innerHTML = '';
+    const earth = PLANETS[2];
+    const items = p.id === 'earth' ? [[p, max]] : [[earth, max / big], [p, max * p.d / big]];
+    for (const [q, size] of items) {
+      const fig = document.createElement('figure');
+      fig.append(planetEl(q, Math.max(3, size)));
+      const cap = document.createElement('figcaption');
+      cap.textContent = q.id === 'earth' ? '地球' : `${q.zh}：${p.d} 倍`;
+      fig.append(cap);
+      cmp.append(fig);
+    }
+    drawOrbit(); drawSide();
+  }
+  $('#sayEn').addEventListener('click', () => sayPlanet(PLANETS[cur]));
+  $('#prevP').addEventListener('click', () => select((cur + 7) % 8));
+  $('#nextP').addEventListener('click', () => select((cur + 1) % 8));
+
+  // ---------- 軌道圖 ----------
+  // 從黃道面北邊往下看：行星都逆時針繞太陽。軌道是橢圓，距離照真實比例
+  const FONT = '"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif';
+  const nowYears = () => (Date.now() - Date.UTC(2000, 0, 1, 12)) / (365.25 * 86400000);
+  const orb = { t: nowYears(), playing: false, speed: 0.5, last: 0, view: 90, en: false };
+  const orbName = p => orb.en ? p.en : p.zh;   // 軌道圖上的行星名字：中文或英文
+  // 兩張圖都照真實比例：左圖畫到海王星，右圖把內圈放大、只畫到火星
+  const FAR = 30.4, NEAR = 1.7;   // 海王星、火星離太陽最遠時的距離（天文單位）再多一點
+  const rPix = (au, R, mode) => R * au / (mode === 'inner' ? NEAR : FAR);
+  const shown = (p, mode) => mode !== 'inner' || p.a < 2;
+  // 橢圓軌道上的位置（克卜勒方程式）：平近點角 M → 偏近點角 E → 真近點角 nu 和離太陽的距離 r
+  function kepler(p, t) {
+    const M = (p.L0 + 360 * t / p.T - p.peri) * DEG;
+    let E = M;
+    for (let k = 0; k < 8; k++) E = M + p.e * Math.sin(E);
+    const nu = 2 * Math.atan2(Math.sqrt(1 + p.e) * Math.sin(E / 2), Math.sqrt(1 - p.e) * Math.cos(E / 2));
+    return { lon: nu / DEG + p.peri, au: p.a * (1 - p.e * Math.cos(E)) };
+  }
+  function fit(canvas) {
+    const dpr = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    return { ctx, w, h };
+  }
+  // 觀看角度 view：90 = 從黃道面北邊正上方往下看，0 = 從側面看。
+  // 每條軌道照真實的軌道傾角 inc 和升交點方向 node 稍微斜一點，所以側面看時不會完全疊成一條線
+  function orbPoint(p, lonDeg, r, g) {
+    const a = lonDeg * DEG, x = r * Math.cos(a), y = r * Math.sin(a);
+    const z = r * Math.sin(p.inc * DEG) * Math.sin((lonDeg - p.node) * DEG);
+    return { x: g.cx + x, y: g.cy - (y * g.sv + z * g.cv), depth: y };
+  }
+  function drawOrbitOn(canvas, mode) {
+    const { ctx, w, h } = fit(canvas);
+    if (!w || !h) return;
+    const v = orb.view * DEG, cx = w / 2, cy = h / 2 + 8, R = Math.min(w, h - 16) / 2 - 26;
+    const g = canvas._geo = { cx, cy, R, sv: Math.sin(v), cv: Math.cos(v) };
+    const full = mode === 'full';
+    // 軌道
+    PLANETS.forEach((p, i) => {
+      if (!shown(p, mode)) return;
+      const sel = i === cur;
+      ctx.beginPath();
+      for (let k = 0; k <= 180; k++) {
+        const nu = k * 2, au = p.a * (1 - p.e * p.e) / (1 + p.e * Math.cos(nu * DEG));   // 橢圓：太陽在焦點上
+        const q = orbPoint(p, nu + p.peri, rPix(au, R, mode), g); k ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y);
+      }
+      ctx.strokeStyle = sel ? 'rgba(255,209,102,.9)' : 'rgba(170,185,240,.3)'; ctx.lineWidth = sel ? 2 : 1; ctx.stroke();
+    });
+    const pos = canvas._pos = PLANETS.map(p => {
+      const k = kepler(p, orb.t), r = rPix(k.au, R, mode);
+      return Object.assign(orbPoint(p, k.lon, r, g), { r, a: k.lon * DEG, hide: !shown(p, mode) });
+    });
+    const sunR = full ? 7 : 22;
+    // 太陽和行星：遠的先畫，近的後畫
+    const items = PLANETS.map((p, i) => ({ i, depth: pos[i].depth })).concat([{ i: -1, depth: 0 }]).sort((a, b) => b.depth - a.depth);
+    for (const it of items) {
+      if (it.i < 0) {
+        const sg = ctx.createRadialGradient(cx, cy, 0, cx, cy, sunR);
+        sg.addColorStop(0, '#fff7d1'); sg.addColorStop(0.4, '#ffd166'); sg.addColorStop(1, 'rgba(255,159,67,0)');
+        ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(cx, cy, sunR, 0, TAU); ctx.fill();
+        continue;
+      }
+      const i = it.i, p = PLANETS[i], q = pos[i], sel = i === cur, tiny = full && i < 4;   // 左圖裡內圈四顆擠在太陽旁邊
+      if (q.hide) continue;
+      const pr = tiny ? 2 : 3 + 1.7 * Math.sqrt(p.d);
+      if (p.id === 'saturn') { ctx.strokeStyle = 'rgba(232,212,160,.9)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(q.x, q.y, pr * 1.9, pr * 0.6, -0.4, 0, TAU); ctx.stroke(); }
+      ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(q.x, q.y, pr, 0, TAU); ctx.fill();
+      if (sel) { ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q.x, q.y, pr + 4, 0, TAU); ctx.stroke(); }
+      if (tiny) continue;   // 內圈四顆的名字看右圖
+      ctx.font = `${sel ? 700 : 400} ${sel ? 15 : 13}px ${FONT}`; ctx.fillStyle = sel ? '#ffd166' : '#dfe4ff';
+      if (g.sv > 0.45) {
+        // 名字放在行星外側，才不會壓到裡面的軌道
+        const ux = Math.cos(q.a), uy = -Math.sin(q.a), off = pr + 8;
+        let al = ux > 0.3 ? 'left' : ux < -0.3 ? 'right' : 'center', tx = q.x + ux * off;
+        const tw = ctx.measureText(orbName(p)).width, ty = Math.max(30, Math.min(h - 10, q.y + uy * (off + 4)));
+        // 名字會超出畫布邊緣時，改放到行星的另一側
+        if (al === 'left' && tx + tw > w - 4) { al = 'right'; tx = q.x - off; }
+        else if (al === 'right' && tx - tw < 4) { al = 'left'; tx = q.x + off; }
+        else if (al === 'center') tx = Math.max(tw / 2 + 4, Math.min(w - tw / 2 - 4, tx));
+        ctx.textAlign = al; ctx.textBaseline = 'middle';
+        ctx.fillText(orbName(p), tx, ty);
+      } else {
+        // 接近側面時軌道擠在一起：名字上下交錯放，才不會全部疊在一條線上
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(orbName(p), q.x, q.y + (i % 2 ? 1 : -1) * (pr + 12 + (i % 4 > 1 ? 16 : 0)));
+      }
+    }
+    // 左圖：用虛線框出右圖放大的範圍
+    if (full) {
+      const rr = rPix(NEAR, R, mode);
+      ctx.strokeStyle = 'rgba(255,209,102,.8)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.ellipse(cx, cy, rr, Math.max(1.5, rr * g.sv), 0, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+      // 說明固定寫在左上角、標題的下面（圓形軌道碰不到的角落），才不會蓋到行星
+      ctx.font = `13px ${FONT}`; ctx.fillStyle = '#ffd166'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText('中間的黃色虛線小圈：', 6, 36);
+      ctx.fillText('水星～火星（看右圖）', 6, 54);
+    }
+    // 公轉方向（接近側面時看不出順逆，就不畫箭頭）
+    if (g.sv > 0.85) {
+      ctx.fillStyle = 'rgba(110,231,183,.9)'; ctx.strokeStyle = 'rgba(110,231,183,.8)'; ctx.lineWidth = 2;
+      const ar = R + 14, a0 = 200 * DEG, a1 = 228 * DEG;
+      ctx.beginPath(); ctx.arc(cx, cy, ar, -a0, -a1, true); ctx.stroke();
+      const hx = cx + ar * Math.cos(a1), hy = cy - ar * Math.sin(a1), ta = a1 + Math.PI / 2;
+      ctx.beginPath(); ctx.moveTo(hx + 9 * Math.cos(ta), hy - 9 * Math.sin(ta));
+      ctx.lineTo(hx + 5 * Math.cos(a1), hy - 5 * Math.sin(a1)); ctx.lineTo(hx - 5 * Math.cos(a1), hy + 5 * Math.sin(a1)); ctx.closePath(); ctx.fill();
+    }
+    ctx.font = `700 14px ${FONT}`; ctx.fillStyle = '#dfe4ff'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(full ? '全部：太陽到海王星' : '內圈放大：太陽到火星', 6, 16);
+  }
+  function drawOrbit() {
+    drawOrbitOn($('#orbitCanvas'), 'full');
+    drawOrbitOn($('#innerCanvas'), 'inner');
+    $('#oViewInfo').textContent = orb.view >= 89 ? '從北邊往下看' : orb.view <= 1 ? '從側面看' : `斜斜地看（${orb.view}°）`;
+    const y = 2000 + orb.t, yr = Math.floor(y), mo = Math.min(12, Math.floor((y - yr) * 12) + 1);
+    $('#oDate').textContent = `${yr} 年 ${mo} 月`;
+  }
+  // 側面圖：每條線是一個軌道面，照真實的夾角畫（沒有放大）
+  function drawSide() {
+    const { ctx, w, h } = fit($('#sideCanvas'));
+    if (!w || !h) return;
+    const cy = h / 2, x0 = 10, x1 = w - 128, cx = (x0 + x1) / 2, half = (x1 - x0) / 2;
+    const order = PLANETS.map((p, i) => i).sort((a, b) => PLANETS[b].inc - PLANETS[a].inc);
+    order.forEach((i, k) => {
+      const p = PLANETS[i], sel = i === cur, a = p.inc * DEG, dx = half * Math.cos(a), dy = half * Math.sin(a);
+      const col = p.id === 'earth' ? '#ffd166' : p.col;
+      ctx.strokeStyle = col; ctx.globalAlpha = sel ? 1 : 0.6; ctx.lineWidth = sel ? 3 : 1.5;
+      ctx.beginPath(); ctx.moveTo(cx - dx, cy + dy); ctx.lineTo(cx + dx, cy - dy); ctx.stroke();
+      const ly = cy - 84 + k * 24;
+      ctx.lineWidth = 1; ctx.globalAlpha = sel ? 0.9 : 0.35;
+      ctx.beginPath(); ctx.moveTo(cx + dx + 2, cy - dy); ctx.lineTo(x1 + 18, ly); ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.font = `${sel ? 700 : 400} 13px ${FONT}`; ctx.fillStyle = sel ? '#ffd166' : '#dfe4ff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(p.id === 'earth' ? `${orbName(p)} 0°（黃道面）` : `${orbName(p)} ${p.inc}°`, x1 + 22, ly);
+    });
+    ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(cx, cy, 7, 0, TAU); ctx.fill();
+  }
+  function tick(ts) {
+    if (!orb.playing) return;
+    const dt = Math.min(0.1, (ts - orb.last) / 1000 || 0); orb.last = ts;
+    orb.t += dt * orb.speed;
+    drawOrbit();
+    requestAnimationFrame(tick);
+  }
+  $('#oPlay').addEventListener('click', () => {
+    orb.playing = !orb.playing;
+    $('#oPlay').textContent = orb.playing ? '⏸ 暫停' : '▶ 播放';
+    if (orb.playing) { orb.last = performance.now(); requestAnimationFrame(tick); }
+  });
+  document.querySelectorAll('#oSpeed button').forEach(b => b.addEventListener('click', () => {
+    orb.speed = +b.dataset.v;
+    document.querySelectorAll('#oSpeed button').forEach(x => x.classList.toggle('active', x === b));
+  }));
+  $('#oView').addEventListener('input', e => { orb.view = +e.target.value; drawOrbit(); });
+  $('#oLang').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    $('#oLang').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+    orb.en = b.dataset.v === 'en'; drawOrbit(); drawSide();
+  }));
+  $('#oToday').addEventListener('click', () => { orb.t = nowYears(); drawOrbit(); });
+  for (const id of ['#orbitCanvas', '#innerCanvas']) $(id).addEventListener('click', e => {
+    const cv = e.currentTarget, g = cv._geo, pos = cv._pos || [];
+    const rc = cv.getBoundingClientRect(), x = e.clientX - rc.left, y = e.clientY - rc.top;
+    let best = -1, bd = 18;
+    pos.forEach((q, i) => { if (q.hide) return; const d = Math.hypot(x - q.x, y - q.y); if (d < bd) { bd = d; best = i; } });
+    if (best < 0 && g) {   // 沒點到行星，就看點在哪一條軌道上
+      const rr = Math.hypot(x - g.cx, (y - g.cy) / Math.max(0.15, g.sv)); bd = 6;
+      pos.forEach((q, i) => { if (q.hide) return; const d = Math.abs(rr - q.r); if (d < bd) { bd = d; best = i; } });
+    }
+    if (best >= 0) select(best);
+  });
+  window.addEventListener('resize', () => {
+    fitStrip(); drawOrbit(); drawSide();
+  });
+
+  select(cur);
+  fitStrip();
+  drawOrbit(); drawSide();
+})();
+</script>
+<script>
+// ---------- 兩個小行星帶、木星守門員（從 06_milky-way.html 搬過來，獨立一段程式） ----------
+(() => {
+  const $ = s => document.querySelector(s);
+  const DEG = Math.PI / 180, TAU = Math.PI * 2;
+  // 可以重現的亂數（同一個種子每次產生一樣的數列）
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * v); }
+
+  // 畫布跟著容器大小、螢幕解析度調整；回傳 CSS 像素的寬高
+  function fit(cv) {
+    const dpr = window.devicePixelRatio || 1, r = cv.getBoundingClientRect();
+    const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, W: r.width, H: r.height };
+  }
+  function segInit(id, onChange) {
+    const box = $(id);
+    box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      box.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+      onChange(+b.dataset.v);
+    }));
+    return +box.querySelector('.active').dataset.v;
+  }
+  // 畫在畫布上的文字：深色外框讓字在亮的背景上也看得清楚
+  function label(ctx, text, x, y, color, size = 14, align = 'center', boxes) {
+    ctx.font = `700 ${size}px "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif`;
+    if (boxes) { const w = ctx.measureText(text).width, x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; boxes.push([x0, y - size / 2, x0 + w, y + size / 2]); }
+    ctx.textAlign = align; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(3,5,13,.85)'; ctx.strokeText(text, x, y);
+    ctx.fillStyle = color; ctx.fillText(text, x, y);
+  }
+  const fmtYears = y => y >= 1e8 ? (y / 1e8).toFixed(y >= 1e9 ? 0 : 1).replace(/\.0$/, '') + ' 億年' : y >= 1e4 ? Math.round(y / 1e4).toLocaleString() + ' 萬年' : Math.round(y) + ' 年';
+
+  // 只在畫面上看得到時才更新，省電
+  const visible = new Map();
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => visible.set(e.target, e.isIntersecting)), { rootMargin: '100px' }) : null;
+  const watch = el => { visible.set(el, true); if (io) io.observe(el); };
+  const isVis = el => visible.get(el) !== false;
+
+  const keplerE = (M, e) => { let E = M; for (let k = 0; k < 8; k++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); return E; };
+
+  // =====================================================================
+  // ③ 兩個小行星帶（單位：天文單位 AU；時間：年；角度從 2000 年初的平黃經算起）
+  // =====================================================================
+  const YEARS_SINCE_2000 = (Date.now() - Date.UTC(2000, 0, 1)) / (365.25 * 864e5);
+  const PL = {
+    mercury: { zh: '水星', en: 'Mercury', a: 0.387, T: 0.2408, L0: 252.25, c: '#b9b2aa', r: 3 },
+    venus: { zh: '金星', en: 'Venus', a: 0.723, T: 0.6152, L0: 181.98, c: '#e9c77e', r: 4 },
+    earth: { zh: '地球', en: 'Earth', a: 1.0, T: 1.0, L0: 100.46, c: '#5aa9f0', r: 4.5 },
+    mars: { zh: '火星', en: 'Mars', a: 1.524, T: 1.8808, L0: 355.43, c: '#e8743f', r: 3.5 },
+    jupiter: { zh: '木星', en: 'Jupiter', a: 5.203, T: 11.8626, L0: 34.40, c: '#dcb88c', r: 7.5 },
+    saturn: { zh: '土星', en: 'Saturn', a: 9.537, T: 29.4475, L0: 49.94, c: '#ead9a0', r: 6.5 },
+    uranus: { zh: '天王星', en: 'Uranus', a: 19.19, T: 84.0168, L0: 313.23, c: '#8fdfe6', r: 5.5 },
+    neptune: { zh: '海王星', en: 'Neptune', a: 30.07, T: 164.79, L0: 304.88, c: '#6f95ff', r: 5.5 },
+  };
+  const plAng = (p, t) => (p.L0 + 360 * (YEARS_SINCE_2000 + t) / p.T) * DEG;
+  // 主小行星帶：避開幾條柯克伍德空隙（和木星成 3:1、5:2、7:3、2:1 的地方）
+  const GAPS = [[2.502, 0.04], [2.825, 0.035], [2.958, 0.03], [3.279, 0.06]];
+  const mainBelt = [], trojans = [], kuiper = [];
+  (function buildBelts() {
+    const r = rng(42);
+    while (mainBelt.length < 2400) {
+      const a = 2.1 + r() * 1.25;
+      if (GAPS.some(([g, w]) => Math.abs(a - g) < w)) continue;
+      if (a > 3.3 && r() < 0.7) continue;
+      mainBelt.push({ a, th: r() * TAU, dr: gauss(r) * 0.035, b: 0.35 + r() * 0.5 });
+    }
+    // 特洛伊小行星：木星前後 60 度
+    for (let k = 0; k < 360; k++) {
+      const lead = k < 200 ? 1 : -1;
+      trojans.push({ a: 5.203 + gauss(r) * 0.12, off: lead * 60 * DEG + gauss(r) * 11 * DEG });
+    }
+    // 古柏帶：冥族小天體（39.4 AU，和海王星成 3:2）、古典古柏帶（42～48 AU）、散開的
+    for (let k = 0; k < 2000; k++) {
+      const u = r();
+      const a = u < 0.3 ? 39.4 + gauss(r) * 0.35 : u < 0.8 ? 42 + r() * 6 : 30 + r() * 25;
+      kuiper.push({ a, th: r() * TAU, dr: gauss(r) * (u < 0.8 ? 0.8 : 2.5), b: 0.3 + r() * 0.55 });
+    }
+  })();
+  // 冥王星：扁扁的軌道（1989 年過近日點）
+  const PLUTO = { a: 39.48, e: 0.2488, w: 224.07 * DEG, T: 247.94, tp: 1989.7 - 2000 };
+  function plutoXY(t) {
+    const M = TAU * (YEARS_SINCE_2000 + t - PLUTO.tp) / PLUTO.T;
+    const E = keplerE(((M % TAU) + TAU) % TAU, PLUTO.e);
+    const x = PLUTO.a * (Math.cos(E) - PLUTO.e), y = PLUTO.a * Math.sqrt(1 - PLUTO.e ** 2) * Math.sin(E);
+    return [x * Math.cos(PLUTO.w) - y * Math.sin(PLUTO.w), x * Math.sin(PLUTO.w) + y * Math.cos(PLUTO.w)];
+  }
+
+  const beltIn = { cv: $('#inCanvas'), t: 0, speed: 0.25 }, beltOut = { cv: $('#outCanvas'), t: 0, speed: 20 };
+  watch(beltIn.cv); watch(beltOut.cv);
+
+  function orbitCircle(ctx, cx, cy, rad, color, dash) {
+    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, TAU);
+    ctx.setLineDash(dash || []); ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+  }
+  // 名字用中文還是英文：跟上面「太陽系的軌道」的切換鈕一樣（#oLang），兩組按鈕連動
+  const langEn = () => { const b = document.querySelector('#oLang .active'); return !!b && b.dataset.v === 'en'; };
+  const syncLang = () => { const en = langEn(); document.querySelectorAll('#bLang button').forEach(b => b.classList.toggle('active', (b.dataset.v === 'en') === en)); };
+  document.querySelectorAll('#bLang button').forEach(b => b.addEventListener('click', () => {
+    const o = document.querySelector(`#oLang [data-v="${b.dataset.v}"]`); if (o) o.click(); syncLang();
+  }));
+  document.querySelectorAll('#oLang button').forEach(b => b.addEventListener('click', syncLang));
+  const nameOf = p => langEn() ? p.en : p.zh;
+  // 速度按鈕：跟上面軌道圖的 #oSpeed 連動（按哪一組，兩組一起換）
+  const syncSpeed = () => {
+    const v = (document.querySelector('#oSpeed .active') || {}).dataset?.v;
+    document.querySelectorAll('#bSpeed button').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+  };
+  document.querySelectorAll('#bSpeed button').forEach(b => b.addEventListener('click', () => {
+    const o = document.querySelector(`#oSpeed [data-v="${b.dataset.v}"]`); if (o) o.click(); syncSpeed();
+  }));
+  document.querySelectorAll('#oSpeed button').forEach(b => b.addEventListener('click', syncSpeed));
+  syncSpeed();
+  function planetDot(ctx, p, x, y, lab = true) {
+    ctx.beginPath(); ctx.arc(x, y, p.r, 0, TAU); ctx.fillStyle = p.c; ctx.fill();
+    if (lab) label(ctx, nameOf(p), x, y - p.r - 9, p.c, 12);
+  }
+  function drawSun(ctx, cx, cy, r) {
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 2.4);
+    g.addColorStop(0, '#fff7d1'); g.addColorStop(0.4, '#ffd166'); g.addColorStop(1, 'rgba(255,159,67,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r * 2.4, 0, TAU); ctx.fill();
+  }
+  function drawBeltIn() {
+    const B = beltIn, { ctx, W, H } = fit(B.cv), cx = W / 2, cy = H / 2;
+    const k = (Math.min(W, H) / 2 - 14) / 5.75;
+    ctx.fillStyle = '#03050d'; ctx.fillRect(0, 0, W, H);
+    for (const id of ['mercury', 'venus', 'earth', 'mars', 'jupiter']) orbitCircle(ctx, cx, cy, PL[id].a * k, 'rgba(160,180,255,0.22)');
+    // 主小行星帶
+    for (const m of mainBelt) {
+      const th = m.th + TAU * B.t / Math.pow(m.a, 1.5), rr = (m.a + m.dr) * k;
+      ctx.fillStyle = `rgba(214,196,170,${m.b})`;
+      ctx.fillRect(cx + rr * Math.cos(th) - 0.8, cy - rr * Math.sin(th) - 0.8, 1.6, 1.6);
+    }
+    const jA = plAng(PL.jupiter, B.t);
+    for (const tj of trojans) {
+      const th = jA + tj.off, rr = tj.a * k;
+      ctx.fillStyle = 'rgba(150,230,170,0.7)';
+      ctx.fillRect(cx + rr * Math.cos(th) - 0.9, cy - rr * Math.sin(th) - 0.9, 1.8, 1.8);
+    }
+    drawSun(ctx, cx, cy, 7);
+    for (const id of ['mercury', 'venus', 'earth', 'mars', 'jupiter']) {
+      const p = PL[id], a = plAng(p, B.t);
+      planetDot(ctx, p, cx + p.a * k * Math.cos(a), cy - p.a * k * Math.sin(a), id !== 'mercury' && id !== 'venus');
+    }
+    label(ctx, '主小行星帶', cx, cy - 2.75 * k, '#f0dcc0', 14);
+    const l4 = jA + 60 * DEG, l5 = jA - 60 * DEG;
+    label(ctx, '特洛伊小行星', cx + 5.2 * k * Math.cos(l4), cy - 5.2 * k * Math.sin(l4) + 16, '#a8f0bc', 12);
+    label(ctx, '特洛伊小行星', cx + 5.2 * k * Math.cos(l5), cy - 5.2 * k * Math.sin(l5) + 16, '#a8f0bc', 12);
+    $('#inRead').textContent = `經過 ${B.t < 1 ? Math.round(B.t * 12) + ' 個月' : B.t.toFixed(1) + ' 年'}`;
+  }
+  function drawBeltOut() {
+    const B = beltOut, { ctx, W, H } = fit(B.cv), cx = W / 2, cy = H / 2;
+    const k = (Math.min(W, H) / 2 - 14) / 54;
+    ctx.fillStyle = '#03050d'; ctx.fillRect(0, 0, W, H);
+    for (const id of ['jupiter', 'saturn', 'uranus', 'neptune']) orbitCircle(ctx, cx, cy, PL[id].a * k, 'rgba(160,180,255,0.22)');
+    for (const m of kuiper) {
+      const th = m.th + TAU * B.t / Math.pow(m.a, 1.5), rr = (m.a + m.dr) * k;
+      ctx.fillStyle = `rgba(170,215,255,${m.b})`;
+      ctx.fillRect(cx + rr * Math.cos(th) - 0.8, cy - rr * Math.sin(th) - 0.8, 1.6, 1.6);
+    }
+    // 冥王星的軌道（虛線）
+    ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const E = i / 120 * TAU, x = PLUTO.a * (Math.cos(E) - PLUTO.e), y = PLUTO.a * Math.sqrt(1 - PLUTO.e ** 2) * Math.sin(E);
+      const X = x * Math.cos(PLUTO.w) - y * Math.sin(PLUTO.w), Y = x * Math.sin(PLUTO.w) + y * Math.cos(PLUTO.w);
+      i ? ctx.lineTo(cx + X * k, cy - Y * k) : ctx.moveTo(cx + X * k, cy - Y * k);
+    }
+    ctx.setLineDash([4, 5]); ctx.strokeStyle = 'rgba(255,200,230,0.5)'; ctx.stroke(); ctx.setLineDash([]);
+    drawSun(ctx, cx, cy, 3.5);
+    for (const id of ['jupiter', 'saturn', 'uranus', 'neptune']) {
+      const p = PL[id], a = plAng(p, B.t);
+      planetDot(ctx, { ...p, r: p.r * 0.8 }, cx + p.a * k * Math.cos(a), cy - p.a * k * Math.sin(a), id !== 'jupiter');
+    }
+    const [px, py] = plutoXY(B.t);
+    ctx.beginPath(); ctx.arc(cx + px * k, cy - py * k, 3.5, 0, TAU); ctx.fillStyle = '#ffc8e6'; ctx.fill();
+    label(ctx, langEn() ? 'Pluto' : '冥王星', cx + px * k, cy - py * k - 12, '#ffc8e6', 12);
+    label(ctx, '古柏帶', cx, cy - 45 * k, '#cfe8ff', 14);
+    label(ctx, '（木星在這一圈小小的裡面）', cx, cy + 5.2 * k + 14, 'rgba(220,184,140,0.9)', 11);
+    $('#outRead').textContent = `經過 ${Math.round(B.t)} 年`;
+  }
+
+  // =====================================================================
+  // ④ 木星守門員：彗星從外面飛進來，受太陽和木星的引力（木星放大 10 倍）
+  // 單位：AU、年；太陽 GM = 4π²。用 tmp/jup_tune.py 先試過參數。
+  // =====================================================================
+  const GM = 4 * Math.PI * Math.PI, AJ = 5.203, PJ = Math.pow(AJ, 1.5), JMASS = 0.00954, HIT_R = 0.5;
+  const EARTH_ZONE = 1.2, YEARS = 300, N_COMETS = 40, VIEW_R = 16, DT = 0.005;
+  const jup = { cv: $('#jupCanvas'), withJ: true, speed: 15, run: null, seed: 1117, results: {} };
+  watch(jup.cv);
+  jup.speed = segInit('#jSpeed', v => { jup.speed = v; });
+  segInit('#jMode', v => { jup.withJ = !!v; jup.run = null; resetStats(); $('#jStart').textContent = '▶ 放出 40 顆彗星'; });
+
+  function newRun() {
+    const r = rng(jup.seed), comets = [];
+    for (let k = 0; k < N_COMETS; k++) {
+      const r0 = 11 + r() * 4, q = 0.3 + r() * 0.9, ang = r() * TAU;   // 近日點都在地球軌道裡面
+      const v = Math.sqrt(GM * 2 * q / (r0 * (r0 + q))), sgn = r() < 0.8 ? 1 : -1;
+      comets.push({ x: r0 * Math.cos(ang), y: r0 * Math.sin(ang), vx: -sgn * v * Math.sin(ang), vy: sgn * v * Math.cos(ang), alive: true, inZone: false, trail: [], fade: 1 });
+    }
+    return { t: 0, comets, cross: 0, hit: 0, out: 0, flashes: [], done: false, withJ: jup.withJ };
+  }
+  function resetStats() { ['#jYears', '#jCross', '#jHit', '#jOut'].forEach(id => { $(id).textContent = '0'; }); }
+  $('#jStart').addEventListener('click', () => { jup.run = newRun(); $('#jStart').textContent = '🔁 重新放一次'; });
+  // 換一批：新的彗星位置，清掉之前的比較
+  $('#jNew').addEventListener('click', () => {
+    jup.seed = Math.floor(Math.random() * 1e9); jup.results = {}; jup.run = null; resetStats();
+    ['#cmpWith', '#cmpWithout'].forEach(id => { $(id).textContent = '—'; });
+    ['#barWith', '#barWithout'].forEach(id => { $(id).style.width = '0'; });
+    $('#cmpMsg').textContent = '換好了！先放一次「有木星」，再按「拿掉木星」放一次，看看差多少！';
+    $('#jStart').textContent = '▶ 放出 40 顆彗星';
+  });
+
+  function stepJup(R, years) {
+    const n = Math.ceil(years / DT), dt = years / n;
+    for (let s = 0; s < n && R.t < YEARS; s++) {
+      const ja = TAU * R.t / PJ, jx = AJ * Math.cos(ja), jy = AJ * Math.sin(ja);
+      for (const c of R.comets) {
+        if (!c.alive) continue;
+        const r2 = c.x * c.x + c.y * c.y, r = Math.sqrt(r2);
+        let ax = -GM * c.x / (r2 * r), ay = -GM * c.y / (r2 * r);
+        if (R.withJ) {
+          const dx = c.x - jx, dy = c.y - jy, d2 = dx * dx + dy * dy + 0.01, d = Math.sqrt(d2);
+          if (d < HIT_R) { c.alive = false; R.hit++; R.flashes.push({ x: jx, y: jy, age: 0, c: '#ffb15c' }); continue; }
+          ax -= GM * JMASS * dx / (d2 * d); ay -= GM * JMASS * dy / (d2 * d);
+        }
+        c.vx += ax * dt; c.vy += ay * dt; c.x += c.vx * dt; c.y += c.vy * dt;
+        const rr = Math.hypot(c.x, c.y);
+        if (rr > 30) { c.alive = false; R.out++; continue; }
+        if (rr < 0.08) { c.alive = false; continue; }
+        const inz = rr < EARTH_ZONE;
+        if (inz && !c.inZone) { R.cross++; R.flashes.push({ x: c.x, y: c.y, age: 0, c: '#6ee7b7' }); }
+        c.inZone = inz;
+      }
+      R.t += dt;
+    }
+    if (R.t >= YEARS && !R.done) { R.done = true; finishRun(R); }
+  }
+  function finishRun(R) {
+    jup.results[R.withJ ? 'with' : 'without'] = R.cross;
+    const a = jup.results.with, b = jup.results.without, mx = Math.max(a || 0, b || 0, 1);
+    $('#cmpWith').textContent = a != null ? a + ' 次' : '—';
+    $('#cmpWithout').textContent = b != null ? b + ' 次' : '—';
+    $('#barWith').style.width = (a != null ? a / mx * 100 : 0) + '%';
+    $('#barWithout').style.width = (b != null ? b / mx * 100 : 0) + '%';
+    $('#cmpMsg').textContent = a != null && b != null
+      ? (b > a ? `拿掉木星後，彗星穿過地球軌道的次數變成 ${(b / a).toFixed(1)} 倍！木星真的幫忙擋掉很多。` : '這一批剛好差不多，按「🎲 換一批彗星」再試試看！')
+      : a != null ? '再按「🚫 拿掉木星」，放同一批彗星比比看！' : '再按「🪐 有木星」，放同一批彗星比比看！';
+    $('#jStart').textContent = '🔁 重新放一次';
+  }
+  // 越外面縮得越多（距離開根號），太陽系裡面才不會擠成一團
+  const jMap = (x, y, k) => { const r = Math.hypot(x, y) || 1e-9, f = k * Math.sqrt(r / VIEW_R) / r; return [x * f, y * f]; };
+  function drawJup(dtReal) {
+    const R = jup.run, { ctx, W, H } = fit(jup.cv), cx = W / 2, cy = H / 2, k = Math.min(W, H) / 2 - 10;
+    if (R && !R.done) stepJup(R, Math.min(dtReal, 0.1) * jup.speed);
+    ctx.fillStyle = '#03050d'; ctx.fillRect(0, 0, W, H);
+    const ringAt = (au, color, dash, lw = 1.2) => { orbitCircle(ctx, cx, cy, k * Math.sqrt(au / VIEW_R), color, dash); };
+    ringAt(EARTH_ZONE, 'rgba(110,231,183,0.75)', [5, 4]);
+    label(ctx, '地球軌道', cx, cy - k * Math.sqrt(EARTH_ZONE / VIEW_R) - 11, '#6ee7b7', 12);
+    if (!R || R.withJ) { ringAt(AJ, 'rgba(220,184,140,0.45)'); }
+    ringAt(VIEW_R * 0.98, 'rgba(160,180,255,0.12)');
+    drawSun(ctx, cx, cy, 6);
+    const t = R ? R.t : 0;
+    if (!R || R.withJ) {
+      const ja = TAU * t / PJ, [jx, jy] = jMap(AJ * Math.cos(ja), AJ * Math.sin(ja), k);
+      ctx.beginPath(); ctx.arc(cx + jx, cy - jy, 11, 0, TAU); ctx.fillStyle = 'rgba(255,177,92,0.18)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + jx, cy - jy, 7.5, 0, TAU); ctx.fillStyle = '#dcb88c'; ctx.fill();
+      label(ctx, '木星', cx + jx, cy - jy - 18, '#ffd9a8', 13);
+    } else {
+      label(ctx, '（木星被拿掉了）', cx, cy + k * Math.sqrt(AJ / VIEW_R) + 2, 'rgba(255,158,196,0.9)', 13);
+    }
+    if (R) {
+      for (const c of R.comets) {
+        const [px, py] = jMap(c.x, c.y, k), X = cx + px, Y = cy - py;
+        if (c.alive) { c.trail.push([X, Y]); if (c.trail.length > 16) c.trail.shift(); }
+        else if (c.trail.length) c.trail.shift();
+        for (let i = 1; i < c.trail.length; i++) {
+          ctx.beginPath(); ctx.moveTo(c.trail[i - 1][0], c.trail[i - 1][1]); ctx.lineTo(c.trail[i][0], c.trail[i][1]);
+          ctx.strokeStyle = `rgba(160,230,255,${i / c.trail.length * 0.6})`; ctx.lineWidth = 1.5; ctx.stroke();
+        }
+        if (c.alive) { ctx.beginPath(); ctx.arc(X, Y, 2.6, 0, TAU); ctx.fillStyle = '#e8f8ff'; ctx.fill(); }
+      }
+      R.flashes = R.flashes.filter(f => f.age < 0.6);
+      for (const f of R.flashes) {
+        f.age += Math.min(dtReal, 0.1);
+        const [px, py] = jMap(f.x, f.y, k);
+        ctx.beginPath(); ctx.arc(cx + px, cy - py, 4 + f.age * 30, 0, TAU);
+        ctx.strokeStyle = f.c; ctx.globalAlpha = 1 - f.age / 0.6; ctx.lineWidth = 2; ctx.stroke(); ctx.globalAlpha = 1;
+      }
+      $('#jYears').textContent = Math.min(YEARS, Math.round(R.t));
+      $('#jCross').textContent = R.cross; $('#jHit').textContent = R.hit; $('#jOut').textContent = R.out;
+    } else {
+      label(ctx, '按「▶ 放出 40 顆彗星」開始', cx, cy + k * 0.62, '#ffd166', 15);
+    }
+  }
+
+
+  // ---------- 動畫迴圈 ----------
+  let last = performance.now();
+  function step(dt) {
+    // 速度跟上面「太陽系的軌道」選的一樣（#oSpeed），兩張圖用同一個時間
+    const sp = +(document.querySelector('#oSpeed .active') || { dataset: { v: 0.5 } }).dataset.v;
+    beltIn.t += dt * sp; beltOut.t = beltIn.t;
+    if (isVis(beltIn.cv)) drawBeltIn();
+    if (isVis(beltOut.cv)) drawBeltOut();
+    if (isVis(jup.cv) || (jup.run && !jup.run.done)) drawJup(dt);
+  }
+  function frame(now) {
+    step(Math.min(0.1, (now - last) / 1000)); last = now;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  window.__belts = { jup, beltIn, beltOut, stepJup, newRun, drawJup, step, drawBeltIn, drawBeltOut };   // 給測試用
+})();
+</script>
+<script>
+// ---------- 水星和金星的「一天」（獨立的一段程式） ----------
+(() => {
+  const $ = s => document.querySelector(s), TAU = Math.PI * 2;
+  // 自轉一圈（對著星星）、繞太陽一圈的天數；dir：+1 和公轉同方向（逆時針），−1 反著轉
+  const PL = {
+    mercury: { zh: '水星', sid: 58.646, orb: 87.969, dir: 1, col: '#b9b2aa' },
+    venus: { zh: '金星', sid: 243.02, orb: 224.70, dir: -1, col: '#e9c77e' },
+  };
+  const solar = p => 1 / Math.abs(p.dir / p.sid - 1 / p.orb);   // 從日出到下一次日出（太陽日）
+  let key = 'mercury', speed = 15, play = true, t = 0, rises = 0, wasDay = false, flash = 0, last = performance.now();
+  const seg = (id, f) => document.querySelectorAll(id + ' button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll(id + ' button').forEach(x => x.classList.toggle('active', x === b)); f(b.dataset.v);
+  }));
+  seg('#sdPlanet', v => { key = v; reset(); });
+  seg('#sdSpeed', v => { speed = +v; });
+  $('#sdPlay').addEventListener('click', () => { play = !play; $('#sdPlay').textContent = play ? '⏸ 暫停' : '▶ 播放'; });
+  $('#sdReset').addEventListener('click', () => reset());
+  // 一開始讓小人剛好在日出的位置
+  const sunDir = tt => TAU * tt / PL[key].orb + Math.PI;                  // 從行星看太陽的方向
+  const spinAt = tt => PL[key].dir * TAU * tt / PL[key].sid + psi0;      // 小人站的方向
+  let psi0 = 0;
+  const hourAngle = tt => { const h = spinAt(tt) - sunDir(tt); return Math.atan2(Math.sin(h), Math.cos(h)); };   // 0＝正中午
+  function reset() {
+    t = 0; rises = 0; flash = 0;
+    psi0 = Math.PI + (PL[key].dir > 0 ? -Math.PI / 2 + 0.02 : Math.PI / 2 - 0.02);   // 剛跨進白天
+    wasDay = true; renderInfo(); draw();
+  }
+  function renderInfo() {
+    const p = PL[key], sd = solar(p);
+    $('#sdInfo').innerHTML = key === 'mercury'
+      ? `<h3>☿ 水星</h3><p>自轉一圈 <em>59 個地球天</em>、繞太陽一圈（一年）<em>88 個地球天</em>。可是小人從日出到下一次日出，要等 <em>${Math.round(sd)} 個地球天</em>，剛好是<em>兩年</em>！所以水星上白天 88 個地球天、晚上 88 個地球天。</p>`
+      : `<h3>♀ 金星</h3><p>自轉一圈要 <em>243 個地球天</em>，比繞太陽一圈（一年）的 <em>225 個地球天</em>還久！而且金星是<em>反著轉</em>的，太陽從西邊升起。小人從日出到下一次日出大約 <em>${Math.round(sd)} 個地球天</em>。</p>`;
+  }
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1, r = c.getBoundingClientRect();
+    const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return { ctx, W: r.width, H: r.height };
+  }
+  function step(dt) {
+    t += dt * speed;
+    const day = Math.cos(hourAngle(t)) > 0;
+    if (day && !wasDay) { rises++; flash = 1.2; }
+    wasDay = day;
+    flash = Math.max(0, flash - dt);
+  }
+  function draw() {
+    const p = PL[key], { ctx, W, H } = fit($('#sdCanvas'));
+    const cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.33, pr = Math.min(W, H) * 0.11;
+    ctx.fillStyle = '#03050d'; ctx.fillRect(0, 0, W, H);
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(160,180,255,0.35)'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
+    const sg = ctx.createRadialGradient(cx, cy, 0, cx, cy, 34); sg.addColorStop(0, '#fff7d1'); sg.addColorStop(0.45, '#ffd166'); sg.addColorStop(1, 'rgba(255,159,67,0)');
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(cx, cy, 34, 0, TAU); ctx.fill();
+    const th = TAU * t / p.orb, px = cx + R * Math.cos(th), py = cy - R * Math.sin(th);
+    // 行星：朝太陽的一半亮（白天）、背對的一半暗（晚上）
+    const toSun = th + Math.PI;
+    ctx.beginPath(); ctx.arc(px, py, pr, 0, TAU); ctx.fillStyle = '#1a1f38'; ctx.fill();
+    ctx.beginPath(); ctx.arc(px, py, pr, -toSun - Math.PI / 2, -toSun + Math.PI / 2); ctx.closePath(); ctx.fillStyle = p.col; ctx.fill();
+    ctx.beginPath(); ctx.arc(px, py, pr, 0, TAU); ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1; ctx.stroke();
+    // 小人
+    const ps = spinAt(t), hx = px + Math.cos(ps) * pr, hy = py - Math.sin(ps) * pr, day = Math.cos(hourAngle(t)) > 0;
+    ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(px + Math.cos(ps) * pr * 1.45, py - Math.sin(ps) * pr * 1.45); ctx.strokeStyle = '#ff5a5a'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(px + Math.cos(ps) * pr * 1.55, py - Math.sin(ps) * pr * 1.55, 5, 0, TAU); ctx.fillStyle = '#ff5a5a'; ctx.fill();
+    if (flash > 0) { ctx.beginPath(); ctx.arc(hx, hy, 10 + (1.2 - flash) * 30, 0, TAU); ctx.strokeStyle = `rgba(255,209,102,${flash / 1.2})`; ctx.lineWidth = 3; ctx.stroke(); }
+    // 自轉方向的小箭頭（水星逆時針、金星順時針）
+    const a0 = Math.PI * 0.75, a1 = a0 + p.dir * 1.1, rr = pr * 1.9;
+    ctx.beginPath(); ctx.arc(px, py, rr, -a0, -a1, p.dir > 0); ctx.strokeStyle = 'rgba(110,231,183,0.9)'; ctx.lineWidth = 2.2; ctx.stroke();
+    const ex = px + rr * Math.cos(a1), ey = py - rr * Math.sin(a1), tang = -a1 - p.dir * Math.PI / 2;
+    ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex - 9 * Math.cos(tang - 0.5), ey - 9 * Math.sin(tang - 0.5)); ctx.lineTo(ex - 9 * Math.cos(tang + 0.5), ey - 9 * Math.sin(tang + 0.5)); ctx.closePath(); ctx.fillStyle = 'rgba(110,231,183,0.9)'; ctx.fill();
+    ctx.font = '700 14px "PingFang TC","Noto Sans TC",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ffd166'; ctx.fillText('太陽', cx, cy + 46);
+    ctx.fillStyle = '#e8eeff'; ctx.fillText(p.zh, px, py + pr + 18);
+    ctx.fillStyle = '#9ff0c9'; ctx.font = '13px "PingFang TC",sans-serif'; ctx.fillText(p.dir > 0 ? '自轉：逆時針' : '自轉：順時針（反著轉）', px, py - pr * 1.9 - 14);
+    ctx.fillStyle = '#ff9a9a'; ctx.fillText('紅色＝小人', 50, H - 16);
+    // 數字
+    $('#sdDays').textContent = Math.floor(t);
+    $('#sdYears').textContent = (t / p.orb).toFixed(2);
+    $('#sdSpins').textContent = (t / p.sid).toFixed(2);
+    $('#sdRises').textContent = rises;
+    const now = $('#sdNow');
+    now.className = 'card sd-now ' + (day ? 'day' : 'night');
+    now.textContent = flash > 0 ? '🌅 日出了！' : day ? '☀️ 小人現在是白天' : '🌙 小人現在是晚上';
+  }
+  function frame(now) {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    const r = $('#sdCanvas').getBoundingClientRect();
+    if (play) step(dt);
+    if (r.bottom > 0 && r.top < innerHeight) draw();
+    requestAnimationFrame(frame);
+  }
+  reset(); requestAnimationFrame(frame);
+  window.__sd = { step, draw, reset, setKey: k => { key = k; reset(); }, get t() { return t; }, get rises() { return rises; } };   // 給測試用
+})();
+</script>
+
+<script id="sbScript">
+(function(){
+  var STORAGE_KEY = 'moon_sidebar_collapsed';
+  var body = document.body;
+  var closeBtn = document.getElementById('sbCloseBtn');
+  var openBtn = document.getElementById('sbOpenBtn');
+  var backdrop = document.getElementById('sbBackdrop');
+  var tocEl = document.getElementById('sbToc');
+  var mq = window.matchMedia('(max-width: 980px)');
+
+  function notifyResize(){
+    window.dispatchEvent(new Event('resize'));
+    setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 240);
+  }
+
+  function applyStored(){
+    try {
+      if (!mq.matches && localStorage.getItem(STORAGE_KEY) === '1') {
+        body.classList.add('sb-collapsed');
+      }
+    } catch(e){}
+  }
+  applyStored();
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function(){
+      if (mq.matches) {
+        body.classList.remove('sb-mobile-open');
+      } else {
+        body.classList.add('sb-collapsed');
+        try { localStorage.setItem(STORAGE_KEY, '1'); } catch(e){}
+        notifyResize();
+      }
+    });
+  }
+  if (openBtn) {
+    openBtn.addEventListener('click', function(){
+      if (mq.matches) {
+        body.classList.add('sb-mobile-open');
+      } else {
+        body.classList.remove('sb-collapsed');
+        try { localStorage.setItem(STORAGE_KEY, '0'); } catch(e){}
+        notifyResize();
+      }
+    });
+  }
+  if (backdrop) {
+    backdrop.addEventListener('click', function(){
+      body.classList.remove('sb-mobile-open');
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') body.classList.remove('sb-mobile-open');
+  });
+
+  // 自動建立「本章節導覽」
+  if (tocEl) {
+    var headings = Array.prototype.slice.call(document.querySelectorAll('h2')).filter(function(h){
+      return !h.closest('a.card') && !h.closest('.sb-aside');
+    });
+    var items = [];
+    if (headings.length === 0) {
+      var h1 = document.querySelector('h1');
+      if (h1) {
+        if (!h1.id) h1.id = 'sb-sec-top';
+        headings = [h1];
+      }
+    }
+    var usedIds = {};
+    headings.forEach(function(h, idx){
+      var target = h.closest('section[id]') || h;
+      if (target !== h && usedIds[target.id]) {
+        target = h;
+      }
+      if (!target.id) {
+        h.id = 'sb-sec-' + (idx + 1);
+        target = h;
+      }
+      usedIds[target.id] = true;
+      var clone = h.cloneNode(true);
+      clone.querySelectorAll('small, .qcount').forEach(function(n){ n.remove(); });
+      var label = clone.textContent.replace(/\s+/g, ' ').trim();
+      if (!label) return;
+      var a = document.createElement('a');
+      a.href = '#' + target.id;
+      a.innerHTML = '<span class="sb-dot"></span><span></span>';
+      a.querySelector('span:last-child').textContent = label;
+      a.addEventListener('click', function(ev){
+        ev.preventDefault();
+        var el = document.getElementById(target.id);
+        if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        setActive(idx);
+        if (mq.matches) body.classList.remove('sb-mobile-open');
+      });
+      tocEl.appendChild(a);
+      items.push({el: target, link: a});
+    });
+
+    function setActive(activeIdx){
+      items.forEach(function(it, i){
+        it.link.classList.toggle('active', i === activeIdx);
+      });
+    }
+    if (items.length > 0) setActive(0);
+
+    var ticking = false;
+    function updateOnScroll(){
+      ticking = false;
+      if (!items.length) return;
+      var y = window.scrollY + 120;
+      var cur = 0;
+      for (var i = 0; i < items.length; i++) {
+        var top = items[i].el.getBoundingClientRect().top + window.scrollY;
+        if (top <= y) cur = i;
+      }
+      setActive(cur);
+    }
+    window.addEventListener('scroll', function(){
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateOnScroll);
+      }
+    }, {passive: true});
+  }
+})();
+</script>
+
+</body>
+</html>

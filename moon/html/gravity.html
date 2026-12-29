@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重力遊樂場與太空生活</title>
+<style>
+  :root{
+    --bg:#0a0f24;--panel:rgba(22,31,70,.78);--line:rgba(160,180,255,.18);
+    --ink:#f2f4ff;--muted:#aab3dc;--sun:#ffd166;--radius:20px;
+    --ok:#6ee7b7;--pink:#ff9ec4;--sky:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;min-height:100vh;color:var(--ink);font-size:17px;line-height:1.75;overflow-x:hidden;
+    font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, #26336f 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 25%, #1a2355 0%, transparent 55%),
+      var(--bg);
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.55;
+    background-image:
+      radial-gradient(1.2px 1.2px at 20px 30px,#fff,transparent),
+      radial-gradient(1px 1px at 140px 80px,#fff,transparent),
+      radial-gradient(1.5px 1.5px at 210px 190px,#ffeebb,transparent),
+      radial-gradient(1px 1px at 60px 220px,#fff,transparent),
+      radial-gradient(1px 1px at 180px 20px,#cfe3ff,transparent);
+    background-size:260px 260px;
+  }
+  .wrap{max-width:1280px;margin:0 auto;padding:0 20px 44px}
+  nav.top{display:flex;gap:6px;padding:8px 0;flex-wrap:wrap}
+  nav.top a{color:var(--muted);text-decoration:none;padding:4px 11px;border-radius:999px;border:1px solid var(--line);font-size:14.5px;white-space:nowrap}
+  nav.top a[aria-current]{color:#0a0f24;background:var(--sun);border-color:transparent;font-weight:700}
+  h1{font-size:34px;margin:6px 0 0;line-height:1.3}
+  h1 span{color:var(--sun)}
+  .lead-txt{color:var(--muted);margin:4px 0 12px}
+  h2{font-size:23px;margin:0 0 10px;line-height:1.4}
+  h3{font-size:18px;margin:4px 0 6px;color:var(--sun)}
+  em,strong{font-style:normal;color:var(--sun);font-weight:700}
+  p{margin:0 0 10px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:16px}
+  .two{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:20px;align-items:start}
+  .fig{background:#040818;border:1px solid var(--line);border-radius:16px;padding:10px}
+  canvas{display:block;width:100%;height:auto;border-radius:10px;touch-action:manipulation}
+  .btn{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:6px 14px;font:inherit;font-size:14.5px;cursor:pointer}
+  .btn:hover{background:rgba(255,255,255,.14)}
+  .btn.primary{background:var(--sun);color:#1d1a0b;border-color:transparent;font-weight:700}
+  .btn.on{border-color:var(--sun);background:rgba(255,209,102,.18);color:var(--sun);font-weight:700}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center;font-size:15px;color:var(--muted)}
+  .row label{display:flex;gap:8px;align-items:center}
+  input[type=range]{accent-color:var(--sun)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0 0}
+  .stat{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:7px 12px}
+  .stat .k{font-size:13px;color:var(--muted)}
+  .stat .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+  .card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:13px 15px}
+  .card p{margin:0}
+  .card p + p{margin-top:8px}
+  .card .ico{font-size:28px;line-height:1;margin-bottom:6px}
+  .fun{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:12px;margin-top:14px}
+  .steps{display:grid;gap:10px}
+  .note{border-left:3px solid var(--sun);padding:4px 0 4px 14px;color:var(--muted);margin:12px 0 4px;font-size:15.5px}
+  .cap{color:var(--muted);font-size:13.5px;margin:6px 2px 0}
+  footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:24px}
+  @media (max-width:1020px){ .two{grid-template-columns:1fr} }
+  @media (max-width:640px){ h1{font-size:27px} .wrap{padding:0 12px 30px} .panel{padding:14px 12px} }
+
+  /* === 左側可收合導覽側欄（維持原有深藍太空配色） === */
+  :root{--sb-w:264px}
+  body{padding-left:var(--sb-w);transition:padding-left .22s ease}
+  body.sb-collapsed{padding-left:0}
+  .sb-aside{
+    position:fixed;top:0;left:0;bottom:0;width:var(--sb-w);z-index:50;
+    display:flex;flex-direction:column;
+    background:rgba(10,15,36,.95);backdrop-filter:blur(12px);
+    border-right:1px solid var(--line);
+    overflow-y:auto;overscroll-behavior:contain;
+    transition:transform .22s ease;
+    scrollbar-width:thin;scrollbar-color:rgba(160,180,255,.25) transparent;
+  }
+  .sb-aside::-webkit-scrollbar{width:6px}
+  .sb-aside::-webkit-scrollbar-thumb{background:rgba(160,180,255,.22);border-radius:999px}
+  body.sb-collapsed .sb-aside{transform:translateX(-100%)}
+  .sb-brand{
+    display:flex;align-items:center;gap:12px;
+    padding:16px 16px 14px;border-bottom:1px solid var(--line);
+    text-decoration:none;color:var(--ink);
+  }
+  .sb-logo{
+    width:42px;height:42px;flex:0 0 42px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+    background:linear-gradient(135deg,#2a3b82,#151e48);
+    border:1px solid rgba(255,209,102,.35);
+    box-shadow:0 4px 12px rgba(0,0,0,.3);
+  }
+  .sb-brand-txt{min-width:0}
+  .sb-brand-title{font-size:16px;font-weight:800;line-height:1.25;color:var(--ink)}
+  .sb-brand-sub{font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
+  .sb-tools{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .sb-toggle{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:9px 13px;border-radius:12px;cursor:pointer;font:inherit;font-size:13.5px;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink);
+    transition:background .15s,border-color .15s;
+  }
+  .sb-toggle:hover{background:rgba(255,255,255,.1);border-color:rgba(255,209,102,.45)}
+  .sb-toggle .sb-t-left{display:flex;align-items:center;gap:7px;font-weight:700}
+  .sb-toggle .sb-t-right{font-size:12px;color:var(--muted)}
+  .sb-sec{padding:12px 12px 14px;border-bottom:1px solid var(--line)}
+  .sb-sec:last-child{border-bottom:none}
+  .sb-sec-title{
+    font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);
+    padding:0 6px 8px;
+  }
+  .sb-toc,.sb-series{display:flex;flex-direction:column;gap:3px}
+  .sb-toc a{
+    display:flex;align-items:flex-start;gap:9px;
+    padding:7px 10px;border-radius:11px;border:1px solid transparent;
+    text-decoration:none;color:#cfd6f8;font-size:13.5px;line-height:1.45;
+    transition:background .14s,border-color .14s,color .14s;
+  }
+  .sb-toc a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+  .sb-toc a .sb-dot{
+    width:7px;height:7px;flex:0 0 7px;border-radius:50%;margin-top:6px;
+    background:rgba(170,179,220,.45);transition:background .14s;
+  }
+  .sb-toc a.active{
+    background:rgba(255,209,102,.13);border-color:rgba(255,209,102,.42);
+    color:var(--sun,#ffd166);font-weight:700;
+  }
+  .sb-toc a.active .sb-dot{background:var(--sun,#ffd166)}
+  .sb-series a{
+    display:flex;align-items:center;gap:8px;
+    padding:7px 10px;border-radius:11px;border:1px solid transparent;
+    text-decoration:none;color:#dce2ff;font-size:14px;line-height:1.4;
+    transition:background .14s,border-color .14s,color .14s;
+  }
+  .sb-series a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+  .sb-series a .sb-num{
+    font-size:11.5px;color:var(--muted);min-width:22px;white-space:nowrap;font-variant-numeric:tabular-nums;
+  }
+  .sb-series a[aria-current="page"]{
+    background:rgba(124,200,255,.14);border-color:rgba(124,200,255,.45);
+    color:#9cd6ff;font-weight:700;
+  }
+  .sb-series a[aria-current="page"] .sb-num{color:#9cd6ff}
+  .sb-open{
+    position:fixed;top:12px;left:12px;z-index:60;
+    display:none;align-items:center;gap:7px;
+    padding:7px 13px;border-radius:999px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700;
+    background:rgba(15,22,52,.92);color:var(--ink);
+    border:1px solid rgba(255,209,102,.45);backdrop-filter:blur(8px);
+    box-shadow:0 4px 16px rgba(0,0,0,.45);
+    transition:background .15s,border-color .15s;
+  }
+  .sb-open:hover{background:rgba(28,39,88,.96);border-color:var(--sun,#ffd166)}
+  body.sb-collapsed .sb-open{display:inline-flex}
+  body.sb-collapsed .wrap{padding-top:46px}
+  .sb-backdrop{
+    display:none;position:fixed;inset:0;z-index:45;
+    background:rgba(4,7,20,.62);backdrop-filter:blur(2px);
+  }
+  .sb-ctrlbar{
+    position:sticky;top:0;z-index:25;
+    display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;
+    padding:8px 16px;margin:0 0 8px;
+    background:rgba(10,15,36,.88);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  body.sb-collapsed .sb-ctrlbar{padding-left:130px}
+  body.sb-collapsed .wrap.has-ctrlbar{padding-top:0}
+  @media (max-width:980px){
+    body,body.sb-collapsed{padding-left:0}
+    .sb-aside{transform:translateX(-100%)}
+    body.sb-mobile-open .sb-aside{transform:translateX(0)}
+    body.sb-mobile-open .sb-backdrop{display:block}
+    .sb-open{display:inline-flex}
+    body.sb-mobile-open .sb-open{display:none}
+    .wrap{padding-top:50px}
+    .wrap.has-ctrlbar{padding-top:0}
+    .sb-ctrlbar{padding-left:120px}
+  }
+</style>
+</head>
+<body>
+<button type="button" class="sb-open" id="sbOpenBtn" aria-label="展開側欄">☰ 選單</button>
+<div class="sb-backdrop" id="sbBackdrop"></div>
+<aside class="sb-aside" id="sbAside" aria-label="課程導覽側欄">
+  <a class="sb-brand" href="../moon_and_planet.html">
+    <div class="sb-logo">🌙</div>
+    <div class="sb-brand-txt">
+      <div class="sb-brand-title">兒童天文教室</div>
+      <div class="sb-brand-sub">月亮與行星・互動圖解</div>
+    </div>
+  </a>
+  <div class="sb-tools">
+    <button type="button" class="sb-toggle" id="sbCloseBtn">
+      <span class="sb-t-left">◧ 收合側欄</span>
+      <span class="sb-t-right">全寬畫布</span>
+    </button>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-sec-title">本章節導覽</div>
+    <nav class="sb-toc" id="sbToc" aria-label="本章節導覽"></nav>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-sec-title">系列選單</div>
+    <nav class="sb-series" aria-label="系列選單">
+      <a href="../moon_and_planet.html"><span>🏠 首頁</span></a>
+      <a href="01_moon-phases.html"><span class="sb-num">01</span><span>🌙 月亮</span></a>
+      <a href="tides.html"><span class="sb-num">01 延伸</span><span>🌊 潮汐</span></a>
+      <a href="02_earth-moon-orbit.html"><span class="sb-num">02</span><span>🌍 地球公轉</span></a>
+      <a href="03_eclipses.html"><span class="sb-num">03</span><span>📅 未來20年日食月食</span></a>
+      <a href="total-eclipses.html"><span class="sb-num">03 延伸</span><span>🌘 日全食月全食</span></a>
+      <a href="04_planets.html"><span class="sb-num">04</span><span>🪐 八大行星</span></a>
+      <a href="gravity.html" aria-current="page"><span class="sb-num">04 延伸</span><span>🚀 重力與太空</span></a>
+      <a href="05_pluto.html"><span class="sb-num">05</span><span>🧊 冥王星</span></a>
+      <a href="06_milky-way.html"><span class="sb-num">06</span><span>🌌 銀河系</span></a>
+      <a href="07_universe.html"><span class="sb-num">07</span><span>🌠 宇宙</span></a>
+      <a href="08_quiz.html"><span class="sb-num">08</span><span>⭐ 小測驗</span></a>
+    </nav>
+  </div>
+</aside>
+<div class="wrap">
+<h1>🚀 <span>重力遊樂場</span>：外星球能跳多高？太空人為什麼會飄？</h1>
+  <p class="lead-txt">地球把我們吸在地面上的力量叫做「地心引力（重力）」。如果坐太空船去不同星球參加跳高比賽，會發生什麼事？而在太空站裡，真的「沒有引力」嗎？</p>
+
+  <!-- 一、外星球跳高與體重比賽 -->
+  <section class="panel" id="jump">
+    <h2>🏀 一、外星球跳高＆體重比賽：去月球能直接灌籃！</h2>
+    <div class="fig">
+      <canvas id="jumpCv" width="1180" height="400" aria-label="六個星球（地球、月球、火星、木星、土星、冥王星）上的跳高高度與體重比較動畫"></canvas>
+      <div class="row" style="justify-content:space-between">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="btn primary" id="jGo">🦘 一起往上跳！</button>
+          <button class="btn on" data-jspeed="1">1× 真實秒數</button>
+          <button class="btn" data-jspeed="2.5">2.5× 快轉（等冥王星落地）</button>
+        </div>
+        <label>
+          <span>⚖️ 你在地球的體重：<b style="color:var(--sun)" id="wVal">30</b> 公斤</span>
+          <input type="range" id="wSlider" min="15" max="80" step="1" value="30" style="width:160px">
+        </label>
+      </div>
+      <p class="cap">假設你在地球用力一跳可以離地 <em>45 公分</em>（起跳瞬間速度相同）。木星和土星是氣體巨行星，沒有硬地板，這裡想像在它們的雲頂搭了一座飄浮舞台！阿波羅太空人登月時因為穿著約 80 公斤的厚重太空衣，才沒有真的跳兩公尺多高喔。</p>
+    </div>
+
+    <div class="fun" style="margin-top:12px">
+      <div class="card">
+        <h3>🌙 月球與 🧊 冥王星：慢動作飛人</h3>
+        <p>月球的表面重力只有地球的<em>約 1/6（16.6%）</em>！30 公斤的小朋友站上體重計只剩 <em>5 公斤</em>，輕輕一跳就高達 <em>271 公分</em>（國小籃框高 260 公分，直接灌籃！）。更小的冥王星重力只有<em>約 1/16</em>，一跳超過兩層樓（<em>714 公分</em>），在空中飄快 10 秒才落地！</p>
+      </div>
+      <div class="card">
+        <h3>🟠 木星 vs. 🪐 土星：大驚喜！</h3>
+        <p>木星重達 318 個地球，雲頂重力約地球的 <em>2.53 倍</em>，30 公斤會變成 <em>75.8 公斤</em>，腳像綁了鉛塊只跳得起 <em>18 公分</em>！但奇怪的是，第二大的<em>土星</em>雲頂重力卻<em>跟地球幾乎一樣（約 1.07 倍）</em>——因為土星非常蓬鬆，雲頂離中心很遠，把引力分散掉了！</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 二、牛頓大砲與國際太空站 -->
+  <section class="panel" id="orbit">
+    <h2>🛰️ 二、牛頓大砲與太空站：太空人會飄，不是因為「沒引力」！</h2>
+    <div class="two">
+      <div class="fig">
+        <canvas id="cannonCv" width="620" height="430" aria-label="牛頓大砲思想實驗：調整水平發射速度，觀察砲彈掉回地面、繞地球成為衛星或逃逸飛走"></canvas>
+        <div class="row" style="justify-content:space-between">
+          <span>💨 發射速度：<b style="color:var(--sun)" id="vTxt">7.8 km/s</b>（每秒公里）</span>
+          <input type="range" id="vSlider" min="3.5" max="11.5" step="0.1" value="7.8" style="width:210px" aria-label="發射速度">
+        </div>
+        <div class="row">
+          <button class="btn primary" id="cFire">🔥 發射！</button>
+          <button class="btn" data-v="4.5">💥 4.5 掉回地面</button>
+          <button class="btn on" data-v="7.8">🛰️ 7.8 變成人造衛星！</button>
+          <button class="btn" data-v="9.5">🥚 9.5 橢圓軌道</button>
+          <button class="btn" data-v="11.3">🚀 11.3 飛出地球</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="k">飛行結果</div><div class="v" id="cResult">🛰️ 圓形軌道繞地球！</div></div>
+          <div class="stat"><div class="k">繞地球一圈時間</div><div class="v" id="cPeriod">約 90 分鐘</div></div>
+        </div>
+        <p class="cap">為了看清楚山上的大砲，圖中的高山與軌道高度有放大；右上方小圖同時呈現太空艙裡小人的失重狀態。</p>
+      </div>
+
+      <div class="steps">
+        <div class="card">
+          <h3>🤯 破解最大迷思：太空站裡其實有「九成」地心引力！</h3>
+          <p>很多人以為太空人飄起來是因為「外太空沒有地心引力」——其實錯了！<em>國際太空站（ISS）</em>飛在離地面約 <em>400 公里</em>高空（跟地球直徑 12,742 公里比起來，就像貼著蘋果皮飛），那裡的地心引力還有地面的<em>約 90%</em>！</p>
+        </div>
+        <div class="card">
+          <h3>🎢 為什麼不會掉下來？因為「地球是圓的」！</h3>
+          <p>300 多年前科學家<em>牛頓</em>想出這個實驗：在高山上水平射出一顆砲彈（假設沒有空氣阻力）。射太慢會掉回地上；但如果快到<em>每秒約 7.8 公里</em>（一秒從台北飛到桃園！），砲彈雖然<em>每一秒都在往下掉</em>，但底下的地球表面剛好也往下彎曲一樣的弧度——結果它<em>永遠掉不到地面</em>，就一直繞著地球跑了！</p>
+        </div>
+        <div class="card">
+          <h3>🌅 一天看 16 次日出！自由落體失重</h3>
+          <p>太空站和裡面的太空人、水珠，正用一模一樣的加速度「一起往下掉」（就像雲霄飛車往下衝那一瞬間屁股浮起來），腳踩不到地板，所以全部飄在空中！太空站每 <em>90 分鐘</em>就繞地球一圈，太空人每 24 小時會看到 <em>16 次日出和 16 次日落</em>！</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三、太空生活與重力知識卡 -->
+  <section class="panel" id="life">
+    <h2>🧑‍🚀 三、太空生活與重力的四個冷知識</h2>
+    <div class="fun">
+      <div class="card">
+        <div class="ico">⚖️</div>
+        <h3>「質量」不變，變的是「重量」</h3>
+        <p>去月球從 30 公斤重變成 5 公斤重，不是你變瘦了！你身體裡骨頭和肉的份量（叫做「<em>質量</em>」）一點都沒少，只是月球拉你的力氣（「<em>重量</em>」）變小了。在月球上踢一顆大石頭，腳還是一樣會痛喔！</p>
+      </div>
+      <div class="card">
+        <div class="ico">😭</div>
+        <h3>在太空站哭，眼淚不會掉下來！</h3>
+        <p>失重環境沒有「上下」，太空人睡覺要把睡袋<em>綁在艙壁上</em>，才不會半夜飄去撞到按鈕；刷牙不能吐掉泡沫，要吞下去或用紙巾擦掉；如果流眼淚，眼淚不會往下滴，會在眼角<em>聚成一顆晃動的水球</em>！</p>
+      </div>
+      <div class="card">
+        <div class="ico">📏</div>
+        <h3>去太空住幾個月，身高會「長高」！</h3>
+        <p>在地球上，地心引力每天把我們的脊椎一節一節壓緊；到了太空站沒有重量壓著，脊椎軟骨會放鬆伸展開來，太空人會暫時<em>長高 3 到 5 公分</em>！不過回到地球後幾天，又會被地心引力壓回原本的身高。</p>
+      </div>
+      <div class="card">
+        <div class="ico">🪃</div>
+        <h3>去木星、冥王星的省油密技：重力彈弓</h3>
+        <p>火箭帶的燃料有限，要飛去遙遠的外太陽系時，科學家會讓太空船（像<em>航海家號</em>、<em>新視野號</em>）故意從木星等大行星旁邊擦身飛過，「借用」行星公轉的引力把自己甩得更快，叫做「<em>重力助推（重力彈弓）</em>」！</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>🚀 重力遊樂場與太空生活　｜　去「<a href="04_planets.html">🪐 八大行星</a>」看看每顆行星的大小和密度吧！</footer>
+</div>
+
+<script>
+(() => {
+  const TAU = Math.PI * 2;
+  const FONT = '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
+  const $ = s => document.querySelector(s);
+
+  function fitCanvas(cv) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (!cv._bw) { cv._bw = cv.width; cv._bh = cv.height; }
+    const w = cv._bw, h = cv._bh;
+    if (cv.width !== w * dpr || cv.height !== h * dpr) {
+      cv.width = w * dpr; cv.height = h * dpr;
+    }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function drawStrokeText(ctx, txt, x, y, fill, font, align = 'center') {
+    ctx.font = font; ctx.textAlign = align; ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round'; ctx.lineWidth = 3.5;
+    ctx.strokeStyle = 'rgba(4,8,24,0.92)';
+    ctx.strokeText(txt, x, y);
+    ctx.fillStyle = fill;
+    ctx.fillText(txt, x, y);
+  }
+
+  // ==================== 一、外星球跳高比賽 ====================
+  // 地球基準：g0 = 9.81 m/s^2, 地球跳高 h0 = 0.45 m -> v0 = sqrt(2 * g0 * h0) = 2.971 m/s
+  const G0 = 9.81, H0 = 0.45;
+  const V0 = Math.sqrt(2 * G0 * H0);
+  const WORLDS = [
+    { id: 'earth',   name: '🌍 地球',   gRatio: 1.000, sky: '#132a58', ground: '#3b82f6', grass: '#38a169', tag: '基準 1.00g' },
+    { id: 'moon',    name: '🌙 月球',   gRatio: 0.166, sky: '#090d1c', ground: '#64748b', grass: '#94a3b8', tag: '約 1/6 倍' },
+    { id: 'mars',    name: '🔴 火星',   gRatio: 0.378, sky: '#361b1c', ground: '#9c4221', grass: '#dd6b20', tag: '約 0.38 倍' },
+    { id: 'jupiter', name: '🟠 木星',   gRatio: 2.528, sky: '#2d1e18', ground: '#b7791f', grass: '#ecc94b', tag: '約 2.53 倍（雲頂）' },
+    { id: 'saturn',  name: '🪐 土星',   gRatio: 1.065, sky: '#282418', ground: '#b7954b', grass: '#f6e05e', tag: '約 1.07 倍（雲頂）' },
+    { id: 'pluto',   name: '🧊 冥王星', gRatio: 0.063, sky: '#060913', ground: '#4a5568', grass: '#cbd5e1', tag: '約 1/16 倍' }
+  ];
+
+  const jump = {
+    mass: 30,
+    t: 0,
+    jumping: false,
+    speed: 1,
+    vis: true
+  };
+
+  const jumpCv = $('#jumpCv'), wSlider = $('#wSlider'), jGo = $('#jGo');
+  const jSpeedBtns = [...document.querySelectorAll('#jump [data-jspeed]')];
+
+  function maxFlightTime() {
+    const gMin = G0 * Math.min(...WORLDS.map(w => w.gRatio));
+    return (2 * V0) / gMin; // 冥王星約 9.62 秒
+  }
+
+  function drawStickKid(ctx, x, footY, crouch) {
+    // 畫一個戴太空頭盔的可愛小人，footY 是腳底位置
+    ctx.save();
+    ctx.translate(x, footY);
+    const knee = crouch ? 5 : 0;
+    // 腳
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-5, 0); ctx.lineTo(-6, -9 + knee); ctx.lineTo(-3, -17 + knee);
+    ctx.moveTo(5, 0); ctx.lineTo(6, -9 + knee); ctx.lineTo(3, -17 + knee);
+    ctx.stroke();
+    // 身體
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath(); ctx.roundRect(-7, -31 + knee, 14, 15, 4); ctx.fill();
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(-4, -27 + knee, 8, 6);
+    // 手（跳起時高舉）
+    ctx.beginPath();
+    if (!crouch && footY < 0) {
+      ctx.moveTo(-7, -28); ctx.lineTo(-13, -38);
+      ctx.moveTo(7, -28); ctx.lineTo(13, -38);
+    } else {
+      ctx.moveTo(-7, -28 + knee); ctx.lineTo(-12, -20 + knee);
+      ctx.moveTo(7, -28 + knee); ctx.lineTo(12, -20 + knee);
+    }
+    ctx.stroke();
+    // 太空頭盔
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(0, -40 + knee, 9.5, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath(); ctx.ellipse(0, -40 + knee, 6.5, 5, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath(); ctx.arc(-2, -41.5 + knee, 1.5, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawJump() {
+    const { ctx, w, h } = fitCanvas(jumpCv);
+    ctx.clearRect(0, 0, w, h);
+
+    const leftPad = 64, rightPad = 12, topY = 44, floorY = h - 66;
+    const maxMeters = 7.6; // 最高畫到 7.6 公尺（冥王星 7.14m）
+    const pxPerM = (floorY - topY) / maxMeters;
+    const laneW = (w - leftPad - rightPad) / WORLDS.length;
+
+    // 左側高度尺與參考線
+    const rulers = [
+      [0, '0m 地面', 'rgba(255,255,255,0.3)'],
+      [1, '1m', 'rgba(160,180,255,0.16)'],
+      [2.6, '2.6m 籃框', 'rgba(255,209,102,0.38)'],
+      [4, '4m', 'rgba(160,180,255,0.16)'],
+      [6, '6m 兩層樓', 'rgba(110,231,183,0.32)'],
+      [7.14, '7.1m', 'rgba(160,180,255,0.16)']
+    ];
+
+    // 畫六個星球跑道底色
+    WORLDS.forEach((wd, i) => {
+      const x0 = leftPad + i * laneW + 4, cw = laneW - 8;
+      ctx.save();
+      ctx.beginPath(); ctx.roundRect(x0, 10, cw, h - 20, 12); ctx.clip();
+      const bg = ctx.createLinearGradient(0, 10, 0, floorY);
+      bg.addColorStop(0, '#050816');
+      bg.addColorStop(1, wd.sky);
+      ctx.fillStyle = bg; ctx.fillRect(x0, 10, cw, floorY - 10);
+
+      // 地面／雲頂平台
+      ctx.fillStyle = wd.ground;
+      ctx.fillRect(x0, floorY, cw, h - 10 - floorY);
+      ctx.fillStyle = wd.grass;
+      ctx.fillRect(x0, floorY, cw, 5);
+      ctx.restore();
+
+      ctx.strokeStyle = 'rgba(160,180,255,0.2)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.roundRect(x0, 10, cw, h - 20, 12); ctx.stroke();
+    });
+
+    // 畫橫向高度參考虛線
+    for (const [m, lbl, col] of rulers) {
+      const y = floorY - m * pxPerM;
+      ctx.save();
+      ctx.strokeStyle = col;
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(leftPad, y); ctx.lineTo(w - rightPad, y); ctx.stroke();
+      ctx.restore();
+      drawStrokeText(ctx, lbl, leftPad - 6, y, m === 2.6 ? '#ffd166' : m === 6 ? '#6ee7b7' : '#aab3dc', `12px ${FONT}`, 'right');
+    }
+
+    // 畫每一道的星球名稱、最高高度旗標、小人與體重計
+    WORLDS.forEach((wd, i) => {
+      const cx = leftPad + (i + 0.5) * laneW;
+      const g = G0 * wd.gRatio;
+      const hMax = (V0 * V0) / (2 * g); // 公尺
+      const tFlight = (2 * V0) / g;
+
+      let curH = 0, landed = false;
+      if (jump.jumping || jump.t > 0) {
+        if (jump.t < tFlight) {
+          curH = V0 * jump.t - 0.5 * g * jump.t * jump.t;
+        } else {
+          curH = 0; landed = true;
+        }
+      }
+
+      // 頂部標題
+      drawStrokeText(ctx, wd.name, cx, 27, '#fff', `bold 16px ${FONT}`);
+      drawStrokeText(ctx, wd.tag, cx, 46, '#aab3dc', `12px ${FONT}`);
+
+      // 最高點虛線小橫槓與數字
+      const peakY = floorY - hMax * pxPerM;
+      ctx.strokeStyle = 'rgba(255,209,102,0.75)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx - 26, peakY); ctx.lineTo(cx + 26, peakY); ctx.stroke();
+      const cm = Math.round(hMax * 100);
+      drawStrokeText(ctx, `最高 ${cm} cm`, cx, Math.max(64, peakY - 11), '#ffd166', `bold 12.5px ${FONT}`);
+
+      // 小人
+      const footY = floorY - curH * pxPerM;
+      ctx.save();
+      ctx.translate(cx, floorY);
+      drawStickKid(ctx, 0, -curH * pxPerM, !jump.jumping && jump.t === 0);
+      ctx.restore();
+
+      // 底部體重計顯示
+      const weight = (jump.mass * wd.gRatio).toFixed(1);
+      ctx.fillStyle = 'rgba(8,12,28,0.86)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.beginPath(); ctx.roundRect(cx - laneW * 0.41, floorY + 10, laneW * 0.82, 42, 8);
+      ctx.fill(); ctx.stroke();
+      drawStrokeText(ctx, `${weight} kg`, cx, floorY + 25, '#ffd166', `bold 15px ${FONT}`);
+      drawStrokeText(ctx, landed ? `滯空 ${tFlight.toFixed(2)}s` : jump.jumping ? '飛行中…' : `滯空 ${tFlight.toFixed(2)}s`, cx, floorY + 42, '#cbd5e1', `11.5px ${FONT}`);
+    });
+  }
+
+  jGo.addEventListener('click', () => {
+    jump.t = 0;
+    jump.jumping = true;
+    jGo.textContent = '🦘 重新起跳！';
+    drawJump();
+  });
+  wSlider.addEventListener('input', () => {
+    jump.mass = +wSlider.value;
+    $('#wVal').textContent = jump.mass;
+    drawJump();
+  });
+  jSpeedBtns.forEach(b => b.addEventListener('click', () => {
+    jump.speed = +b.dataset.jspeed;
+    jSpeedBtns.forEach(x => x.classList.toggle('on', x === b));
+  }));
+
+  // ==================== 二、牛頓大砲與國際太空站 ====================
+  // 真實比例物理常數（以發射高度 r0 = 1.063 R_E 對應約 400km 教學示意高度）
+  // 圓軌道速度 v_circ = 7.8 km/s（地面附近 7.9, 400km 處 7.67，取好記的 7.8 為圓軌道基準）
+  // 在無因次單位 r0 = 1, GM = 1 下，v_unit = v_kms / 7.8；逃逸速度 = sqrt(2)*7.8 = 11.03 km/s（地表 11.2）
+  const V_CIRC = 7.8;
+  const cannon = {
+    vKms: 7.8,
+    x: 0, y: -1, vx: 1, vy: 0,
+    trail: [],
+    flying: false,
+    crashed: false,
+    escaped: false,
+    tSim: 0,
+    vis: true
+  };
+
+  const cannonCv = $('#cannonCv'), vSlider = $('#vSlider');
+  const vBtns = [...document.querySelectorAll('#orbit [data-v]')];
+
+  function resetCannon(autoFire = true) {
+    const ratio = cannon.vKms / V_CIRC;
+    cannon.x = 0;
+    cannon.y = -1; // 從北極山頂（上方 y = -1）往右水平發射
+    cannon.vx = ratio;
+    cannon.vy = 0;
+    cannon.trail = [[0, -1]];
+    cannon.crashed = false;
+    cannon.escaped = false;
+    cannon.tSim = 0;
+    cannon.flying = autoFire;
+    updateCannonText();
+    drawCannon();
+  }
+
+  function updateCannonText() {
+    const v = cannon.vKms;
+    $('#vTxt').textContent = `${v.toFixed(1)} km/s`;
+    vBtns.forEach(b => b.classList.toggle('on', Math.abs(+b.dataset.v - v) < 0.08));
+
+    const ratio = v / V_CIRC;
+    const energy = 0.5 * ratio * ratio - 1; // 比機械能 (r0=1, GM=1)
+    if (ratio < 0.94) {
+      $('#cResult').textContent = '💥 速度不夠，掉回地面';
+      $('#cPeriod').textContent = '未成軌道';
+    } else if (energy >= -0.005) {
+      $('#cResult').textContent = '🚀 超過逃逸速度，飛向深空！';
+      $('#cPeriod').textContent = '一去不回頭';
+    } else {
+      const a = -1 / (2 * energy); // 半長軸（以發射半徑為 1）
+      const periodMin = Math.round(90 * Math.pow(a, 1.5));
+      if (Math.abs(ratio - 1) < 0.05) {
+        $('#cResult').textContent = '🛰️ 圓形軌道（像國際太空站！）';
+      } else {
+        $('#cResult').textContent = '🥚 橢圓形人造衛星軌道';
+      }
+      $('#cPeriod').textContent = `約 ${periodMin} 分鐘`;
+    }
+  }
+
+  function stepCannon(dt) {
+    if (!cannon.flying) return;
+    // 用 Velocity Verlet 積分確保圓／橢圓軌道能量守恆不發散
+    const sub = 16;
+    const h = (dt * 1.35) / sub;
+    const hitR = 0.89; // 地球表面半徑（發射台山頂在 r = 1.0）
+    for (let i = 0; i < sub; i++) {
+      const r2 = cannon.x * cannon.x + cannon.y * cannon.y;
+      const r = Math.sqrt(r2);
+      const ax = -cannon.x / (r2 * r);
+      const ay = -cannon.y / (r2 * r);
+      const nx = cannon.x + cannon.vx * h + 0.5 * ax * h * h;
+      const ny = cannon.y + cannon.vy * h + 0.5 * ay * h * h;
+      const nr2 = nx * nx + ny * ny;
+      const nr = Math.sqrt(nr2);
+      const nax = -nx / (nr2 * nr);
+      const nay = -ny / (nr2 * nr);
+      cannon.vx += 0.5 * (ax + nax) * h;
+      cannon.vy += 0.5 * (ay + nay) * h;
+      cannon.x = nx; cannon.y = ny;
+      cannon.tSim += h;
+
+      if (nr <= hitR) {
+        cannon.crashed = true;
+        cannon.flying = false;
+        break;
+      }
+      if (nr > 4.2) {
+        cannon.escaped = true;
+        cannon.flying = false;
+        break;
+      }
+    }
+    const last = cannon.trail[cannon.trail.length - 1];
+    if (!last || Math.hypot(cannon.x - last[0], cannon.y - last[1]) > 0.03) {
+      cannon.trail.push([cannon.x, cannon.y]);
+      if (cannon.trail.length > 420) cannon.trail.shift();
+    }
+    drawCannon();
+  }
+
+  function drawCannon() {
+    const { ctx, w, h } = fitCanvas(cannonCv);
+    ctx.clearRect(0, 0, w, h);
+
+    // 星點
+    ctx.fillStyle = 'rgba(255,255,255,0.32)';
+    for (let i = 0; i < 45; i++) {
+      ctx.fillRect((i * 139 + 17) % w, (i * 83 + 29) % h, 1.5, 1.5);
+    }
+
+    // 若橢圓軌道較大，自動稍微縮小鏡頭比例尺讓整圈看得到
+    const ratio = cannon.vKms / V_CIRC;
+    let scale = 108; // r=1 對應像素
+    if (ratio > 1.08 && ratio < 1.38) scale = 72;
+    else if (ratio >= 1.38) scale = 64;
+
+    const cx = w * 0.44, cy = h * 0.54;
+    const earthR = 0.89 * scale;
+
+    // 大氣層淡藍光暈
+    const atmG = ctx.createRadialGradient(cx, cy, earthR * 0.95, cx, cy, earthR * 1.18);
+    atmG.addColorStop(0, 'rgba(56,189,248,0.38)');
+    atmG.addColorStop(1, 'rgba(56,189,248,0)');
+    ctx.fillStyle = atmG;
+    ctx.beginPath(); ctx.arc(cx, cy, earthR * 1.18, 0, TAU); ctx.fill();
+
+    // 地球本體
+    const eg = ctx.createRadialGradient(cx - earthR * 0.25, cy - earthR * 0.25, 6, cx, cy, earthR);
+    eg.addColorStop(0, '#3b82f6');
+    eg.addColorStop(1, '#1e3a8a');
+    ctx.beginPath(); ctx.arc(cx, cy, earthR, 0, TAU);
+    ctx.fillStyle = eg; ctx.fill();
+
+    // 陸塊裝飾
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, earthR, 0, TAU); ctx.clip();
+    ctx.fillStyle = '#48bb78';
+    ctx.beginPath(); ctx.ellipse(cx - earthR * 0.25, cy - earthR * 0.15, earthR * 0.34, earthR * 0.22, -0.3, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + earthR * 0.32, cy + earthR * 0.25, earthR * 0.28, earthR * 0.2, 0.4, 0, TAU); ctx.fill();
+    ctx.restore();
+
+    ctx.beginPath(); ctx.arc(cx, cy, earthR, 0, TAU);
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1.5; ctx.stroke();
+    drawStrokeText(ctx, '地球', cx, cy, '#fff', `bold 14px ${FONT}`);
+
+    // 高山與大砲（頂點在 (cx, cy - scale)）
+    const topY = cy - scale;
+    ctx.fillStyle = '#94a3b8';
+    ctx.beginPath();
+    ctx.moveTo(cx - 14, cy - earthR + 2);
+    ctx.lineTo(cx, topY + 2);
+    ctx.lineTo(cx + 14, cy - earthR + 2);
+    ctx.closePath();
+    ctx.fill();
+    // 大砲管
+    ctx.fillStyle = '#ffd166';
+    ctx.fillRect(cx - 2, topY - 4, 15, 6);
+
+    // 軌跡線
+    if (cannon.trail.length > 1) {
+      ctx.beginPath();
+      cannon.trail.forEach(([tx, ty], idx) => {
+        const px = cx + tx * scale, py = cy + ty * scale;
+        idx ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      });
+      ctx.strokeStyle = cannon.crashed ? '#ff9ec4' : '#ffd166';
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+    }
+
+    // 飛行體（衛星／砲彈）與指向地心的引力箭頭
+    const sx = cx + cannon.x * scale, sy = cy + cannon.y * scale;
+    if (!cannon.crashed && sx > -20 && sx < w + 20 && sy > -20 && sy < h + 20) {
+      // 地心引力紅色箭頭（永遠拉向地心！）
+      const dx = cx - sx, dy = cy - sy;
+      const dist = Math.hypot(dx, dy) || 1;
+      const aLen = 26;
+      const ex = sx + (dx / dist) * aLen, ey = sy + (dy / dist) * aLen;
+      ctx.strokeStyle = '#ff9ec4'; ctx.fillStyle = '#ff9ec4'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+      const ang = Math.atan2(dy, dx);
+      ctx.beginPath();
+      ctx.moveTo(ex, ey);
+      ctx.lineTo(ex - 7 * Math.cos(ang - 0.45), ey - 7 * Math.sin(ang - 0.45));
+      ctx.lineTo(ex - 7 * Math.cos(ang + 0.45), ey - 7 * Math.sin(ang + 0.45));
+      ctx.closePath(); ctx.fill();
+
+      // 畫小太空站圖示
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(-13, -3, 8, 6);
+      ctx.fillRect(5, -3, 8, 6);
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath(); ctx.arc(0, 0, 5, 0, TAU); ctx.fill();
+      ctx.restore();
+    } else if (cannon.crashed) {
+      drawStrokeText(ctx, '💥 掉回地面！', sx, sy - 12, '#ff9ec4', `bold 14px ${FONT}`);
+    }
+
+    // 右上角「太空艙內視角」小視窗
+    const bx = w - 168, by = 14, bw = 154, bh = 112;
+    ctx.fillStyle = 'rgba(10,16,40,0.88)';
+    ctx.strokeStyle = 'rgba(160,180,255,0.3)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 12); ctx.fill(); ctx.stroke();
+    drawStrokeText(ctx, '艙內狀態', bx + bw / 2, by + 18, '#ffd166', `bold 13px ${FONT}`);
+
+    const inFreeFall = cannon.flying && !cannon.crashed;
+    const bob = inFreeFall ? Math.sin(cannon.tSim * 3) * 5 : 18;
+    ctx.font = `24px ${FONT}`; ctx.textAlign = 'center';
+    ctx.fillText('🧑‍🚀', bx + bw * 0.38, by + 62 + bob * 0.4);
+    if (inFreeFall) {
+      ctx.font = `16px ${FONT}`;
+      ctx.fillText('💧', bx + bw * 0.68, by + 54 - bob * 0.5);
+      drawStrokeText(ctx, '一起自由落下 → 飄浮！', bx + bw / 2, by + bh - 16, '#6ee7b7', `12px ${FONT}`);
+    } else {
+      drawStrokeText(ctx, cannon.crashed ? '停在地面（有重量）' : '飛出地球深空', bx + bw / 2, by + bh - 16, '#aab3dc', `12px ${FONT}`);
+    }
+
+    drawStrokeText(ctx, '粉色箭頭：地心引力一直都在往下拉！', 14, h - 16, '#ff9ec4', `13px ${FONT}`, 'left');
+  }
+
+  vSlider.addEventListener('input', () => {
+    cannon.vKms = +vSlider.value;
+    resetCannon(true);
+  });
+  $('#cFire').addEventListener('click', () => resetCannon(true));
+  vBtns.forEach(b => b.addEventListener('click', () => {
+    cannon.vKms = +b.dataset.v;
+    vSlider.value = cannon.vKms;
+    resetCannon(true);
+  }));
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => {
+      for (const e of es) {
+        if (e.target.id === 'jump') jump.vis = e.isIntersecting;
+        if (e.target.id === 'orbit') cannon.vis = e.isIntersecting;
+      }
+    }, { threshold: 0.05 });
+    io.observe($('#jump'));
+    io.observe($('#orbit'));
+  }
+
+  let lastT = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    if (jump.jumping && jump.vis) {
+      jump.t += dt * jump.speed;
+      if (jump.t >= maxFlightTime() + 0.15) {
+        jump.t = maxFlightTime() + 0.15;
+        jump.jumping = false;
+      }
+      drawJump();
+    }
+    if (cannon.flying && cannon.vis) {
+      stepCannon(dt);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  drawJump();
+  resetCannon(true);
+  requestAnimationFrame(loop);
+
+  // 留給自動化驗證探針測試
+  window.__gravity = {
+    WORLDS, jump, cannon, drawJump, stepCannon, resetCannon,
+    setWeight(m) { jump.mass = m; wSlider.value = m; $('#wVal').textContent = m; drawJump(); },
+    setJumpTime(t) { jump.jumping = true; jump.t = t; drawJump(); },
+    fireAt(v) { cannon.vKms = v; vSlider.value = v; resetCannon(true); }
+  };
+})();
+</script>
+
+<script id="sbScript">
+(function(){
+  var STORAGE_KEY = 'moon_sidebar_collapsed';
+  var body = document.body;
+  var closeBtn = document.getElementById('sbCloseBtn');
+  var openBtn = document.getElementById('sbOpenBtn');
+  var backdrop = document.getElementById('sbBackdrop');
+  var tocEl = document.getElementById('sbToc');
+  var mq = window.matchMedia('(max-width: 980px)');
+
+  function notifyResize(){
+    window.dispatchEvent(new Event('resize'));
+    setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 240);
+  }
+
+  function applyStored(){
+    try {
+      if (!mq.matches && localStorage.getItem(STORAGE_KEY) === '1') {
+        body.classList.add('sb-collapsed');
+      }
+    } catch(e){}
+  }
+  applyStored();
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function(){
+      if (mq.matches) {
+        body.classList.remove('sb-mobile-open');
+      } else {
+        body.classList.add('sb-collapsed');
+        try { localStorage.setItem(STORAGE_KEY, '1'); } catch(e){}
+        notifyResize();
+      }
+    });
+  }
+  if (openBtn) {
+    openBtn.addEventListener('click', function(){
+      if (mq.matches) {
+        body.classList.add('sb-mobile-open');
+      } else {
+        body.classList.remove('sb-collapsed');
+        try { localStorage.setItem(STORAGE_KEY, '0'); } catch(e){}
+        notifyResize();
+      }
+    });
+  }
+  if (backdrop) {
+    backdrop.addEventListener('click', function(){
+      body.classList.remove('sb-mobile-open');
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') body.classList.remove('sb-mobile-open');
+  });
+
+  // 自動建立「本章節導覽」
+  if (tocEl) {
+    var headings = Array.prototype.slice.call(document.querySelectorAll('h2')).filter(function(h){
+      return !h.closest('a.card') && !h.closest('.sb-aside');
+    });
+    var items = [];
+    if (headings.length === 0) {
+      var h1 = document.querySelector('h1');
+      if (h1) {
+        if (!h1.id) h1.id = 'sb-sec-top';
+        headings = [h1];
+      }
+    }
+    var usedIds = {};
+    headings.forEach(function(h, idx){
+      var target = h.closest('section[id]') || h;
+      if (target !== h && usedIds[target.id]) {
+        target = h;
+      }
+      if (!target.id) {
+        h.id = 'sb-sec-' + (idx + 1);
+        target = h;
+      }
+      usedIds[target.id] = true;
+      var clone = h.cloneNode(true);
+      clone.querySelectorAll('small, .qcount').forEach(function(n){ n.remove(); });
+      var label = clone.textContent.replace(/\s+/g, ' ').trim();
+      if (!label) return;
+      var a = document.createElement('a');
+      a.href = '#' + target.id;
+      a.innerHTML = '<span class="sb-dot"></span><span></span>';
+      a.querySelector('span:last-child').textContent = label;
+      a.addEventListener('click', function(ev){
+        ev.preventDefault();
+        var el = document.getElementById(target.id);
+        if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        setActive(idx);
+        if (mq.matches) body.classList.remove('sb-mobile-open');
+      });
+      tocEl.appendChild(a);
+      items.push({el: target, link: a});
+    });
+
+    function setActive(activeIdx){
+      items.forEach(function(it, i){
+        it.link.classList.toggle('active', i === activeIdx);
+      });
+    }
+    if (items.length > 0) setActive(0);
+
+    var ticking = false;
+    function updateOnScroll(){
+      ticking = false;
+      if (!items.length) return;
+      var y = window.scrollY + 120;
+      var cur = 0;
+      for (var i = 0; i < items.length; i++) {
+        var top = items[i].el.getBoundingClientRect().top + window.scrollY;
+        if (top <= y) cur = i;
+      }
+      setActive(cur);
+    }
+    window.addEventListener('scroll', function(){
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateOnScroll);
+      }
+    }, {passive: true});
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>輻射到底可不可怕？給學生的白話輻射地圖｜兒童科學教室</title>
+  <style>
+    :root {
+      /* 白桌布（預設） */
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --card: #f8fafc;
+      --soft: #f1f5f9;
+      --line: #e2e8f0;
+      --ink: #1e293b;
+      --muted: #475569;
+      --dim: #64748b;
+      --sun: #1d4ed8;
+      --accent: #2563eb;
+      --cyan: #0891b2;
+      --safe: #16a34a;
+      --safe-soft: #dcfce7;
+      --safe-border: #86efac;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --warn-border: #fcd34d;
+      --danger: #e11d48;
+      --danger-soft: #ffe4e6;
+      --danger-border: #fda4af;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --qa-bg: #eff6ff;
+      --qa-border: #bfdbfe;
+      --qa-strong: #1d4ed8;
+      --note-safe-bg: #f0fdf4;
+      --note-safe-border: #bbf7d0;
+      --note-warn-bg: #fffbeb;
+      --note-warn-border: #fde68a;
+      --mw-hover-bg: #ecfeff;
+      --mw-hover-border: #0891b2;
+      --mw-title: #0e7490;
+      --svg-bg: #ffffff;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --radius: 20px;
+      --sb-w: 264px;
+
+      /* 側欄（白桌布） */
+      --sb-bg: rgba(255, 255, 255, 0.96);
+      --sb-line: #e2e8f0;
+      --sb-link: #334155;
+      --sb-hover: #f1f5f9;
+      --sb-active-bg: #eff6ff;
+      --sb-active-border: #93c5fd;
+      --sb-active-ink: #1d4ed8;
+      --sb-series-bg: #dbeafe;
+      --sb-series-border: #60a5fa;
+      --sb-series-ink: #1e40af;
+      --sb-btn-bg: #f8fafc;
+      --sb-fab-bg: rgba(255, 255, 255, 0.94);
+      --sb-fab-border: #cbd5e1;
+      --sb-fab-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    /* 黑桌布 */
+    body.theme-dark {
+      --bg: #0a0f24;
+      --panel: rgba(22, 31, 70, 0.84);
+      --card: rgba(255, 255, 255, 0.05);
+      --soft: rgba(255, 255, 255, 0.07);
+      --line: rgba(160, 180, 255, 0.20);
+      --ink: #f2f4ff;
+      --muted: #c1cae8;
+      --dim: #9aa7d4;
+      --sun: #ffd166;
+      --accent: #7cc8ff;
+      --cyan: #8fe3f5;
+      --safe: #6ee7b7;
+      --safe-soft: rgba(16, 185, 129, 0.18);
+      --safe-border: rgba(110, 231, 183, 0.45);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.18);
+      --warn-border: rgba(251, 191, 36, 0.45);
+      --danger: #fda4af;
+      --danger-soft: rgba(244, 63, 94, 0.20);
+      --danger-border: rgba(253, 164, 175, 0.48);
+      --blue: #7cc8ff;
+      --blue-soft: rgba(56, 189, 248, 0.18);
+      --qa-bg: rgba(56, 189, 248, 0.12);
+      --qa-border: rgba(124, 200, 255, 0.36);
+      --qa-strong: #93c5fd;
+      --note-safe-bg: rgba(16, 185, 129, 0.12);
+      --note-safe-border: rgba(110, 231, 183, 0.35);
+      --note-warn-bg: rgba(245, 158, 11, 0.12);
+      --note-warn-border: rgba(251, 191, 36, 0.35);
+      --mw-hover-bg: rgba(34, 211, 238, 0.14);
+      --mw-hover-border: #67e8f9;
+      --mw-title: #67e8f9;
+      --svg-bg: #0b1228;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+
+      --sb-bg: rgba(10, 15, 36, 0.95);
+      --sb-line: rgba(160, 180, 255, 0.18);
+      --sb-link: #cfd6f8;
+      --sb-hover: rgba(255, 255, 255, 0.07);
+      --sb-active-bg: rgba(255, 209, 102, 0.13);
+      --sb-active-border: rgba(255, 209, 102, 0.42);
+      --sb-active-ink: #ffd166;
+      --sb-series-bg: rgba(124, 200, 255, 0.14);
+      --sb-series-border: rgba(124, 200, 255, 0.45);
+      --sb-series-ink: #9cd6ff;
+      --sb-btn-bg: rgba(255, 255, 255, 0.05);
+      --sb-fab-bg: rgba(15, 22, 52, 0.92);
+      --sb-fab-border: rgba(255, 209, 102, 0.45);
+      --sb-fab-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      padding-left: var(--sb-w);
+      transition: padding-left 0.22s ease, background 0.22s ease, color 0.22s ease;
+    }
+
+    body.theme-dark {
+      background:
+        radial-gradient(1200px 600px at 85% -10%, #26336f 0%, transparent 60%),
+        radial-gradient(900px 500px at -10% 25%, #1a2355 0%, transparent 55%),
+        var(--bg);
+    }
+
+    body.theme-dark::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.55;
+      background-image:
+        radial-gradient(1.2px 1.2px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 140px 80px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 210px 190px, #ffeebb, transparent),
+        radial-gradient(1px 1px at 60px 220px, #fff, transparent),
+        radial-gradient(1px 1px at 180px 20px, #cfe3ff, transparent);
+      background-size: 260px 260px;
+    }
+
+    /* === 左側可收合導覽側欄 === */
+    body.sb-collapsed { padding-left: 0; }
+    .sb-aside {
+      position: fixed; top: 0; left: 0; bottom: 0; width: var(--sb-w); z-index: 50;
+      display: flex; flex-direction: column;
+      background: var(--sb-bg); backdrop-filter: blur(12px);
+      border-right: 1px solid var(--sb-line);
+      overflow-y: auto; overscroll-behavior: contain;
+      transition: transform 0.22s ease, background 0.22s ease;
+      scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+    }
+    .sb-aside::-webkit-scrollbar { width: 6px; }
+    .sb-aside::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+    body.sb-collapsed .sb-aside { transform: translateX(-100%); }
+
+    .sb-brand {
+      display: flex; align-items: center; gap: 12px;
+      padding: 16px 16px 14px; border-bottom: 1px solid var(--sb-line);
+      text-decoration: none; color: var(--ink);
+    }
+    .sb-logo {
+      width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
+    body.theme-dark .sb-logo {
+      background: linear-gradient(135deg, #2a3b82, #151e48);
+      border-color: rgba(255, 209, 102, 0.35);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .sb-brand-txt { min-width: 0; }
+    .sb-brand-title { font-size: 16px; font-weight: 800; line-height: 1.25; color: var(--ink); }
+    .sb-brand-sub { font-size: 12px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+
+    .sb-tools {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--sb-line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sb-toggle {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 13px; border-radius: 12px; cursor: pointer; font: inherit; font-size: 13.5px;
+      background: var(--sb-btn-bg); border: 1px solid var(--sb-line); color: var(--ink);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .sb-toggle:hover { background: var(--sb-hover); border-color: var(--accent); }
+    .sb-toggle .sb-t-left { display: flex; align-items: center; gap: 7px; font-weight: 700; }
+    .sb-toggle .sb-t-right { font-size: 12px; color: var(--muted); }
+
+    .sb-sec { padding: 12px 12px 14px; border-bottom: 1px solid var(--sb-line); }
+    .sb-sec:last-child { border-bottom: none; }
+    .sb-sec-title { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); padding: 0 6px 8px; }
+    .sb-toc, .sb-series { display: flex; flex-direction: column; gap: 3px; }
+    .sb-toc a {
+      display: flex; align-items: flex-start; gap: 9px;
+      padding: 7px 10px; border-radius: 11px; border: 1px solid transparent;
+      text-decoration: none; color: var(--sb-link); font-size: 13.5px; line-height: 1.45;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+    }
+    .sb-toc a:hover { background: var(--sb-hover); color: var(--ink); }
+    .sb-toc a .sb-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; margin-top: 6px; background: var(--dim); opacity: 0.55; }
+    .sb-toc a.active { background: var(--sb-active-bg); border-color: var(--sb-active-border); color: var(--sb-active-ink); font-weight: 700; }
+    .sb-toc a.active .sb-dot { background: var(--sb-active-ink); opacity: 1; }
+
+    .sb-series a {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 10px; border-radius: 11px; border: 1px solid transparent;
+      text-decoration: none; color: var(--sb-link); font-size: 14px; line-height: 1.4;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+    }
+    .sb-series a:hover { background: var(--sb-hover); color: var(--ink); }
+    .sb-series a .sb-num { font-size: 11.5px; color: var(--muted); min-width: 22px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .sb-series a[aria-current="page"] { background: var(--sb-series-bg); border-color: var(--sb-series-border); color: var(--sb-series-ink); font-weight: 700; }
+    .sb-series a[aria-current="page"] .sb-num { color: var(--sb-series-ink); }
+
+    .sb-open {
+      position: fixed; top: 12px; left: 12px; z-index: 60;
+      display: none; align-items: center; gap: 7px;
+      padding: 7px 13px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 700;
+      background: var(--sb-fab-bg); color: var(--ink);
+      border: 1px solid var(--sb-fab-border); backdrop-filter: blur(8px);
+      box-shadow: var(--sb-fab-shadow);
+    }
+    .sb-open:hover { border-color: var(--accent); }
+    body.sb-collapsed .sb-open { display: inline-flex; }
+    body.sb-collapsed .wrap { padding-top: 54px; }
+    .sb-backdrop { display: none; position: fixed; inset: 0; z-index: 45; background: rgba(4, 7, 20, 0.55); backdrop-filter: blur(2px); }
+
+    /* 右上角浮動切換桌布按鈕 */
+    .theme-fab {
+      position: fixed; top: 12px; right: 12px; z-index: 60;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 700;
+      background: var(--sb-fab-bg); color: var(--ink);
+      border: 1px solid var(--sb-fab-border); backdrop-filter: blur(8px);
+      box-shadow: var(--sb-fab-shadow);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .theme-fab:hover { border-color: var(--accent); }
+
+    @media (max-width: 980px) {
+      body, body.sb-collapsed { padding-left: 0; }
+      .sb-aside { transform: translateX(-100%); }
+      body.sb-mobile-open .sb-aside { transform: translateX(0); }
+      body.sb-mobile-open .sb-backdrop { display: block; }
+      .sb-open { display: inline-flex; }
+      body.sb-mobile-open .sb-open { display: none; }
+      .wrap { padding-top: 56px; }
+    }
+
+    /* === 主內容版面 === */
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 20px 56px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2 {
+      margin: 0 0 8px;
+      font-size: 1.38rem;
+      font-weight: 900;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .sec-lead {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .sec-lead strong { color: var(--sun); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 52%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 30px 28px;
+      box-shadow: 0 14px 36px rgba(2, 132, 199, 0.22);
+      margin-bottom: 6px;
+    }
+
+    body.theme-dark .hero {
+      background: linear-gradient(135deg, rgba(30, 64, 175, 0.88) 0%, rgba(14, 116, 144, 0.88) 55%, rgba(15, 118, 110, 0.88) 100%);
+      border: 1px solid rgba(124, 200, 255, 0.28);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3.1vw, 2.25rem);
+      line-height: 1.28;
+      font-weight: 900;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 1.01rem;
+      max-width: 780px;
+      opacity: 0.95;
+    }
+
+    /* 2-Column Big Idea Cards */
+    .myth-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .myth-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .card-safe { border-top: 5px solid var(--safe); }
+    .card-danger { border-top: 5px solid var(--danger); }
+
+    .big-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .label-safe { background: var(--safe-soft); color: var(--safe); border: 1px solid var(--safe-border); }
+    .label-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+    .label-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+    .label-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(56, 189, 248, 0.35); }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card strong { color: var(--sun); }
+
+    /* Interactive Spectrum Map */
+    .rope-tip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .rope-tip strong { color: var(--blue); }
+
+    .svg-box {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--svg-bg);
+    }
+
+    svg#studentMap {
+      display: block;
+      width: 100%;
+      min-width: 900px;
+      height: auto;
+      user-select: none;
+    }
+
+    .node-hit {
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .node-hit:hover { opacity: 0.88; }
+    .node-hit.active-node .node-box {
+      stroke: var(--ink);
+      stroke-width: 3;
+    }
+
+    /* Story Detail Card */
+    .story-card {
+      display: grid;
+      grid-template-columns: 1.1fr 1.9fr;
+      gap: 20px;
+      border: 2px solid var(--blue);
+      background: var(--card);
+      margin-top: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .story-card { grid-template-columns: 1fr; }
+    }
+
+    .story-left {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .story-emoji { font-size: 2.8rem; line-height: 1; }
+    .story-name { margin: 0; font-size: 1.4rem; font-weight: 900; color: var(--ink); }
+
+    .story-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .story-facts { grid-template-columns: 1fr; }
+    }
+
+    .fact-pill {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .fact-pill .k {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--dim);
+      margin-bottom: 3px;
+    }
+
+    .fact-pill .v {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .myth-qa {
+      background: var(--qa-bg);
+      border: 1px solid var(--qa-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+
+    .myth-qa strong { color: var(--qa-strong); }
+
+    /* Quick Selector Chips */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .item-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .item-chip:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.14);
+    }
+
+    .item-chip.active {
+      border-color: var(--blue);
+      background: var(--qa-bg);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    .chip-icon { font-size: 1.55rem; line-height: 1; }
+    .chip-title { font-size: 0.9rem; font-weight: 800; color: var(--ink); display: block; }
+    .chip-sub { font-size: 0.76rem; color: var(--dim); display: block; }
+
+    /* Microwave Fun Fact Strip */
+    .mw-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .mw-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .mw-item {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mw-item:hover {
+      border-color: var(--mw-hover-border);
+      background: var(--mw-hover-bg);
+    }
+
+    .mw-item .t { font-weight: 800; font-size: 0.92rem; margin: 4px 0 2px; color: var(--ink); }
+    .mw-item .d { font-size: 0.8rem; color: var(--muted); }
+
+    /* Step 3: Distance Inverse Square Law */
+    .inv-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .inv-slider {
+      flex: 1;
+      min-width: 180px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .inv-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .inv-stats { grid-template-columns: 1fr; }
+    }
+
+    .inv-note-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .inv-note-grid { grid-template-columns: 1fr; }
+    }
+
+    .inv-note {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+
+    .inv-note-safe {
+      background: var(--note-safe-bg);
+      border-color: var(--note-safe-border);
+    }
+
+    .inv-note-warn {
+      background: var(--note-warn-bg);
+      border-color: var(--note-warn-border);
+    }
+
+    .inv-note strong { color: var(--ink); }
+
+    /* Quiz Section */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .quiz-grid { grid-template-columns: 1fr; }
+    }
+
+    .quiz-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quiz-q {
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .quiz-btns { display: flex; gap: 8px; }
+
+    .qbtn {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--soft);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .qbtn:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .qbtn.correct { background: var(--safe-soft); border-color: var(--safe); color: var(--safe); }
+    .qbtn.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    .quiz-ans {
+      display: none;
+      font-size: 0.87rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .quiz-ans.show { display: block; }
+
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.85rem;
+      color: var(--dim);
+    }
+
+    /* SVG 雙桌布高對比樣式 */
+    .pen-lbl-paper { fill: #b45309; }
+    .pen-lbl-alu { fill: #334155; }
+    .pen-lbl-lead { fill: #0f172a; }
+    .pen-sub-note { fill: #64748b; }
+    .pen-txt-alpha { fill: #b91c1c; }
+    .pen-txt-beta { fill: #b45309; }
+    .pen-txt-gamma { fill: #9d174d; }
+
+    body.theme-dark .pen-lbl-paper { fill: #fcd34d; }
+    body.theme-dark .pen-lbl-alu { fill: #cbd5e1; }
+    body.theme-dark .pen-lbl-lead { fill: #e2e8f0; }
+    body.theme-dark .pen-sub-note { fill: #cbd5e1; }
+    body.theme-dark .pen-txt-alpha { fill: #fca5a5; }
+    body.theme-dark .pen-txt-beta { fill: #fcd34d; }
+    body.theme-dark .pen-txt-gamma { fill: #f9a8d4; }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 54px 12px 36px; }
+      .panel { padding: 15px 14px; }
+      .hero { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <script>try{if(localStorage.getItem('science_theme_v1')==='dark')document.body.classList.add('theme-dark');}catch(e){}</script>
+
+  <button type="button" class="sb-open" id="sbOpenBtn" aria-label="展開側欄">☰ 選單</button>
+  <button type="button" class="theme-fab" id="themeFabBtn" aria-label="切換黑／白桌布">🌙 切換黑桌布</button>
+  <div class="sb-backdrop" id="sbBackdrop"></div>
+
+  <aside class="sb-aside" id="sbAside" aria-label="課程導覽側欄">
+    <a class="sb-brand" href="../index.html">
+      <div class="sb-logo">🔬</div>
+      <div class="sb-brand-txt">
+        <div class="sb-brand-title">兒童科學教室</div>
+        <div class="sb-brand-sub">動手玩科學・互動圖解</div>
+      </div>
+    </a>
+    <div class="sb-tools">
+      <button type="button" class="sb-toggle" id="sbCloseBtn">
+        <span class="sb-t-left">◧ 收合側欄</span>
+        <span class="sb-t-right">全寬畫布</span>
+      </button>
+      <button type="button" class="sb-toggle" id="themeToggleBtn">
+        <span class="sb-t-left" id="themeToggleLabel">🌙 切換黑桌布</span>
+        <span class="sb-t-right">跨頁同步</span>
+      </button>
+    </div>
+    <div class="sb-sec">
+      <div class="sb-sec-title">本章節導覽</div>
+      <nav class="sb-toc" id="sbToc" aria-label="本章節導覽"></nav>
+    </div>
+    <div class="sb-sec">
+      <div class="sb-sec-title">系列選單</div>
+      <nav class="sb-series" aria-label="系列選單">
+        <a href="../index.html"><span>🏠 首頁</span></a>
+        <a href="01_light_refraction.html"><span class="sb-num">01</span><span>🔦 光的偏折與折射</span></a>
+        <a href="02_battery_circuits.html"><span class="sb-num">02</span><span>⚡ 電池與燈泡的串聯並聯</span></a>
+        <a href="03_radiation_map.html" aria-current="page"><span class="sb-num">03</span><span>☢️ 輻射到底可不可怕？</span></a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="wrap">
+    <!-- Hero -->
+    <header class="hero">
+      <span class="hero-tag">免背公式・生活白話版</span>
+      <h1>輻射到底可不可怕？明瞭生活中的「電磁波」與「粒子」</h1>
+      <p>
+        聽到「輻射」別先緊張！其實你現在看到的手機螢幕光、溫暖的陽光、甚至你自己的體溫，全部都是輻射。
+        真正需要小心的，只有跨過「高能警戒線」的那一小群！
+      </p>
+    </header>
+
+    <!-- 破除迷思卡 -->
+    <section class="panel" id="sec-myth">
+      <h2>💡 3 秒破除迷思：非游離輻射 vs. 游離輻射</h2>
+      <p class="sec-lead">輻射有分兩大類，左邊是每天陪伴我們的溫和好朋友，右邊才是需要防護的高能輻射。</p>
+      <div class="myth-grid">
+        <div class="card card-safe">
+          <span class="big-label label-safe">🟢 左邊：溫和的日常輻射（非游離）</span>
+          <h3>只會傳訊號、照亮或加熱，不會打斷 DNA</h3>
+          <p>
+            包含 <strong>廣播、手機 4G/5G、Wi-Fi、微波爐、人體熱氣、彩虹可見光</strong>。
+            它們就像輕輕拍打海灘的小海浪，能量很溫和，沒辦法把身體裡的分子打散。
+          </p>
+        </div>
+        <div class="card card-danger">
+          <span class="big-label label-danger">🔴 右邊：高能警戒輻射（游離輻射）</span>
+          <h3>能量像「微觀子彈」，要小心防護與控制劑量</h3>
+          <p>
+            包含 <strong>強烈紫外線、醫院 X 光、核能伽瑪射線，以及 α、β 粒子</strong>。
+            它們的能量高到能把分子結構打斷（游離），這才是新聞常提到需要防護的輻射。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第一站：生活輻射地圖 -->
+    <section class="panel" id="sec-map">
+      <h2>🗺️ 第一站：生活輻射地圖（由左到右，能量越來越大）</h2>
+      <p class="sec-lead">想像你在<strong>甩跳繩</strong>：左邊慢慢甩（波浪大、很省力、能量低），越往右邊甩得越快（波浪超密、超費力、能量超高）！點選圖中任一項目看白話介紹。</p>
+
+      <div class="rope-tip">
+        <span>🪢 <strong>甩跳繩口訣</strong>：左邊「波很大、能量小（安全）」 ➔ 右邊「波超密、能量大（小心）」</span>
+        <span>👆 點擊下方圖塊或生活物品卡片查看故事</span>
+      </div>
+
+      <div class="svg-box">
+        <svg id="studentMap" viewBox="0 0 1060 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="給學生的生活輻射地圖"></svg>
+      </div>
+
+      <!-- 微波家族小圖列 -->
+      <div style="margin-top:16px; padding-top:14px; border-top:1px dashed var(--line);">
+        <div style="font-weight:800; font-size:0.95rem; color:var(--mw-title);">
+          🔍 微波區裡住了誰？（全部都是安全非游離，能量由左到右變高）
+        </div>
+        <div class="mw-strip" id="mwStrip"></div>
+      </div>
+
+      <!-- 故事解說卡 -->
+      <div class="card story-card" id="storyCard">
+        <div class="story-left">
+          <div class="story-emoji" id="stEmoji">🍲</div>
+          <div>
+            <span class="big-label label-safe" id="stBadge">🟢 日常安全區</span>
+            <span class="big-label label-blue" id="stKind">🌊 電磁波</span>
+          </div>
+          <h3 class="story-name" id="stName">家用微波爐</h3>
+          <p id="stSummary" style="color:var(--muted); margin:0; font-size:0.95rem;"></p>
+        </div>
+        <div>
+          <div class="story-facts">
+            <div class="fact-pill">
+              <div class="k">📏 波長大概多大？</div>
+              <div class="v" id="stSize">—</div>
+            </div>
+            <div class="fact-pill">
+              <div class="k">🌡️ 能量像幾度？</div>
+              <div class="v" id="stTemp">—</div>
+            </div>
+            <div class="fact-pill">
+              <div class="k">📍 生活哪裡遇得到？</div>
+              <div class="v" id="stWhere">—</div>
+            </div>
+          </div>
+          <div class="myth-qa">
+            <strong>💡 學生常問迷思：</strong>
+            <span id="stMyth">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 快速選單 -->
+      <div class="chip-grid" id="chipGrid"></div>
+    </section>
+
+    <!-- 第二站：穿透力比較 -->
+    <section class="panel" id="sec-penetration">
+      <h2>🛡️ 第二站：高能「波」和「粒子」誰最會穿牆？</h2>
+      <p class="sec-lead">除了純能量的「光波」，核衰變還會射出有重量的小子彈——<strong>α（阿法）</strong>與 <strong>β（貝他）粒子</strong>。誰最容易被擋住呢？</p>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 980 260" style="display:block; width:100%; min-width:760px; height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="輻射穿透力比較圖">
+          <!-- Barriers -->
+          <rect x="275" y="28" width="18" height="204" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" />
+          <text x="284" y="20" text-anchor="middle" class="pen-lbl-paper" font-size="13" font-weight="800">📄 一張紙</text>
+
+          <rect x="495" y="28" width="26" height="204" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2" />
+          <text x="508" y="20" text-anchor="middle" class="pen-lbl-alu" font-size="13" font-weight="800">🛡️ 薄鋁板</text>
+
+          <rect x="745" y="28" width="52" height="204" rx="6" fill="#475569" stroke="#1e293b" stroke-width="2" />
+          <text x="771" y="20" text-anchor="middle" class="pen-lbl-lead" font-size="13" font-weight="800">🧱 厚鉛板／水泥牆</text>
+
+          <!-- Alpha -->
+          <g>
+            <rect x="20" y="48" width="175" height="44" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5" />
+            <text x="107" y="68" text-anchor="middle" fill="#b91c1c" font-size="13.5" font-weight="800">α 阿法射線（粒子）</text>
+            <text x="107" y="84" text-anchor="middle" fill="#7f1d1d" font-size="11.5">重裝大砲彈（氦原子核）</text>
+            <line x1="195" y1="70" x2="268" y2="70" stroke="#ef4444" stroke-width="6" stroke-linecap="round" />
+            <circle cx="270" cy="70" r="8" fill="#ef4444" />
+            <text x="310" y="74" class="pen-txt-alpha" font-size="12.5" font-weight="700">✋ 一張紙或皮膚表層就擋住！（但絕不能吃進肚子）</text>
+          </g>
+
+          <!-- Beta -->
+          <g>
+            <rect x="20" y="112" width="175" height="44" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+            <text x="107" y="132" text-anchor="middle" fill="#b45309" font-size="13.5" font-weight="800">β 貝他射線（粒子）</text>
+            <text x="107" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">高速小鋼珠（電子）</text>
+            <line x1="195" y1="134" x2="488" y2="134" stroke="#f59e0b" stroke-width="4" stroke-dasharray="10,4" stroke-linecap="round" />
+            <circle cx="490" cy="134" r="6" fill="#f59e0b" />
+            <text x="536" y="138" class="pen-txt-beta" font-size="12.5" font-weight="700">✋ 穿過紙張，被鋁板或厚壓克力擋住</text>
+          </g>
+
+          <!-- Gamma & X-ray -->
+          <g>
+            <rect x="20" y="176" width="175" height="44" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+            <text x="107" y="196" text-anchor="middle" fill="#9d174d" font-size="13.5" font-weight="800">X 光 / γ 伽瑪射線</text>
+            <text x="107" y="212" text-anchor="middle" fill="#831843" font-size="11.5">超高能穿透光束（波）</text>
+            <path d="M195,198 Q210,186 225,198 T255,198 T285,198 T315,198 T345,198 T375,198 T405,198 T435,198 T465,198 T495,198 T525,198 T555,198 T585,198 T615,198 T645,198 T675,198 T705,198 T742,198" fill="none" stroke="#db2777" stroke-width="3" />
+            <text x="812" y="196" class="pen-txt-gamma" font-size="12.5" font-weight="700">✋ 穿透力最強！</text>
+            <text x="812" y="214" class="pen-sub-note" font-size="12">需厚鉛板或水泥牆減弱</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 第三站：距離平方反比 -->
+    <section class="panel" id="sec-distance">
+      <h2>📏 第三站：距離拉遠一點，輻射強度掉多快？（距離平方反比）</h2>
+      <p class="sec-lead">向四面八方發散的電磁波，距離變遠時會分攤到越來越大的面積上！拖動滑桿看看你接到的「強度」會掉多快。</p>
+
+      <div class="inv-controls">
+        <label for="distSlider" style="font-weight:800; color:var(--blue); white-space:nowrap;">🚶 你離發射源的距離：</label>
+        <input id="distSlider" class="inv-slider" type="range" min="1" max="10" value="2" step="1" />
+        <span id="distBadge" class="big-label label-blue" style="margin:0; font-size:0.95rem;">2 倍距離</span>
+      </div>
+
+      <div class="svg-box">
+        <svg id="invSvg" viewBox="0 0 980 265" style="display:block; width:100%; min-width:740px; height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="距離平方反比互動示意圖"></svg>
+      </div>
+
+      <div class="inv-stats">
+        <div class="fact-pill">
+          <div class="k">📐 光分攤到的面積</div>
+          <div class="v" id="invArea">4 倍大 (2 × 2 格)</div>
+        </div>
+        <div class="fact-pill">
+          <div class="k">📉 你接到的輻射強度</div>
+          <div class="v" id="invIntensity" style="color:var(--blue);">剩下 1/4（25.0%）</div>
+        </div>
+        <div class="fact-pill">
+          <div class="k">⚡ 單顆光子的能量</div>
+          <div class="v" style="color:var(--warn);">完全不變！（只是顆數變稀）</div>
+        </div>
+      </div>
+
+      <div class="inv-note-grid">
+        <div class="inv-note inv-note-safe">
+          <strong>✅ 為什麼「拉開距離」超有用？</strong><br />
+          距離拉遠 <strong>2 倍</strong>，強度立刻剩 <strong>1/4</strong>；拉遠 <strong>10 倍</strong>，強度只剩 <strong>1/100（1%）</strong>！所以遠離運作中的發射源，就是最簡單又有效的防護。
+        </div>
+        <div class="inv-note inv-note-warn">
+          <strong>⚠️ 兩個例外別搞混！</strong><br />
+          1. <strong>雷射光</strong>：光束集中不發散，短距離內不遵守平方反比，絕對不能照眼睛。<br />
+          2. <strong>α、β 粒子</strong>：在空氣中會撞到空氣分子停下來，衰減得比平方反比更快。
+        </div>
+      </div>
+    </section>
+
+    <!-- 第四站：3 題秒懂小測驗 -->
+    <section class="panel" id="sec-quiz">
+      <h2>🎯 第四站：3 題秒懂小測驗（測試你破除了幾個迷思！）</h2>
+      <p class="sec-lead">點選你覺得對的答案，立刻揭曉白話真相。</p>
+
+      <div class="quiz-grid">
+        <div class="card quiz-card">
+          <p class="quiz-q">Q1. 用微波爐加熱便當後，食物裡面會殘留「致癌的核輻射」嗎？</p>
+          <div class="quiz-btns">
+            <button class="qbtn" data-q="0" data-ans="false" type="button">會殘留，很危險</button>
+            <button class="qbtn" data-q="0" data-ans="true" type="button">不會！門一開波就沒了</button>
+          </div>
+          <div class="quiz-ans" id="qa-0"></div>
+        </div>
+
+        <div class="card quiz-card">
+          <p class="quiz-q">Q2. 宇宙大爆炸留下的「宇宙背景輻射 (CMB)」和「家用微波爐」，哪個單顆光子的能量比較高？</p>
+          <div class="quiz-btns">
+            <button class="qbtn" data-q="1" data-ans="false" type="button">家用微波爐比較高</button>
+            <button class="qbtn" data-q="1" data-ans="true" type="button">宇宙背景輻射比較高！</button>
+          </div>
+          <div class="quiz-ans" id="qa-1"></div>
+        </div>
+
+        <div class="card quiz-card">
+          <p class="quiz-q">Q3. 手機 5G 訊號、太陽光的可見光、醫院的 X 光，哪一個跨過了「游離輻射警戒線」？</p>
+          <div class="quiz-btns">
+            <button class="qbtn" data-q="2" data-ans="false" type="button">手機 5G 和 X 光</button>
+            <button class="qbtn" data-q="2" data-ans="true" type="button">只有醫院的 X 光</button>
+          </div>
+          <div class="quiz-ans" id="qa-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      兒童科學教室｜不用背公式也能輕鬆看懂輻射世界
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      {
+        id: 'radio',
+        emoji: '📻',
+        name: '無線電波',
+        short: '無線電波',
+        zone: 'safe',
+        badge: '🟢 日常安全區（非游離）',
+        kind: '🌊 電磁波',
+        size: '跟足球場或大樓一樣長（大於 1 公尺）',
+        temp: '比南極還冷超級多（不到 -273°C 以上千分之 3 度）',
+        where: '廣播電台、對講機、天文望遠鏡',
+        summary: '波浪最長、最溫和的電磁波，能夠輕鬆繞過高山和大樓，把音樂和聲音送到收音機裡。',
+        myth: '我們每天都被廣播電波包圍，因為能量極低，穿過身體時完全不會造成分子破壞。',
+        color: '#3b82f6'
+      },
+      {
+        id: 'mw-phone',
+        emoji: '📱',
+        name: '手機 4G / 5G 訊號',
+        short: '手機 4G/5G',
+        isMw: true,
+        zone: 'safe',
+        badge: '🟢 日常安全區（非游離）',
+        kind: '🌊 電磁波（微波家族）',
+        size: '4G 約一個棒球～手掌長；5G 毫米波約小指甲寬（1 公分）',
+        temp: '極低能量（0.007 K ～ 0.39 K）',
+        where: '智慧型手機、基地台、Wi-Fi 路由器',
+        summary: '住在「微波區」的通訊好幫手！低頻穿牆力好、高頻（5G 毫米波）網速超快。',
+        myth: '5G 聽起來數字很大，但它依然遠遠在「可見光」的左邊，能量甚至比房間裡的電燈泡光還要低好幾千倍！',
+        color: '#0284c7'
+      },
+      {
+        id: 'mw-oven',
+        emoji: '🍲',
+        name: '家用微波爐',
+        short: '家用微波爐',
+        isMw: true,
+        zone: 'safe',
+        badge: '🟢 日常安全區（非游離）',
+        kind: '🌊 電磁波（微波家族）',
+        size: '約 12 公分（跟一支原子筆差不多長）',
+        temp: '單顆光子僅約 0.024 K（非常溫和）',
+        where: '廚房微波爐（頻率 2.45 GHz，跟 2.4G Wi-Fi 同門師兄弟）',
+        summary: '它不是靠「高能破壞」加熱，而是用「大量」的波讓食物裡的水分子每秒來回扭動 24.5 億次，摩擦生熱！',
+        myth: '微波爐不會讓食物變「放射性食物」！門打開、電源斷開的那一瞬間，微波就完全消失，只剩下熱騰騰的便當。',
+        color: '#0d9488'
+      },
+      {
+        id: 'mw-cmb',
+        emoji: '🌌',
+        name: '宇宙背景輻射 (CMB)',
+        short: '宇宙餘溫 CMB',
+        isMw: true,
+        zone: 'safe',
+        badge: '🟢 日常安全區（非游離）',
+        kind: '🌊 電磁波（微波最上緣）',
+        size: '約 1～2 毫米（跟一粒芝麻一樣小）',
+        temp: '真實溫度 2.725 K（約 -270.4°C）',
+        where: '整個宇宙空間到處都有（包含你現在的房間！）',
+        summary: '138 億年前「宇宙大爆炸」遺留到今天的古老微光，原本超燙，隨著宇宙膨脹冷卻成冰冷的微波。',
+        myth: '有趣吧！它的單顆光子能量（2.725 K）竟然比家用微波爐（0.024 K）還高約 100 倍，只是強度太微弱，根本感受不到。',
+        color: '#06b6d4'
+      },
+      {
+        id: 'infrared',
+        emoji: '🌡️',
+        name: '紅外線',
+        short: '紅外線',
+        zone: 'safe',
+        badge: '🟢 日常安全區（非游離）',
+        kind: '🌊 電磁波',
+        size: '跟針尖或頭髮寬度一樣細',
+        temp: '2.9 K ～ 3,860 K（人體約 310 K / 37°C 就在這！）',
+        where: '冷氣遙控器、額溫槍、熱像儀、烤肉炭火',
+        summary: '只要有溫度的東西都會發出紅外線！你自己的身體就像一盞紅外線小燈泡，只是人眼看不到。',
+        myth: '額溫槍不是「發射雷射打你的額頭」，而是「接收」你額頭發出的紅外線來算體溫！',
+        color: '#f97316'
+      },
+      {
+        id: 'visible',
+        emoji: '🌈',
+        name: '可見光（紅橙黃綠藍靛紫）',
+        short: '可見光',
+        zone: 'safe',
+        badge: '🟢 日常安全區（非游離）',
+        kind: '🌊 電磁波',
+        size: '跟小細菌一樣小（約頭髮寬度的百分之一）',
+        temp: '3,860 K ～ 7,630 K（太陽表面約 5,778 K）',
+        where: '陽光、電燈、手機螢幕、彩虹',
+        summary: '整張龐大的輻射地圖中，人類眼睛唯一能直接「看見」的一小條彩色縫隙！',
+        myth: '沒錯，彩虹和電燈光也是電磁波輻射！可見光的能量其實比手機訊號、Wi-Fi 和微波爐都高得多。',
+        color: 'url(#rainbowStudent)'
+      },
+      {
+        id: 'uv',
+        emoji: '☀️',
+        name: '紫外線',
+        short: '紫外線',
+        zone: 'warn',
+        badge: '🟡 警戒邊界區（低能安全／高能游離）',
+        kind: '🌊 電磁波',
+        size: '跟病毒一樣小',
+        temp: '7,630 K ～ 29 萬 K',
+        where: '強烈陽光、紫外線殺菌燈、驗鈔筆',
+        summary: '剛好踩在「安全線」上的波段！能量高到足以破壞細菌和皮膚細胞，所以能殺菌，也會讓人曬傷。',
+        myth: '大太陽天擦防曬乳、撐傘，就是在擋掉這個剛好跨到游離邊界的紫外線！',
+        color: '#8b5cf6'
+      },
+      {
+        id: 'xray',
+        emoji: '🩻',
+        name: 'X 射線（X 光）',
+        short: 'X 射線',
+        zone: 'danger',
+        badge: '🔴 高能警戒區（游離輻射）',
+        kind: '🌊 電磁波',
+        size: '跟單一顆原子差不多小',
+        temp: '29 萬 K ～ 2.9 億 K',
+        where: '醫院胸腔 X 光、牙科照相、機場行李安檢',
+        summary: '跨過警戒線的高能波！能輕鬆穿過皮膚與肌肉，但會被骨頭擋住，所以能拍出骨頭照片。',
+        myth: '醫院照一次 X 光的劑量非常小且受嚴格控制，對健康利大於弊，但沒事不能天天亂照，拍片時也要穿鉛衣保護。',
+        color: '#db2777'
+      },
+      {
+        id: 'gamma',
+        emoji: '☢️',
+        name: '伽瑪（γ）射線',
+        short: '伽瑪射線 γ',
+        zone: 'danger',
+        badge: '🔴 高能警戒區（游離輻射）',
+        kind: '🌊 電磁波（最強光子）',
+        size: '比原子核還要小！',
+        temp: '超過 2.9 億 K（核反應可破百億度）',
+        where: '核反應爐、放射性元素衰變、宇宙超新星爆炸、癌症放療',
+        summary: '電磁波家族裡的「終極大魔王」，波長最短、能量最高、穿透力最強，需要厚重的鉛板或水泥牆才能擋住。',
+        myth: '雖然威力驚人，但醫學上能把伽瑪射線精準聚焦（伽瑪刀），用來消滅腦部腫瘤救人一命！',
+        color: '#e11d48'
+      },
+      {
+        id: 'beta',
+        emoji: '⚡',
+        name: 'β（貝他）射線',
+        short: 'β 粒子射線',
+        isParticle: true,
+        zone: 'danger',
+        badge: '🔴 高能警戒區（游離粒子）',
+        kind: '☄️ 粒子輻射（高速電子）',
+        size: '有重量的小鋼珠（電子／正子高速飛出）',
+        temp: '動能等效約 1.2 億 ～ 350 億 K',
+        where: '核衰變現象、工業測厚儀',
+        summary: '它不是光波，而是原子核噴出來的「高速電子小鋼珠」！速度快、帶電荷，一塊鋁板或壓克力就能擋住。',
+        myth: '粒子輻射因為帶有實體重量與電荷，跟純光波不一樣，我們會在圖下方獨立畫一條軌道標記它。',
+        color: '#f59e0b'
+      },
+      {
+        id: 'alpha',
+        emoji: '💥',
+        name: 'α（阿法）射線',
+        short: 'α 粒子射線',
+        isParticle: true,
+        zone: 'danger',
+        badge: '🔴 高能警戒區（游離粒子）',
+        kind: '☄️ 粒子輻射（氦原子核）',
+        size: '超重型大砲彈（2 顆質子 + 2 顆中子）',
+        temp: '動能等效約 460 億 ～ 1,000 億 K',
+        where: '重元素核衰變、家用煙霧偵測器（極微量且密封）',
+        summary: '體型最重、破壞力最強的粒子砲彈！因為太重了，在空氣中飛幾公分就沒力，一張紙就能把它擋在外面。',
+        myth: '雖然一張紙就擋得住，但如果把會發射 α 射線的物質「吃進肚子或吸進肺裡」，直接近距離轟炸細胞會非常危險！',
+        color: '#dc2626'
+      }
+    ];
+
+    const ITEM_MAP = Object.fromEntries(ITEMS.map(d => [d.id, d]));
+    let currentId = 'mw-oven';
+
+    function isDarkTheme() {
+      return document.body.classList.contains('theme-dark');
+    }
+
+    // 1. Draw Intuitive Student Map SVG
+    function renderStudentMap() {
+      const svg = document.getElementById('studentMap');
+      const dark = isDarkTheme();
+
+      const emSlots = [
+        { id: 'radio',    label: '📻 無線電波',  sub: '廣播・對講機・電視', x: 30,  w: 125 },
+        { id: 'mw-oven',  label: '📱🍲 微波家族', sub: '手機・微波爐・CMB', x: 163, w: 155, fill: '#0891b2' },
+        { id: 'infrared', label: '🌡️ 紅外線',   sub: '人體體溫熱氣', x: 326, w: 125 },
+        { id: 'visible',  label: '🌈 可見光',    sub: '眼睛看得到的世界', x: 459, w: 128 },
+        { id: 'uv',       label: '☀️ 紫外線',    sub: '踩在警戒線上', x: 595, w: 125 },
+        { id: 'xray',     label: '🩻 X 射線',    sub: '穿透拍骨頭', x: 728, w: 135 },
+        { id: 'gamma',    label: '☢️ 伽瑪射線',  sub: '最強穿透光束', x: 871, w: 155 }
+      ];
+
+      const xDanger = 678;
+
+      const cSafeBg = dark ? 'rgba(16, 185, 129, 0.12)' : '#f0fdf4';
+      const cSafeBorder = dark ? 'rgba(110, 231, 183, 0.35)' : '#bbf7d0';
+      const cSafeTitle = dark ? '#6ee7b7' : '#15803d';
+      const cDangerBg = dark ? 'rgba(244, 63, 94, 0.13)' : '#fff1f2';
+      const cDangerBorder = dark ? 'rgba(253, 164, 175, 0.35)' : '#fecdd3';
+      const cDangerTitle = dark ? '#fda4af' : '#be123c';
+      const cTrackTitle = dark ? '#e2e8f0' : '#0f172a';
+      const cArrow = dark ? '#94a3b8' : '#64748b';
+      const cArrowTxt = dark ? '#cbd5e1' : '#475569';
+      const cNoteBox = dark ? 'rgba(15, 23, 42, 0.72)' : '#ffffff';
+      const cNoteTxt = dark ? '#cbd5e1' : '#475569';
+      const cParticleBox = dark ? 'rgba(249, 115, 22, 0.14)' : '#fff7ed';
+      const cParticleTitle = dark ? '#fdba74' : '#c2410c';
+
+      let rope = [], ph = 0;
+      for (let i = 0; i <= 500; i++) {
+        const t = i / 500;
+        const x = 30 + t * 996;
+        ph += 0.055 * Math.pow(28, t);
+        const y = 165 + Math.sin(ph) * 24;
+        rope.push(`${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+
+      let html = `
+        <defs>
+          <linearGradient id="rainbowStudent" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ef4444"/><stop offset="20%" stop-color="#f97316"/>
+            <stop offset="40%" stop-color="#eab308"/><stop offset="60%" stop-color="#22c55e"/>
+            <stop offset="80%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#8b5cf6"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="20" y="16" width="${xDanger - 26}" height="358" rx="14" fill="${cSafeBg}" stroke="${cSafeBorder}" stroke-width="1.5" />
+        <rect x="${xDanger + 6}" y="16" width="${1040 - xDanger - 6}" height="358" rx="14" fill="${cDangerBg}" stroke="${cDangerBorder}" stroke-width="1.5" />
+
+        <text x="36" y="42" fill="${cSafeTitle}" font-size="14" font-weight="900">🟢 日常安全區（非游離輻射）— 能量溫和，不打斷分子</text>
+        <text x="1024" y="42" text-anchor="end" fill="${cDangerTitle}" font-size="14" font-weight="900">🔴 高能警戒區（游離輻射）— 需注意防護</text>
+
+        <line x1="36" y1="68" x2="1016" y2="68" stroke="${cArrow}" stroke-width="2" />
+        <polygon points="1024,68 1012,62 1012,74" fill="${cArrow}" />
+        <text x="36" y="61" fill="${cArrowTxt}" font-size="12" font-weight="700">◀ 波浪大、能量溫和</text>
+        <text x="1024" y="61" text-anchor="end" fill="${cDangerTitle}" font-size="12" font-weight="700">波浪超密、能量超高 ▶</text>
+
+        <text x="36" y="102" fill="${cTrackTitle}" font-size="13" font-weight="800">🌊 電磁波主軌道（純能量的波）</text>
+      `;
+
+      for (const s of emSlots) {
+        const item = ITEM_MAP[s.id];
+        const fill = s.fill || item.color;
+        const isSel = (currentId === s.id) || (s.id === 'mw-oven' && ['mw-phone', 'mw-oven', 'mw-cmb'].includes(currentId));
+        html += `
+          <g class="node-hit ${isSel ? 'active-node' : ''}" data-id="${s.id}">
+            <rect class="node-box" x="${s.x}" y="114" width="${s.w}" height="102" rx="12" fill="${fill}" fill-opacity="0.92" />
+            <text x="${s.x + s.w / 2}" y="138" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="900" style="text-shadow:0 1px 3px rgba(0,0,0,0.45);">${s.label}</text>
+            <text x="${s.x + s.w / 2}" y="204" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" style="text-shadow:0 1px 2px rgba(0,0,0,0.5);">${s.sub}</text>
+          </g>
+        `;
+      }
+
+      html += `<path d="${rope.join(' ')}" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="2.6" stroke-linecap="round" pointer-events="none" />`;
+
+      html += `
+        <line x1="${xDanger}" y1="16" x2="${xDanger}" y2="374" stroke="#e11d48" stroke-width="3" stroke-dasharray="7,5" />
+        <rect x="${xDanger - 68}" y="226" width="136" height="26" rx="13" fill="#e11d48" />
+        <text x="${xDanger}" y="243" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900">⚠️ 游離能量警戒線</text>
+      `;
+
+      html += `
+        <rect x="698" y="266" width="332" height="94" rx="12" fill="${cParticleBox}" stroke="#fb923c" stroke-width="1.8" stroke-dasharray="5,4" />
+        <text x="712" y="288" fill="${cParticleTitle}" font-size="12.5" font-weight="800">☄️ 粒子輻射軌道（帶重量的小子彈）</text>
+
+        <g class="node-hit ${currentId === 'beta' ? 'active-node' : ''}" data-id="beta">
+          <rect class="node-box" x="712" y="298" width="144" height="50" rx="10" fill="#f59e0b" />
+          <text x="784" y="319" text-anchor="middle" fill="#111827" font-size="13" font-weight="900">⚡ β 貝他射線</text>
+          <text x="784" y="337" text-anchor="middle" fill="#111827" font-size="11" font-weight="700">高速電子小鋼珠</text>
+        </g>
+
+        <g class="node-hit ${currentId === 'alpha' ? 'active-node' : ''}" data-id="alpha">
+          <rect class="node-box" x="870" y="298" width="146" height="50" rx="10" fill="#dc2626" />
+          <text x="943" y="319" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900">💥 α 阿法射線</text>
+          <text x="943" y="337" text-anchor="middle" fill="#fee2e2" font-size="11" font-weight="700">氦原子核大砲彈</text>
+        </g>
+
+        <rect x="34" y="266" width="616" height="94" rx="12" fill="${cNoteBox}" stroke="${cSafeBorder}" stroke-width="1.4" />
+        <text x="52" y="294" fill="${cSafeTitle}" font-size="13.5" font-weight="900">💡 為什麼左邊這麼安全？</text>
+        <text x="52" y="318" fill="${cNoteTxt}" font-size="12.5">你可以把光想像成一顆顆「能量小包裹」：左邊的手機訊號和微波爐，單顆包裹小到</text>
+        <text x="52" y="339" fill="${cNoteTxt}" font-size="12.5">根本打不動細胞裡的 DNA；唯有跨過紅線右邊的高能包裹，才會真的把分子打斷！</text>
+      `;
+
+      svg.innerHTML = html;
+      svg.querySelectorAll('.node-hit').forEach(el => {
+        el.addEventListener('click', () => selectItem(el.getAttribute('data-id')));
+      });
+    }
+
+    // 2. Microwave Zoom Strip
+    function renderMwStrip() {
+      const mwList = [
+        { id: 'mw-phone', icon: '📱', title: '4G / 5G 低中頻', desc: '穿牆力超好（700MHz–2.1GHz）' },
+        { id: 'mw-oven',  icon: '🍲', title: '家用微波爐', desc: '2.45 GHz 搖晃水分子加熱' },
+        { id: 'mw-phone', icon: '📶', title: '5G 主流中高頻', desc: '網速更快（2.6–3.5 GHz）' },
+        { id: 'mw-phone', icon: '📡', title: '5G 毫米波', desc: '台灣 28 GHz，波長僅 1 公分' },
+        { id: 'mw-cmb',   icon: '🌌', title: '宇宙背景輻射', desc: '大爆炸餘溫 2.725 K（微波最上緣）' }
+      ];
+      document.getElementById('mwStrip').innerHTML = mwList.map(m => `
+        <div class="mw-item" onclick="selectItem('${m.id}')">
+          <div style="font-size:1.4rem;">${m.icon}</div>
+          <div class="t">${m.title}</div>
+          <div class="d">${m.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    // 3. Quick Pick Chips
+    function renderChips() {
+      const grid = document.getElementById('chipGrid');
+      grid.innerHTML = ITEMS.map(item => `
+        <button class="item-chip ${currentId === item.id ? 'active' : ''}" data-id="${item.id}" type="button">
+          <span class="chip-icon">${item.emoji}</span>
+          <span>
+            <span class="chip-title">${item.short}</span>
+            <span class="chip-sub">${item.zone === 'safe' ? '🟢 非游離' : item.zone === 'warn' ? '🟡 邊界' : '🔴 游離'}</span>
+          </span>
+        </button>
+      `).join('');
+      grid.querySelectorAll('.item-chip').forEach(btn => {
+        btn.addEventListener('click', () => selectItem(btn.getAttribute('data-id')));
+      });
+    }
+
+    // 4. Story Inspector Update
+    function selectItem(id) {
+      const item = ITEM_MAP[id];
+      if (!item) return;
+      currentId = id;
+
+      document.getElementById('stEmoji').textContent = item.emoji;
+      document.getElementById('stName').textContent = item.name;
+      document.getElementById('stSummary').textContent = item.summary;
+      document.getElementById('stSize').textContent = item.size;
+      document.getElementById('stTemp').textContent = item.temp;
+      document.getElementById('stWhere').textContent = item.where;
+      document.getElementById('stMyth').textContent = item.myth;
+
+      const badge = document.getElementById('stBadge');
+      badge.textContent = item.badge;
+      badge.className = 'big-label ' + (item.zone === 'safe' ? 'label-safe' : item.zone === 'warn' ? 'label-warn' : 'label-danger');
+      document.getElementById('stKind').textContent = item.kind;
+
+      renderStudentMap();
+      renderChips();
+    }
+
+    // 5. Quiz Logic + Web Audio API 音效
+    let _quizAudioCtx = null;
+    function playQuizSound(isCorrect) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!_quizAudioCtx) _quizAudioCtx = new AC();
+        if (_quizAudioCtx.state === 'suspended') _quizAudioCtx.resume();
+        const now = _quizAudioCtx.currentTime;
+        const notes = isCorrect ? [523.25, 659.25, 783.99] : [330, 246.94];
+        notes.forEach((freq, idx) => {
+          const osc = _quizAudioCtx.createOscillator();
+          const gain = _quizAudioCtx.createGain();
+          osc.type = isCorrect ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.09 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + (isCorrect ? 0.22 : 0.26));
+          osc.connect(gain);
+          gain.connect(_quizAudioCtx.destination);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + (isCorrect ? 0.24 : 0.28));
+        });
+      } catch (e) {}
+    }
+
+    const QUIZ_EXPLAIN = [
+      '✅ 正確！微波爐用的是「非游離微波」，只會讓水分子摩擦生熱，電源一關波就消失，絕對不會在食物裡殘留輻射！',
+      '✅ 沒錯！宇宙背景輻射（2.725 K）的頻率約 160 GHz，比家用微波爐（2.45 GHz）高出數十倍，只是宇宙餘溫太微弱了，所以不會把我們加熱。',
+      '✅ 答對了！手機 5G 和太陽可見光都在「安全非游離區」，只有醫院 X 光跨過警戒線屬於游離輻射。'
+    ];
+
+    document.querySelectorAll('.qbtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const q = btn.getAttribute('data-q');
+        const isCorrect = btn.getAttribute('data-ans') === 'true';
+        playQuizSound(isCorrect);
+        document.querySelectorAll(`.qbtn[data-q="${q}"]`).forEach(b => b.classList.remove('correct', 'wrong'));
+        btn.classList.add(isCorrect ? 'correct' : 'wrong');
+        const box = document.getElementById(`qa-${q}`);
+        box.textContent = (isCorrect ? '' : '❌ 差一點點！其實答案是另一邊：') + QUIZ_EXPLAIN[q];
+        box.classList.add('show');
+      });
+    });
+
+    // 6. Inverse-Square Law Interactive Visual
+    function renderInverseSquare() {
+      const d = Number(document.getElementById('distSlider').value);
+      const area = d * d;
+      const pct = (100 / area).toFixed(area >= 100 ? 1 : area > 4 ? 1 : 0);
+      const dark = isDarkTheme();
+
+      document.getElementById('distBadge').textContent = `${d} 倍距離`;
+      document.getElementById('invArea').textContent = `${area} 倍大（${d} × ${d} 格）`;
+      document.getElementById('invIntensity').textContent = area === 1 ? '100%（基準強度）' : `剩下 1/${area}（${pct}%）`;
+
+      const svg = document.getElementById('invSvg');
+      const srcX = 76, srcY = 132;
+      const targetX = 175 + ((d - 1) / 9) * 435;
+      const halfH = 18 + ((d - 1) / 9) * 86;
+
+      const gridBox = 156;
+      const gx0 = 760, gy0 = 56;
+      const cell = gridBox / d;
+
+      const cAxis = dark ? '#475569' : '#cbd5e1';
+      const cAxisTxt = dark ? '#94a3b8' : '#64748b';
+      const cTitleTxt = dark ? '#f1f5f9' : '#0f172a';
+      const cSrcLbl = dark ? '#fbbf24' : '#b45309';
+      const cTarget = dark ? '#38bdf8' : '#2563eb';
+      const cCellFocus = dark ? '#38bdf8' : '#2563eb';
+      const cCellBg = dark ? 'rgba(56, 189, 248, 0.20)' : '#dbeafe';
+      const cCellStroke = dark ? '#0b1228' : '#ffffff';
+
+      let gridCells = '';
+      for (let r = 0; r < d; r++) {
+        for (let c = 0; c < d; c++) {
+          const isFocus = (r === 0 && c === 0);
+          gridCells += `<rect x="${(gx0 + c * cell).toFixed(1)}" y="${(gy0 + r * cell).toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" fill="${isFocus ? cCellFocus : cCellBg}" stroke="${cCellStroke}" stroke-width="${d > 6 ? 1 : 1.8}" />`;
+        }
+      }
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="coneGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.12" />
+          </linearGradient>
+        </defs>
+
+        <polygon points="${srcX},${srcY} 635,24 635,240" fill="url(#coneGrad)" />
+        <line x1="${srcX}" y1="${srcY}" x2="635" y2="24" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5,4" />
+        <line x1="${srcX}" y1="${srcY}" x2="635" y2="240" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5,4" />
+
+        <line x1="175" y1="246" x2="610" y2="246" stroke="${cAxis}" stroke-width="2" />
+        <text x="175" y="261" text-anchor="middle" fill="${cAxisTxt}" font-size="11.5" font-weight="700">1 倍</text>
+        <text x="${175 + (1 / 9) * 435}" y="261" text-anchor="middle" fill="${cAxisTxt}" font-size="11.5" font-weight="700">2 倍</text>
+        <text x="${175 + (4 / 9) * 435}" y="261" text-anchor="middle" fill="${cAxisTxt}" font-size="11.5" font-weight="700">5 倍</text>
+        <text x="610" y="261" text-anchor="middle" fill="${cAxisTxt}" font-size="11.5" font-weight="700">10 倍</text>
+
+        <circle cx="${srcX}" cy="${srcY}" r="22" fill="#fef3c7" stroke="#f59e0b" stroke-width="3" />
+        <text x="${srcX}" y="${srcY + 6}" text-anchor="middle" font-size="20">💡</text>
+        <text x="${srcX}" y="${srcY + 42}" text-anchor="middle" fill="${cSrcLbl}" font-size="12" font-weight="800">發射源</text>
+
+        <line x1="${targetX}" y1="${srcY - halfH}" x2="${targetX}" y2="${srcY + halfH}" stroke="${cTarget}" stroke-width="5" stroke-linecap="round" />
+        <rect x="${targetX - 46}" y="${Math.max(8, srcY - halfH - 30)}" width="92" height="22" rx="11" fill="${cTarget}" />
+        <text x="${targetX}" y="${Math.max(23, srcY - halfH - 15)}" text-anchor="middle" fill="${dark ? '#0f172a' : '#ffffff'}" font-size="11.5" font-weight="800">距離 ${d} 倍</text>
+
+        <line x1="652" y1="132" x2="736" y2="132" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3" />
+        <polygon points="744,132 732,126 732,138" fill="#94a3b8" />
+
+        <text x="${gx0 + gridBox / 2}" y="38" text-anchor="middle" fill="${cTitleTxt}" font-size="13" font-weight="800">同樣的光分攤成 ${d} × ${d} = ${area} 格</text>
+        ${gridCells}
+        <rect x="${gx0}" y="${gy0}" width="${gridBox}" height="${gridBox}" fill="none" stroke="${cTarget}" stroke-width="2" rx="4" />
+        <text x="${gx0 + gridBox / 2}" y="${gy0 + gridBox + 22}" text-anchor="middle" fill="${cTarget}" font-size="12" font-weight="800">亮藍 1 格 = 你接到的 1/${area} (${pct}%)</text>
+      `;
+    }
+
+    document.getElementById('distSlider').addEventListener('input', renderInverseSquare);
+
+    // 7. 黑／白雙桌布切換（預設白桌布，跨頁同步）
+    (function () {
+      var THEME_KEY = 'science_theme_v1';
+      var toggleLabel = document.getElementById('themeToggleLabel');
+      var toggleBtn = document.getElementById('themeToggleBtn');
+      var fabBtn = document.getElementById('themeFabBtn');
+
+      function syncThemeUI() {
+        var dark = isDarkTheme();
+        var txt = dark ? '☀️ 切換白桌布' : '🌙 切換黑桌布';
+        if (toggleLabel) toggleLabel.textContent = txt;
+        if (fabBtn) fabBtn.textContent = txt;
+      }
+
+      function toggleTheme() {
+        document.body.classList.toggle('theme-dark');
+        var dark = isDarkTheme();
+        try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+        syncThemeUI();
+        renderStudentMap();
+        renderInverseSquare();
+      }
+
+      if (toggleBtn) toggleBtn.addEventListener('click', toggleTheme);
+      if (fabBtn) fabBtn.addEventListener('click', toggleTheme);
+      syncThemeUI();
+    })();
+
+    // 8. 側欄自動目錄與收合邏輯
+    (function () {
+      var STORAGE_KEY = 'science_sb_collapsed_v1';
+      var body = document.body;
+      var closeBtn = document.getElementById('sbCloseBtn');
+      var openBtn = document.getElementById('sbOpenBtn');
+      var backdrop = document.getElementById('sbBackdrop');
+      var tocEl = document.getElementById('sbToc');
+      var mq = window.matchMedia('(max-width: 980px)');
+
+      function notifyResize() {
+        setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 240);
+      }
+      try {
+        if (!mq.matches && localStorage.getItem(STORAGE_KEY) === '1') body.classList.add('sb-collapsed');
+      } catch (e) {}
+
+      if (closeBtn) closeBtn.addEventListener('click', function () {
+        if (mq.matches) { body.classList.remove('sb-mobile-open'); }
+        else {
+          body.classList.add('sb-collapsed');
+          try { localStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
+          notifyResize();
+        }
+      });
+      if (openBtn) openBtn.addEventListener('click', function () {
+        if (mq.matches) { body.classList.add('sb-mobile-open'); }
+        else {
+          body.classList.remove('sb-collapsed');
+          try { localStorage.setItem(STORAGE_KEY, '0'); } catch (e) {}
+          notifyResize();
+        }
+      });
+      if (backdrop) backdrop.addEventListener('click', function () { body.classList.remove('sb-mobile-open'); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') body.classList.remove('sb-mobile-open'); });
+
+      if (tocEl) {
+        var headings = Array.prototype.slice.call(document.querySelectorAll('h2')).filter(function (h) {
+          return !h.closest('a.card') && !h.closest('.sb-aside');
+        });
+        var items = [], usedIds = {};
+        headings.forEach(function (h, idx) {
+          var target = h.closest('section[id]') || h;
+          if (target !== h && usedIds[target.id]) target = h;
+          if (!target.id) { h.id = 'sb-sec-' + (idx + 1); target = h; }
+          usedIds[target.id] = true;
+          var label = h.textContent.replace(/\s+/g, ' ').trim();
+          if (!label) return;
+          var a = document.createElement('a');
+          a.href = '#' + target.id;
+          a.innerHTML = '<span class="sb-dot"></span><span></span>';
+          a.querySelector('span:last-child').textContent = label;
+          a.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            var el = document.getElementById(target.id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setActive(idx);
+            if (mq.matches) body.classList.remove('sb-mobile-open');
+          });
+          tocEl.appendChild(a);
+          items.push({ el: target, link: a });
+        });
+        function setActive(activeIdx) {
+          items.forEach(function (it, i) { it.link.classList.toggle('active', i === activeIdx); });
+        }
+        if (items.length) setActive(0);
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(function () {
+              ticking = false;
+              var y = window.scrollY + 120, cur = 0;
+              for (var i = 0; i < items.length; i++) {
+                if (items[i].el.getBoundingClientRect().top + window.scrollY <= y) cur = i;
+              }
+              setActive(cur);
+            });
+          }
+        }, { passive: true });
+      }
+    })();
+
+    // Init
+    renderMwStrip();
+    selectItem('mw-oven');
+    renderInverseSquare();
+  </script>
+</body>
+</html>

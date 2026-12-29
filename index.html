@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>互動知識探索教室｜多元主題・動手圖解</title>
+<style>
+:root {
+  --bg: #f5f8ff;
+  --panel: rgba(255, 255, 255, .95);
+  --line: rgba(15, 23, 42, .12);
+  --ink: #1e293b;
+  --muted: #475569;
+  --sun: #b45309;
+  --ok: #15803d;
+  --cyan: #0369a1;
+  --chip-bg: rgba(15, 23, 42, .05);
+  --radius: 20px;
+}
+body.theme-dark {
+  --bg: #0a0f24;
+  --panel: rgba(22, 31, 70, .78);
+  --line: rgba(160, 180, 255, .18);
+  --ink: #f2f4ff;
+  --muted: #aab3dc;
+  --sun: #ffd166;
+  --ok: #6ee7b7;
+  --cyan: #8fe3f5;
+  --chip-bg: rgba(255, 255, 255, .07);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.75;
+  overflow-x: hidden;
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, #e0ecff 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 25%, #e8f4ff 0%, transparent 55%),
+    var(--bg);
+}
+body.theme-dark {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, #26336f 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 25%, #1a2355 0%, transparent 55%),
+    var(--bg);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  background-image:
+    radial-gradient(1.2px 1.2px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 140px 80px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 210px 190px, #ffeebb, transparent),
+    radial-gradient(1px 1px at 60px 220px, #fff, transparent),
+    radial-gradient(1px 1px at 180px 20px, #cfe3ff, transparent);
+  background-size: 260px 260px;
+}
+body.theme-dark::before { opacity: .55; }
+
+.theme-fab {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, .94);
+  color: var(--ink);
+  border: 1px solid rgba(15, 23, 42, .18);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .12);
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.theme-fab:hover { background: #ffffff; border-color: var(--sun); transform: translateY(-1px); }
+body.theme-dark .theme-fab {
+  background: rgba(15, 22, 52, .92);
+  color: var(--ink);
+  border-color: rgba(255, 209, 102, .45);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .45);
+}
+body.theme-dark .theme-fab:hover {
+  background: rgba(28, 39, 88, .96);
+  border-color: var(--sun);
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 58px 22px 48px;
+}
+.hero {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px 30px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, .05);
+}
+body.theme-dark .hero { box-shadow: none; }
+h1 {
+  font-size: 38px;
+  margin: 0 0 10px;
+  line-height: 1.3;
+}
+h1 span { color: var(--sun); }
+.lead-txt {
+  color: var(--muted);
+  margin: 0;
+  max-width: 760px;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--cyan);
+  background: rgba(3, 105, 161, .08);
+  border: 1px solid rgba(3, 105, 161, .22);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+body.theme-dark .stat-pill {
+  background: rgba(143, 227, 245, .12);
+  border-color: rgba(143, 227, 245, .3);
+}
+
+h2 {
+  font-size: 22px;
+  margin: 28px 0 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, .05);
+  transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
+}
+a.card:hover, a.card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--sun);
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, .09);
+  outline: none;
+}
+body.theme-dark .card { box-shadow: none; }
+body.theme-dark a.card:hover, body.theme-dark a.card:focus-visible {
+  border-color: rgba(255, 209, 102, .55);
+  background: rgba(28, 39, 86, .9);
+  box-shadow: none;
+}
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.card-badge {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--cyan);
+  background: rgba(3, 105, 161, .08);
+  border: 1px solid rgba(3, 105, 161, .25);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+body.theme-dark .card-badge {
+  background: rgba(143, 227, 245, .12);
+  border-color: rgba(143, 227, 245, .3);
+}
+.card-ico { font-size: 32px; line-height: 1; }
+.card-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--sun);
+  line-height: 1.35;
+}
+.card-sub {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: -6px;
+}
+.card-desc {
+  font-size: 15.5px;
+  color: var(--ink);
+  margin: 2px 0 4px;
+  opacity: .9;
+}
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.tag {
+  font-size: 12.5px;
+  color: var(--muted);
+  background: var(--chip-bg);
+  border: 1px solid var(--line);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.card-cta {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ok);
+}
+
+.card-placeholder {
+  border-style: dashed;
+  opacity: .78;
+  justify-content: center;
+  align-items: flex-start;
+  background: transparent;
+  box-shadow: none;
+}
+.card-placeholder .card-title {
+  color: var(--muted);
+  font-size: 20px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13.5px;
+  margin-top: 34px;
+}
+
+@media (max-width: 640px) {
+  h1 { font-size: 28px; }
+  .wrap { padding: 56px 14px 36px; }
+  .hero { padding: 20px 18px; }
+  .card { padding: 18px 18px; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<script>try{if(localStorage.getItem('science_theme_v1')==='dark')document.body.classList.add('theme-dark');}catch(e){}</script>
+
+<button type="button" class="theme-fab" id="themeFabBtn" aria-label="切換桌布主題">🌙 切換黑桌布</button>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>歡迎來到<span>互動知識探索教室</span></h1>
+    <p class="lead-txt">這裡集合了各個領域的互動式圖解網頁，不用安裝任何程式，打開瀏覽器就能直接動手操作、觀察現象與做小測驗。選擇一個感興趣的領域開始探索吧！</p>
+    <div class="stats" id="statsBar" aria-live="polite"></div>
+  </section>
+
+  <h2>學習領域</h2>
+  <main class="grid" id="domainGrid">
+    <noscript>
+      <a class="card" href="moon/moon_and_planet.html">
+        <div class="card-title">🌙 月亮與行星（天文領域）</div>
+        <p class="card-desc">進入月亮與行星互動天文教室</p>
+      </a>
+      <a class="card" href="science/index.html">
+        <div class="card-title">🔬 兒童科學教室（自然科學領域）</div>
+        <p class="card-desc">進入兒童科學教室</p>
+      </a>
+    </noscript>
+  </main>
+
+  <footer>互動知識探索教室｜單檔 HTML 互動教學入口</footer>
+</div>
+
+<script>
+(function(){
+  /*
+   * 日後新增領域時，只需在 DOMAINS 陣列加入一筆設定即可：
+   * - badge: 卡片左上角標籤
+   * - icon: 卡片右上角圖示
+   * - title: 領域標題
+   * - subtitle: 副標題
+   * - href: 該領域首頁相對路徑
+   * - unitCount: 互動單元數量（用於頂部統計）
+   * - description: 領域簡介
+   * - tags: 重點主題標籤陣列
+   * - cta: 卡片底部行動文字
+   */
+  var DOMAINS = [
+    {
+      badge: '天文領域・11 個互動單元',
+      icon: '🌙',
+      title: '月亮與行星',
+      subtitle: '兒童天文教室',
+      href: 'moon/moon_and_planet.html',
+      unitCount: 11,
+      description: '透過互動圖解與動態模擬探索月亮圓缺、潮汐、地球公轉、日食月食、八大行星、重力、冥王星、銀河系與宇宙，還有綜合小測驗！',
+      tags: ['月相變化', '潮汐', '日食月食', '八大行星', '銀河系', '宇宙', '小測驗'],
+      cta: '進入天文教室 →'
+    },
+    {
+      badge: '自然科學・3 個互動單元',
+      icon: '🔬',
+      title: '兒童科學教室',
+      subtitle: '動手玩科學・互動圖解',
+      href: 'science/index.html',
+      unitCount: 3,
+      description: '從生活現象動手玩物理與科學原理：雷射折射與全反射實驗、電池與燈泡串聯並聯電路挑戰、日常與核能輻射光譜地圖。',
+      tags: ['光的折射與反射', '串聯與並聯電路', '輻射能量地圖'],
+      cta: '進入科學教室 →'
+    }
+  ];
+
+  var THEME_KEY = 'science_theme_v1';
+  var body = document.body;
+  var themeFab = document.getElementById('themeFabBtn');
+  var gridEl = document.getElementById('domainGrid');
+  var statsEl = document.getElementById('statsBar');
+
+  function syncThemeUI(){
+    var isDark = body.classList.contains('theme-dark');
+    if (themeFab) themeFab.textContent = isDark ? '☀️ 切換白桌布' : '🌙 切換黑桌布';
+  }
+  function toggleTheme(){
+    var isDark = body.classList.toggle('theme-dark');
+    try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch(e){}
+    syncThemeUI();
+  }
+  syncThemeUI();
+  if (themeFab) themeFab.addEventListener('click', toggleTheme);
+
+  if (statsEl) {
+    var totalUnits = DOMAINS.reduce(function(sum, d){ return sum + (d.unitCount || 0); }, 0);
+    statsEl.innerHTML =
+      '<span class="stat-pill">📚 目前收錄 ' + DOMAINS.length + ' 大領域</span>' +
+      '<span class="stat-pill">🧪 共 ' + totalUnits + ' 個互動單元</span>';
+  }
+
+  if (gridEl) {
+    DOMAINS.forEach(function(d){
+      var a = document.createElement('a');
+      a.className = 'card';
+      a.href = d.href;
+
+      var top = document.createElement('div');
+      top.className = 'card-top';
+      var badge = document.createElement('span');
+      badge.className = 'card-badge';
+      badge.textContent = d.badge;
+      var ico = document.createElement('span');
+      ico.className = 'card-ico';
+      ico.textContent = d.icon;
+      top.appendChild(badge);
+      top.appendChild(ico);
+
+      var title = document.createElement('div');
+      title.className = 'card-title';
+      title.textContent = d.title;
+
+      var sub = document.createElement('div');
+      sub.className = 'card-sub';
+      sub.textContent = d.subtitle;
+
+      var desc = document.createElement('p');
+      desc.className = 'card-desc';
+      desc.textContent = d.description;
+
+      var tags = document.createElement('div');
+      tags.className = 'card-tags';
+      (d.tags || []).forEach(function(t){
+        var span = document.createElement('span');
+        span.className = 'tag';
+        span.textContent = t;
+        tags.appendChild(span);
+      });
+
+      var cta = document.createElement('div');
+      cta.className = 'card-cta';
+      cta.textContent = d.cta || '進入領域 →';
+
+      a.appendChild(top);
+      a.appendChild(title);
+      a.appendChild(sub);
+      a.appendChild(desc);
+      a.appendChild(tags);
+      a.appendChild(cta);
+      gridEl.appendChild(a);
+    });
+
+    var placeholder = document.createElement('div');
+    placeholder.className = 'card card-placeholder';
+    placeholder.innerHTML =
+      '<div class="card-top"><span class="card-badge">持續擴充中</span><span class="card-ico">✨</span></div>' +
+      '<div class="card-title">更多領域籌備中</div>' +
+      '<p class="card-desc">未來將陸續加入數學、地理、生物等更多互動圖解領域，敬請期待！</p>';
+    gridEl.appendChild(placeholder);
+  }
+})();
+</script>
+</body>
+</html>

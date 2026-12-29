@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兒童科學教室｜動手玩科學・互動圖解</title>
+<style>
+:root {
+  --bg: #f5f8ff;
+  --panel: rgba(255, 255, 255, .95);
+  --line: rgba(15, 23, 42, .12);
+  --ink: #1e293b;
+  --muted: #475569;
+  --sun: #b45309;
+  --ok: #15803d;
+  --no: #be123c;
+  --cyan: #0369a1;
+  --radius: 20px;
+  --sb-w: 264px;
+}
+body.theme-dark {
+  --bg: #0a0f24;
+  --panel: rgba(22, 31, 70, .78);
+  --line: rgba(160, 180, 255, .18);
+  --ink: #f2f4ff;
+  --muted: #aab3dc;
+  --sun: #ffd166;
+  --ok: #6ee7b7;
+  --no: #ff9ec4;
+  --cyan: #8fe3f5;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink);
+  font-size: 17px; line-height: 1.75; overflow-x: hidden;
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, #e0ecff 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 25%, #e8f4ff 0%, transparent 55%),
+    var(--bg);
+}
+body.theme-dark {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, #26336f 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 25%, #1a2355 0%, transparent 55%),
+    var(--bg);
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: 0;
+  background-image:
+    radial-gradient(1.2px 1.2px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 140px 80px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 210px 190px, #ffeebb, transparent),
+    radial-gradient(1px 1px at 60px 220px, #fff, transparent),
+    radial-gradient(1px 1px at 180px 20px, #cfe3ff, transparent);
+  background-size: 260px 260px;
+}
+body.theme-dark::before { opacity: .55; }
+
+/* === 左側可收合導覽側欄 === */
+body { padding-left: var(--sb-w); transition: padding-left .22s ease; }
+body.sb-collapsed { padding-left: 0; }
+.sb-aside {
+  position: fixed; top: 0; left: 0; bottom: 0; width: var(--sb-w); z-index: 50;
+  display: flex; flex-direction: column;
+  background: rgba(255, 255, 255, .96); backdrop-filter: blur(12px);
+  border-right: 1px solid var(--line);
+  box-shadow: 2px 0 18px rgba(15, 23, 42, .05);
+  overflow-y: auto; overscroll-behavior: contain;
+  transition: transform .22s ease;
+  scrollbar-width: thin; scrollbar-color: rgba(15,23,42,.2) transparent;
+}
+body.theme-dark .sb-aside {
+  background: rgba(10, 15, 36, .95); box-shadow: none;
+  scrollbar-color: rgba(160,180,255,.25) transparent;
+}
+.sb-aside::-webkit-scrollbar { width: 6px; }
+.sb-aside::-webkit-scrollbar-thumb { background: rgba(15,23,42,.18); border-radius: 999px; }
+body.theme-dark .sb-aside::-webkit-scrollbar-thumb { background: rgba(160,180,255,.22); }
+body.sb-collapsed .sb-aside { transform: translateX(-100%); }
+.sb-brand {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 16px 14px; border-bottom: 1px solid var(--line);
+  text-decoration: none; color: var(--ink);
+}
+.sb-logo {
+  width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; font-size: 22px;
+  background: linear-gradient(135deg, #e0ecff, #dbeafe);
+  border: 1px solid rgba(3, 105, 161, .28);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, .08);
+}
+body.theme-dark .sb-logo {
+  background: linear-gradient(135deg, #2a3b82, #151e48);
+  border: 1px solid rgba(255, 209, 102, .35);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+}
+.sb-brand-txt { min-width: 0; }
+.sb-brand-title { font-size: 16px; font-weight: 800; line-height: 1.25; color: var(--ink); }
+.sb-brand-sub { font-size: 12px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+.sb-tools { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.sb-toggle {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 13px; border-radius: 12px; cursor: pointer; font: inherit; font-size: 13.5px;
+  background: rgba(15,23,42,.04); border: 1px solid var(--line); color: var(--ink);
+  transition: background .15s, border-color .15s;
+}
+.sb-toggle:hover { background: rgba(15,23,42,.08); border-color: rgba(3,105,161,.45); }
+body.theme-dark .sb-toggle { background: rgba(255,255,255,.05); }
+body.theme-dark .sb-toggle:hover { background: rgba(255,255,255,.1); border-color: rgba(255,209,102,.45); }
+.sb-toggle .sb-t-left { display: flex; align-items: center; gap: 7px; font-weight: 700; }
+.sb-toggle .sb-t-right { font-size: 12px; color: var(--muted); }
+.sb-sec { padding: 12px 12px 14px; border-bottom: 1px solid var(--line); }
+.sb-sec:last-child { border-bottom: none; }
+.sb-sec-title { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--muted); padding: 0 6px 8px; }
+.sb-toc, .sb-series { display: flex; flex-direction: column; gap: 3px; }
+.sb-toc a {
+  display: flex; align-items: flex-start; gap: 9px;
+  padding: 7px 10px; border-radius: 11px; border: 1px solid transparent;
+  text-decoration: none; color: #334155; font-size: 13.5px; line-height: 1.45;
+}
+.sb-toc a:hover { background: rgba(15,23,42,.05); color: var(--ink); }
+.sb-toc a .sb-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; margin-top: 6px; background: rgba(71,85,105,.45); }
+.sb-toc a.active { background: rgba(245,158,11,.14); border-color: rgba(180,83,9,.35); color: var(--sun); font-weight: 700; }
+.sb-toc a.active .sb-dot { background: var(--sun); }
+body.theme-dark .sb-toc a { color: #cfd6f8; }
+body.theme-dark .sb-toc a:hover { background: rgba(255,255,255,.06); color: var(--ink); }
+body.theme-dark .sb-toc a .sb-dot { background: rgba(170,179,220,.45); }
+body.theme-dark .sb-toc a.active { background: rgba(255,209,102,.13); border-color: rgba(255,209,102,.42); color: var(--sun); }
+.sb-series a {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 11px; border: 1px solid transparent;
+  text-decoration: none; color: #1e293b; font-size: 14px; line-height: 1.4;
+}
+.sb-series a:hover { background: rgba(15,23,42,.05); color: var(--ink); }
+.sb-series a .sb-num { font-size: 11.5px; color: var(--muted); min-width: 22px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sb-series a[aria-current="page"] { background: rgba(2,132,199,.12); border-color: rgba(3,105,161,.35); color: #0369a1; font-weight: 700; }
+.sb-series a[aria-current="page"] .sb-num { color: #0369a1; }
+body.theme-dark .sb-series a { color: #dce2ff; }
+body.theme-dark .sb-series a:hover { background: rgba(255,255,255,.06); color: var(--ink); }
+body.theme-dark .sb-series a[aria-current="page"] { background: rgba(124,200,255,.14); border-color: rgba(124,200,255,.45); color: #9cd6ff; }
+body.theme-dark .sb-series a[aria-current="page"] .sb-num { color: #9cd6ff; }
+.sb-open, .theme-fab {
+  position: fixed; top: 12px; z-index: 60;
+  align-items: center; gap: 7px;
+  padding: 7px 13px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 700;
+  background: rgba(255,255,255,.94); color: var(--ink);
+  border: 1px solid rgba(15,23,42,.18); backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(15,23,42,.12);
+  transition: background .15s, border-color .15s;
+}
+.sb-open { left: 12px; display: none; }
+.theme-fab { right: 12px; display: inline-flex; }
+.sb-open:hover, .theme-fab:hover { background: #ffffff; border-color: var(--sun); }
+body.theme-dark .sb-open, body.theme-dark .theme-fab {
+  background: rgba(15,22,52,.92); color: var(--ink);
+  border-color: rgba(255,209,102,.45);
+  box-shadow: 0 4px 16px rgba(0,0,0,.45);
+}
+body.theme-dark .sb-open:hover, body.theme-dark .theme-fab:hover {
+  background: rgba(28,39,88,.96); border-color: var(--sun);
+}
+body.sb-collapsed .sb-open { display: inline-flex; }
+body.sb-collapsed .wrap { padding-top: 46px; }
+.sb-backdrop { display: none; position: fixed; inset: 0; z-index: 45; background: rgba(15,23,42,.35); backdrop-filter: blur(2px); }
+body.theme-dark .sb-backdrop { background: rgba(4,7,20,.62); }
+@media (max-width: 980px) {
+  body, body.sb-collapsed { padding-left: 0; }
+  .sb-aside { transform: translateX(-100%); }
+  body.sb-mobile-open .sb-aside { transform: translateX(0); }
+  body.sb-mobile-open .sb-backdrop { display: block; }
+  .sb-open { display: inline-flex; }
+  body.sb-mobile-open .sb-open { display: none; }
+  .wrap { padding-top: 52px; }
+}
+
+/* === 首頁內容 === */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 18px 22px 48px; }
+.hero {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px 26px; margin-top: 8px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, .05);
+}
+body.theme-dark .hero { box-shadow: none; }
+h1 { font-size: 36px; margin: 0 0 8px; line-height: 1.3; }
+h1 span { color: var(--sun); }
+.lead-txt { color: var(--muted); margin: 0; max-width: 720px; }
+h2 { font-size: 22px; margin: 22px 0 12px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+a.card {
+  display: flex; flex-direction: column; gap: 8px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 20px; text-decoration: none; color: var(--ink);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, .05);
+  transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
+}
+a.card:hover { transform: translateY(-3px); border-color: rgba(180,83,9,.45); background: #ffffff; box-shadow: 0 8px 24px rgba(15, 23, 42, .09); }
+body.theme-dark a.card { box-shadow: none; }
+body.theme-dark a.card:hover { border-color: rgba(255,209,102,.55); background: rgba(28, 39, 86, .88); box-shadow: none; }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.card-num {
+  font-size: 12px; font-weight: 700; color: var(--cyan);
+  background: rgba(3,105,161,.08); border: 1px solid rgba(3,105,161,.25);
+  padding: 2px 9px; border-radius: 999px;
+}
+body.theme-dark .card-num { background: rgba(143,227,245,.12); border-color: rgba(143,227,245,.3); }
+.card-ico { font-size: 26px; }
+.card-title { font-size: 20px; font-weight: 800; color: var(--sun); line-height: 1.35; }
+.card-desc { font-size: 15px; color: var(--muted); margin: 0; }
+.card-cta { margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 700; color: var(--ok); }
+
+footer { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 28px; }
+@media (max-width: 640px) { h1 { font-size: 28px; } .wrap { padding: 12px 14px 36px; } .hero { padding: 18px 16px; } }
+</style>
+</head>
+<body>
+<script>try{if(localStorage.getItem('science_theme_v1')==='dark')document.body.classList.add('theme-dark');}catch(e){}</script>
+
+<button type="button" class="sb-open" id="sbOpenBtn" aria-label="展開側欄">☰ 選單</button>
+<button type="button" class="theme-fab" id="themeFabBtn" aria-label="切換桌布主題">🌙 切換黑桌布</button>
+<div class="sb-backdrop" id="sbBackdrop"></div>
+<aside class="sb-aside" id="sbAside" aria-label="課程導覽側欄">
+  <a class="sb-brand" href="index.html">
+    <div class="sb-logo">🔬</div>
+    <div class="sb-brand-txt">
+      <div class="sb-brand-title">兒童科學教室</div>
+      <div class="sb-brand-sub">動手玩科學・互動圖解</div>
+    </div>
+  </a>
+  <div class="sb-tools">
+    <button type="button" class="sb-toggle" id="sbCloseBtn">
+      <span class="sb-t-left">◧ 收合側欄</span>
+      <span class="sb-t-right">全寬畫布</span>
+    </button>
+    <button type="button" class="sb-toggle" id="themeToggleBtn">
+      <span class="sb-t-left" id="themeToggleTxt">🌙 切換黑桌布</span>
+      <span class="sb-t-right" id="themeToggleHint">目前白桌布</span>
+    </button>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-sec-title">本章節導覽</div>
+    <nav class="sb-toc" id="sbToc" aria-label="本章節導覽"></nav>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-sec-title">系列選單</div>
+    <nav class="sb-series" aria-label="系列選單">
+      <a href="index.html" aria-current="page"><span>🏠 首頁</span></a>
+      <a href="html/01_light_refraction.html"><span class="sb-num">01</span><span>🔦 光的偏折與折射</span></a>
+      <a href="html/02_battery_circuits.html"><span class="sb-num">02</span><span>⚡ 電池與燈泡的串聯並聯</span></a>
+      <a href="html/03_radiation_map.html"><span class="sb-num">03</span><span>☢️ 輻射到底可不可怕？</span></a>
+    </nav>
+  </div>
+</aside>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>歡迎來到<span>兒童科學教室</span></h1>
+    <p class="lead-txt">這裡是用互動圖解與小實驗認識自然科學的地方！每個主題都可以在瀏覽器裡直接動手拉拉看、按按看，從生活現象看懂物理與科學原理。</p>
+  </section>
+
+  <h2 id="sec-topics">互動科學主題</h2>
+  <div class="grid">
+    <a class="card" href="html/01_light_refraction.html">
+      <div class="card-top">
+        <span class="card-num">主題 01・國小高年級～國中</span>
+        <span class="card-ico">🔦</span>
+      </div>
+      <div class="card-title">光為什麼會轉彎？偏折、折射與反射</div>
+      <p class="card-desc">動手拖曳雷射筆玩折射與全反射、觀察水面反光百分比變化，還能看黑洞怎麼把星光折成「愛因斯坦環」！</p>
+      <div class="card-cta">進入互動實驗室 →</div>
+    </a>
+    <a class="card" href="html/02_battery_circuits.html">
+      <div class="card-top">
+        <span class="card-num">主題 02・國小高年級～國中</span>
+        <span class="card-ico">⚡</span>
+      </div>
+      <div class="card-title">電池與燈泡的串聯與並聯</div>
+      <p class="card-desc">動手接接看電池與燈泡，觀察串聯、並聯時的亮度變化，用「水流與水位」秒懂電壓、電流與電阻！</p>
+      <div class="card-cta">進入互動實驗室 →</div>
+    </a>
+    <a class="card" href="html/03_radiation_map.html">
+      <div class="card-top">
+        <span class="card-num">主題 03・國小高年級～國中</span>
+        <span class="card-ico">☢️</span>
+      </div>
+      <div class="card-title">輻射到底可不可怕？能量地圖與防護</div>
+      <p class="card-desc">從陽光、手機、X 光到核能，認識非游離與游離輻射的差別，動手測試各種材料怎麼擋住不同射線！</p>
+      <div class="card-cta">進入互動實驗室 →</div>
+    </a>
+  </div>
+
+  <footer>兒童科學教室｜單檔 HTML 互動教學網站</footer>
+</div>
+
+<script>
+(function(){
+  var STORAGE_KEY = 'science_sb_collapsed_v1';
+  var THEME_KEY = 'science_theme_v1';
+  var body = document.body;
+  var closeBtn = document.getElementById('sbCloseBtn');
+  var openBtn = document.getElementById('sbOpenBtn');
+  var backdrop = document.getElementById('sbBackdrop');
+  var tocEl = document.getElementById('sbToc');
+  var themeBtn = document.getElementById('themeToggleBtn');
+  var themeTxt = document.getElementById('themeToggleTxt');
+  var themeHint = document.getElementById('themeToggleHint');
+  var themeFab = document.getElementById('themeFabBtn');
+  var mq = window.matchMedia('(max-width: 980px)');
+
+  function syncThemeUI(){
+    var isDark = body.classList.contains('theme-dark');
+    var label = isDark ? '☀️ 切換白桌布' : '🌙 切換黑桌布';
+    if (themeTxt) themeTxt.textContent = label;
+    if (themeHint) themeHint.textContent = isDark ? '目前黑桌布' : '目前白桌布';
+    if (themeFab) themeFab.textContent = label;
+  }
+  function toggleTheme(){
+    var isDark = body.classList.toggle('theme-dark');
+    try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch(e){}
+    syncThemeUI();
+  }
+  syncThemeUI();
+  if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+  if (themeFab) themeFab.addEventListener('click', toggleTheme);
+
+  function notifyResize(){
+    setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 240);
+  }
+  try {
+    if (!mq.matches && localStorage.getItem(STORAGE_KEY) === '1') body.classList.add('sb-collapsed');
+  } catch(e){}
+
+  if (closeBtn) closeBtn.addEventListener('click', function(){
+    if (mq.matches) { body.classList.remove('sb-mobile-open'); }
+    else {
+      body.classList.add('sb-collapsed');
+      try { localStorage.setItem(STORAGE_KEY, '1'); } catch(e){}
+      notifyResize();
+    }
+  });
+  if (openBtn) openBtn.addEventListener('click', function(){
+    if (mq.matches) { body.classList.add('sb-mobile-open'); }
+    else {
+      body.classList.remove('sb-collapsed');
+      try { localStorage.setItem(STORAGE_KEY, '0'); } catch(e){}
+      notifyResize();
+    }
+  });
+  if (backdrop) backdrop.addEventListener('click', function(){ body.classList.remove('sb-mobile-open'); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') body.classList.remove('sb-mobile-open'); });
+
+  if (tocEl) {
+    var headings = Array.prototype.slice.call(document.querySelectorAll('h2')).filter(function(h){
+      return !h.closest('a.card') && !h.closest('.sb-aside');
+    });
+    headings.forEach(function(h, idx){
+      var target = h.closest('section[id]') || h;
+      if (!target.id) { h.id = 'sb-sec-' + (idx + 1); target = h; }
+      var a = document.createElement('a');
+      a.href = '#' + target.id;
+      a.innerHTML = '<span class="sb-dot"></span><span></span>';
+      a.querySelector('span:last-child').textContent = h.textContent.trim();
+      if (idx === 0) a.classList.add('active');
+      tocEl.appendChild(a);
+    });
+  }
+})();
+</script>
+</body>
+</html>
