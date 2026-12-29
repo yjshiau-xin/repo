@@ -1,0 +1,3197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- THEME_INIT_START -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('stock_index_theme');
+        var theme = (saved === 'light') ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- THEME_INIT_END -->
+  <title>03 VOO vs BRK.B：20 年深度比較與股災復原｜投資教學</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --navy-3: #334155;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --emerald: #059669;
+      --emerald-light: #10b981;
+      --emerald-bg: #ecfdf5;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --coral: #dc2626;
+      --coral-bg: #fef2f2;
+      --blue: #2563eb;
+      --blue-light: #3b82f6;
+      --blue-bg: #eff6ff;
+      --indigo: #4f46e5;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 16px 38px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== 全站共用頂部導覽列 ===== */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.06rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .nav-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #10b981, #2563eb);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 9px;
+      transition: background 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    .nav-links a.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+    }
+    .nav-links a.nav-quiz {
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+    .nav-links a.nav-quiz:hover {
+      background: rgba(251, 191, 36, 0.15);
+      color: #fef3c7;
+    }
+
+    /* ===== Hero 區塊 ===== */
+    .hero {
+      background: radial-gradient(circle at 82% 16%, rgba(16, 185, 129, 0.2), transparent 44%),
+                  radial-gradient(circle at 14% 86%, rgba(37, 99, 235, 0.24), transparent 46%),
+                  linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      padding: 46px 20px 54px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.04fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #93c5fd;
+      background: rgba(37, 99, 235, 0.18);
+      border: 1px solid rgba(147, 197, 253, 0.34);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.95rem, 3.3vw, 2.65rem);
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 .hl-em { color: #6ee7b7; }
+    .hero h1 .hl-bl { color: #93c5fd; }
+    .hero-lead {
+      font-size: 1.02rem;
+      color: #cbd5e1;
+      margin: 0 0 20px;
+      max-width: 560px;
+    }
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .hero-kpi {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 13px;
+      padding: 13px 15px;
+    }
+    .hero-kpi .label {
+      font-size: 0.92rem;
+      color: #94a3b8;
+      margin-bottom: 3px;
+    }
+    .hero-kpi .val {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .hero-kpi .sub {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+    .hero-anchors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 11px;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .hero-btn.primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.32);
+    }
+    .hero-btn.secondary {
+      background: rgba(255, 255, 255, 0.09);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    .hero-btn:hover { transform: translateY(-2px); }
+
+    .hero-visual {
+      background: rgba(11, 18, 32, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.34);
+    }
+    .hero-visual svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===== 主容器與共用卡片 ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 38px 20px 64px;
+    }
+    .section {
+      margin-bottom: 42px;
+      scroll-margin-top: 84px;
+    }
+    .section-head {
+      margin-bottom: 18px;
+    }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .tag-emerald { background: var(--emerald-bg); color: var(--emerald); }
+    .tag-blue { background: var(--blue-bg); color: var(--blue); }
+    .tag-coral { background: var(--coral-bg); color: var(--coral); }
+    .tag-amber { background: var(--amber-bg); color: var(--amber); }
+
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: clamp(1.42rem, 2.2vw, 1.72rem);
+      color: var(--navy);
+      line-height: 1.32;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+    }
+    .card + .card { margin-top: 20px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    /* ===== 重點條列提示卡 ===== */
+    .callout-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+    }
+    .callout-card.amber { border-left-color: var(--amber); }
+    .callout-card.emerald { border-left-color: var(--emerald); }
+    .callout-card.coral { border-left-color: var(--coral); }
+    .callout-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bullet-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.98rem;
+      color: var(--ink-soft);
+    }
+    .bullet-list li {
+      margin-bottom: 8px;
+    }
+    .bullet-list li:last-child { margin-bottom: 0; }
+    .bullet-list strong { color: var(--navy); }
+
+    .mini-note {
+      background: var(--surface-soft);
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      color: var(--navy-3);
+      margin-top: 14px;
+    }
+    .mini-note strong { color: var(--navy); }
+
+    /* ===== 圖表控制列與按鈕 ===== */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .btn-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .ctrl-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .ctrl-btn:hover { color: var(--navy); background: #e2e8f0; }
+    .ctrl-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
+    }
+    .ctrl-btn.crash-btn.active {
+      background: var(--coral);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.28);
+    }
+
+    /* ===== 圖表 KPI 統計帶 ===== */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+    }
+    .kpi-box.voo { border-top: 3px solid var(--emerald); }
+    .kpi-box.brk { border-top: 3px solid var(--blue); }
+    .kpi-box.diff { border-top: 3px solid var(--amber); }
+    .kpi-box .k-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .kpi-box .k-val {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.22;
+    }
+    .kpi-box .k-sub {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    /* ===== SVG 圖表容器 ===== */
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      overflow-x: auto;
+    }
+    .chart-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-width: 680px;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--navy-2);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .legend-swatch {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .legend-line {
+      width: 24px;
+      height: 4px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .inspect-bar {
+      margin-top: 14px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+    .inspect-bar .yr {
+      font-weight: 900;
+      font-size: 1.02rem;
+      color: #fde68a;
+    }
+    .inspect-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .pill-voo { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .pill-brk { background: rgba(59, 130, 246, 0.24); color: #93c5fd; }
+    .pill-win { background: rgba(245, 158, 11, 0.22); color: #fde68a; }
+
+    /* ===== 股災詳情高亮卡 ===== */
+    .crash-detail-panel {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #fff7ed 0%, #ffffff 55%, #eff6ff 100%);
+      border: 1px solid #fed7aa;
+      border-radius: 15px;
+      padding: 20px 22px;
+    }
+    .crash-detail-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .crash-detail-head h3 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--navy);
+    }
+    .winner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .winner-badge.voo { background: var(--emerald-bg); color: var(--emerald); border: 1px solid #a7f3d0; }
+    .winner-badge.brk { background: var(--blue-bg); color: var(--blue); border: 1px solid #bfdbfe; }
+
+    .crash-compare-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .crash-asset-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 17px;
+    }
+    .crash-asset-box.voo { border-left: 4px solid var(--emerald); }
+    .crash-asset-box.brk { border-left: 4px solid var(--blue); }
+    .crash-asset-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .crash-dd-num {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--coral);
+    }
+    .crash-metrics-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px 12px;
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+    }
+    .crash-metrics-list strong { color: var(--navy); }
+    .crash-insight {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 13px 16px;
+      font-size: 0.96rem;
+      color: var(--ink-soft);
+    }
+    .crash-insight strong { color: var(--navy); }
+
+    /* ===== 資料表格 ===== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #ffffff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      min-width: 720px;
+    }
+    th, td {
+      padding: 12px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-soft);
+      color: var(--navy-2);
+      font-weight: 800;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .pos { color: var(--emerald); font-weight: 700; }
+    .neg { color: var(--coral); font-weight: 700; }
+    .pill-mini {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .pill-mini.voo { background: var(--emerald-bg); color: var(--emerald); }
+    .pill-mini.brk { background: var(--blue-bg); color: var(--blue); }
+    .pill-mini.warn { background: var(--coral-bg); color: var(--coral); }
+
+    .toggle-table-btn {
+      margin-top: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .toggle-table-btn:hover { background: #e2e8f0; }
+
+    /* ===== 結論卡片 ===== */
+    .advice-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .advice-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.22rem;
+      font-weight: 800;
+    }
+    .advice-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--navy);
+    }
+    .advice-card p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink-soft);
+    }
+
+    /* ===== 底部頁面導覽 ===== */
+    .lesson-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .lesson-nav a {
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 20px;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .lesson-nav a:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+    }
+    .lesson-nav a.next {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* ===== 全站共用頁尾 ===== */
+    .site-footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 30px 20px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 0.92rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-disclaimer {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+    }
+    .footer-sources {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-3, .crash-compare-cols { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .hero-kpis, .kpi-strip { grid-template-columns: 1fr; }
+      .card { padding: 18px 16px; }
+    }
+  </style>
+<!-- WF_WIDESCREEN_STYLE_START -->
+  <style id="wf-widescreen-css">
+    /* ===== 寬螢幕課堂教學版 ＋ 左欄導覽 ＋ 投影大字模式（預設開啟） ===== */
+    html.wf-large-font {
+      font-size: 21px !important;
+    }
+    body.wf-wide-ready {
+      padding-left: 288px;
+      transition: padding-left 0.22s ease;
+    }
+    body.wf-wide-ready.wf-collapsed {
+      padding-left: 0;
+    }
+    body.wf-wide-ready .site-nav {
+      display: none !important;
+    }
+    body.wf-wide-ready .hero-inner,
+    body.wf-wide-ready .container,
+    body.wf-wide-ready .footer-inner {
+      max-width: 1620px !important;
+      width: 100%;
+    }
+    body.wf-wide-ready .container {
+      padding-left: 36px;
+      padding-right: 36px;
+    }
+    body.wf-wide-ready .hero {
+      padding-left: 36px;
+      padding-right: 36px;
+    }
+    body.wf-wide-ready .site-footer {
+      padding-left: 36px;
+      padding-right: 36px;
+    }
+
+    /* 左側固定導覽欄（字級採固定 px，不受大字模式影響） */
+    .wf-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 288px;
+      z-index: 900;
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      box-shadow: 2px 0 18px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #0f172a;
+      transition: transform 0.22s ease;
+    }
+    body.wf-collapsed .wf-sidebar {
+      transform: translateX(-100%);
+    }
+
+    .wf-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 18px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      text-decoration: none;
+      color: inherit;
+    }
+    .wf-brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0d9488, #2563eb);
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+    }
+    .wf-brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    .wf-brand-sub {
+      font-size: 12.5px;
+      color: #64748b;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .wf-controls {
+      padding: 14px 16px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .wf-ctrl-btn {
+      appearance: none;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .wf-ctrl-btn:hover {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+    .wf-ctrl-btn.is-on {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.26);
+    }
+    .wf-ctrl-btn.is-on:hover {
+      background: #115e59;
+      border-color: #115e59;
+    }
+    .wf-ctrl-state {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.88;
+    }
+
+    .wf-group {
+      padding: 14px 14px 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .wf-group:last-child {
+      border-bottom: none;
+      padding-bottom: 24px;
+    }
+    .wf-group-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #64748b;
+      letter-spacing: 0.04em;
+      padding: 0 8px 8px;
+    }
+
+    .wf-toc-list,
+    .wf-course-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .wf-toc-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      text-decoration: none;
+      color: #334155;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wf-toc-link:hover {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .wf-toc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+    .wf-toc-link.is-active {
+      background: #ecfdf5;
+      border-color: #99f6e4;
+      color: #0f766e;
+      font-weight: 800;
+    }
+    .wf-toc-link.is-active .wf-toc-dot {
+      background: #0f766e;
+    }
+
+    .wf-course-link {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      text-decoration: none;
+      color: #334155;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+    .wf-course-link:hover {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .wf-course-link.is-active {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #1d4ed8;
+      font-weight: 800;
+    }
+
+    /* 收合後浮動展開按鈕 */
+    .wf-expand-btn {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 910;
+      appearance: none;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      cursor: pointer;
+    }
+    .wf-expand-btn:hover {
+      background: #ffffff;
+      border-color: #0f766e;
+      color: #0f766e;
+    }
+    body.wf-collapsed .wf-expand-btn {
+      display: inline-flex;
+    }
+
+    /* 手機／平板抽屜模式 */
+    .wf-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 890;
+    }
+    @media (max-width: 1024px) {
+      body.wf-wide-ready {
+        padding-left: 0 !important;
+      }
+      body.wf-wide-ready .container,
+      body.wf-wide-ready .hero,
+      body.wf-wide-ready .site-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      .wf-sidebar {
+        transform: translateX(-100%);
+      }
+      body.wf-mobile-open .wf-sidebar {
+        transform: translateX(0);
+      }
+      body.wf-mobile-open .wf-backdrop {
+        display: block;
+      }
+      .wf-expand-btn {
+        display: inline-flex;
+      }
+      body.wf-mobile-open .wf-expand-btn {
+        display: none;
+      }
+    }
+  </style>
+<!-- WF_WIDESCREEN_STYLE_END -->
+<!-- THEME_STYLE_START -->
+  <style id="site-theme-css">
+    /* ===== Dark / Light 雙主題系統 ===== */
+    html[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    /* ===== 淺色模式：Hero 區塊與頂部導覽列改為清爽淺色系 ===== */
+    html[data-theme="light"] .site-nav {
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    html[data-theme="light"] .nav-brand {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .nav-links a {
+      color: #334155;
+    }
+    html[data-theme="light"] .nav-links a:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    html[data-theme="light"] .nav-links a.active {
+      color: #ffffff;
+    }
+    html[data-theme="light"] .nav-links a.nav-quiz {
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+    html[data-theme="light"] .nav-links a.nav-quiz:hover {
+      background: #fffbeb;
+      color: #92400e;
+    }
+    html[data-theme="light"] .nav-links a.active.nav-quiz {
+      color: #ffffff;
+    }
+    html[data-theme="light"] .nav-theme-btn {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    html[data-theme="light"] .nav-theme-btn:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+    }
+
+    html[data-theme="light"] .hero {
+      background: radial-gradient(circle at 82% 16%, rgba(16, 185, 129, 0.12), transparent 46%),
+                  radial-gradient(circle at 14% 85%, rgba(37, 99, 235, 0.11), transparent 46%),
+                  linear-gradient(135deg, #f8fbff 0%, #eef5ff 55%, #f0fdf4 100%);
+      color: #0f172a;
+      border-bottom: 1px solid #dbe4f0;
+    }
+    html[data-theme="light"] .hero .eyebrow {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+    html[data-theme="light"] .hero .warning-pill {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+    html[data-theme="light"] .hero h1 {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .hero h1 span {
+      background: linear-gradient(90deg, #059669, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html[data-theme="light"] .hero h1 .hl-em {
+      background: none;
+      -webkit-text-fill-color: #059669;
+      color: #059669;
+    }
+    html[data-theme="light"] .hero h1 .hl-bl,
+    html[data-theme="light"] .hero h1 .hl-voo {
+      background: none;
+      -webkit-text-fill-color: #2563eb;
+      color: #2563eb;
+    }
+    html[data-theme="light"] .hero h1 .hl-sso {
+      background: none;
+      -webkit-text-fill-color: #ea580c;
+      color: #ea580c;
+    }
+    html[data-theme="light"] .hero-lead {
+      color: #334155;
+    }
+    html[data-theme="light"] .hero-verdict {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: #cbd5e1;
+      color: #1e293b;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    html[data-theme="light"] .hero-verdict strong {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .pillar-chip,
+    html[data-theme="light"] .hero-kpi,
+    html[data-theme="light"] .hero-stat,
+    html[data-theme="light"] .stat-chip,
+    html[data-theme="light"] .hero-draw-box {
+      background: #ffffff;
+      border-color: #dbe4f0;
+      color: #0f172a;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    html[data-theme="light"] .pillar-chip strong,
+    html[data-theme="light"] .hero-kpi strong,
+    html[data-theme="light"] .hero-kpi .val,
+    html[data-theme="light"] .hero-stat strong,
+    html[data-theme="light"] .stat-chip strong,
+    html[data-theme="light"] .hero-draw-quote {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .pillar-chip span,
+    html[data-theme="light"] .hero-kpi span,
+    html[data-theme="light"] .hero-kpi .label,
+    html[data-theme="light"] .hero-kpi .sub,
+    html[data-theme="light"] .hero-stat span,
+    html[data-theme="light"] .stat-chip span,
+    html[data-theme="light"] .hero-draw-note {
+      color: #475569;
+    }
+    html[data-theme="light"] .hero-kpi.amber strong,
+    html[data-theme="light"] .hero-stat.amber strong,
+    html[data-theme="light"] .hero-kpi.warn .val {
+      color: #b45309;
+    }
+    html[data-theme="light"] .hero-kpi.coral strong,
+    html[data-theme="light"] .hero-kpi.bad .val {
+      color: #b91c1c;
+    }
+    html[data-theme="light"] .hero-kpi.good .val {
+      color: #047857;
+    }
+    html[data-theme="light"] .hero-cta-ghost,
+    html[data-theme="light"] .hero-btn.secondary,
+    html[data-theme="light"] .hero-anchors a,
+    html[data-theme="light"] .toc-pills a {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    html[data-theme="light"] .hero-cta-ghost:hover,
+    html[data-theme="light"] .hero-btn.secondary:hover,
+    html[data-theme="light"] .hero-anchors a:hover,
+    html[data-theme="light"] .toc-pills a:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+    html[data-theme="light"] .hero-visual {
+      background: #ffffff;
+      border-color: #dbe4f0;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-soft: #1b2640;
+      --navy: #f1f5f9;
+      --navy-2: #e2e8f0;
+      --navy-3: #cbd5e1;
+      --ink: #e2e8f0;
+      --ink-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #26334d;
+      --emerald: #34d399;
+      --emerald-light: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.15);
+      --amber: #fbbf24;
+      --amber-light: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --coral: #f87171;
+      --coral-light: #f87171;
+      --coral-bg: rgba(239, 68, 68, 0.16);
+      --blue: #60a5fa;
+      --blue-light: #60a5fa;
+      --blue-bg: rgba(59, 130, 246, 0.16);
+      --indigo: #818cf8;
+      --indigo-bg: rgba(99, 102, 241, 0.18);
+      --teal: #2dd4bf;
+      --teal-bg: rgba(20, 184, 166, 0.16);
+      --sso: #fb923c;
+      --sso-dark: #fdba74;
+      --sso-bg: rgba(249, 115, 22, 0.16);
+      --purple: #a78bfa;
+      --slate: #94a3b8;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+      --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.56);
+    }
+
+    /* 頂部導覽列主題切換鈕（窄螢幕／手機版） */
+    .nav-theme-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      margin-left: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f1f5f9;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+    .nav-theme-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(226, 232, 240, 0.6);
+    }
+
+    /* 全寬簡報模式（側欄收合時）的浮動主題鈕 */
+    .wf-float-theme {
+      position: fixed;
+      top: 14px;
+      left: 126px;
+      z-index: 950;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+      backdrop-filter: blur(8px);
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    body.wf-wide-ready.wf-collapsed .wf-float-theme {
+      display: inline-flex;
+    }
+    @media (max-width: 1024px) {
+      body.wf-wide-ready .wf-float-theme {
+        display: inline-flex;
+        top: 12px;
+        left: 122px;
+      }
+    }
+
+    /* ===== 深色模式：左側固定導覽欄與浮動按鈕 ===== */
+    html[data-theme="dark"] .wf-sidebar {
+      background: #0f172a;
+      border-right-color: #1e293b;
+      box-shadow: 2px 0 24px rgba(0, 0, 0, 0.48);
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] .wf-brand,
+    html[data-theme="dark"] .wf-controls {
+      border-bottom-color: #1e293b;
+    }
+    html[data-theme="dark"] .wf-brand-title {
+      color: #f8fafc;
+    }
+    html[data-theme="dark"] .wf-brand-sub,
+    html[data-theme="dark"] .wf-group-title {
+      color: #94a3b8;
+    }
+    html[data-theme="dark"] .wf-ctrl-btn {
+      background: #131c31;
+      border-color: #26334d;
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] .wf-ctrl-btn:hover {
+      background: #1b2640;
+      border-color: #475569;
+    }
+    html[data-theme="dark"] .wf-ctrl-btn.is-on {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #6ee7b7;
+    }
+    html[data-theme="dark"] .wf-ctrl-btn.is-on .wf-ctrl-state {
+      background: #059669;
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .wf-ctrl-state {
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+    html[data-theme="dark"] .wf-toc-link,
+    html[data-theme="dark"] .wf-course-link {
+      color: #cbd5e1;
+    }
+    html[data-theme="dark"] .wf-toc-link:hover,
+    html[data-theme="dark"] .wf-course-link:hover {
+      background: #1b2640;
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .wf-toc-link.is-active {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+    html[data-theme="dark"] .wf-course-link.is-active {
+      background: rgba(99, 102, 241, 0.22);
+      color: #c7d2fe;
+    }
+    html[data-theme="dark"] .wf-expand-btn,
+    html[data-theme="dark"] .wf-float-theme {
+      background: rgba(15, 23, 42, 0.94);
+      border-color: #334155;
+      color: #f1f5f9;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    html[data-theme="dark"] .wf-expand-btn:hover,
+    html[data-theme="dark"] .wf-float-theme:hover {
+      background: #1e293b;
+      border-color: #64748b;
+    }
+
+    /* ===== 深色模式：頁尾與原本使用 var(--navy) 當底色的元件 ===== */
+    html[data-theme="dark"] .site-footer {
+      background: #070b14;
+      border-top: 1px solid #1e293b;
+      color: #cbd5e1;
+    }
+    html[data-theme="dark"] th,
+    html[data-theme="dark"] .compare-table thead th {
+      background: #1e293b;
+      color: #f8fafc;
+      border-bottom-color: #334155;
+    }
+    html[data-theme="dark"] .tl-stat-box,
+    html[data-theme="dark"] .book-quote,
+    html[data-theme="dark"] .inspect-bar {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #f1f5f9;
+    }
+    html[data-theme="dark"] .ctrl-btn.is-active,
+    html[data-theme="dark"] .ctrl-btn.active,
+    html[data-theme="dark"] .pill-btn.active,
+    html[data-theme="dark"] .pill-btn.on,
+    html[data-theme="dark"] .tl-pill.active,
+    html[data-theme="dark"] .region-pill.is-active,
+    html[data-theme="dark"] .region-pill:hover,
+    html[data-theme="dark"] .toggle-btn:hover,
+    html[data-theme="dark"] .mode-tab.active,
+    html[data-theme="dark"] .q-dot-btn.is-current,
+    html[data-theme="dark"] .fb-review-link:hover,
+    html[data-theme="dark"] .book-lesson-link:hover,
+    html[data-theme="dark"] .review-cta,
+    html[data-theme="dark"] .slider-val,
+    html[data-theme="dark"] .sum-check,
+    html[data-theme="dark"] .q-num-pill {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    /* ===== 深色模式：硬編碼淺色背景元件覆寫 ===== */
+    html[data-theme="dark"] table,
+    html[data-theme="dark"] .table-wrap,
+    html[data-theme="dark"] .pager-link,
+    html[data-theme="dark"] .math-firm,
+    html[data-theme="dark"] .crash-asset-box,
+    html[data-theme="dark"] .crash-insight,
+    html[data-theme="dark"] .tier-item,
+    html[data-theme="dark"] .split-stat,
+    html[data-theme="dark"] .region-pill,
+    html[data-theme="dark"] .pill-btn,
+    html[data-theme="dark"] .q-dot-btn,
+    html[data-theme="dark"] .opt-idx,
+    html[data-theme="dark"] .fb-review-link,
+    html[data-theme="dark"] .review-cta.sec,
+    html[data-theme="dark"] .ctrl-btn:hover {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    html[data-theme="dark"] .compare-table td:first-child,
+    html[data-theme="dark"] tr:hover td {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    html[data-theme="dark"] .alert-banner {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.16) 0%, rgba(245, 158, 11, 0.14) 100%);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+    html[data-theme="dark"] .alert-banner h2 {
+      color: #fca5a5;
+    }
+    html[data-theme="dark"] .alert-banner p {
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] .fun-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(16, 185, 129, 0.14));
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    html[data-theme="dark"] .alert-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(239, 68, 68, 0.16));
+      border-color: rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+    }
+    html[data-theme="dark"] .timeline-detail {
+      background: linear-gradient(135deg, #131c31 0%, #1b2640 100%);
+      border-color: var(--border);
+    }
+    html[data-theme="dark"] .crash-detail-panel {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.12) 0%, #131c31 55%, rgba(59, 130, 246, 0.14) 100%);
+      border-color: var(--border);
+    }
+    html[data-theme="dark"] .rank-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, #131c31 55%, rgba(16, 185, 129, 0.15) 100%);
+      border-color: var(--border);
+    }
+    html[data-theme="dark"] .book-card.ps-card {
+      background: linear-gradient(180deg, #131c31 0%, #18223d 100%);
+    }
+    html[data-theme="dark"] .book-card.coral {
+      background: linear-gradient(180deg, #131c31 0%, #241822 100%);
+    }
+    html[data-theme="dark"] .badge-indigo {
+      background: rgba(99, 102, 241, 0.2);
+      color: #c7d2fe;
+    }
+    html[data-theme="dark"] .notice-date {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+    }
+    html[data-theme="dark"] .q-topic-pill.tl {
+      background: rgba(20, 184, 166, 0.18);
+      color: #5eead4;
+    }
+    html[data-theme="dark"] .q-topic-pill.cy {
+      background: rgba(6, 182, 212, 0.18);
+      color: #67e8f9;
+    }
+    html[data-theme="dark"] .q-topic-pill.in {
+      background: rgba(139, 92, 246, 0.2);
+      color: #c4b5fd;
+    }
+    html[data-theme="dark"] .q-topic-pill.sk {
+      background: rgba(14, 165, 233, 0.18);
+      color: #7dd3fc;
+    }
+
+    /* ===== 深色模式：硬編碼深色語意文字提亮（確保高對比） ===== */
+    html[data-theme="dark"] .oneliner,
+    html[data-theme="dark"] .math-takeaway,
+    html[data-theme="dark"] .tier-item.active-tier,
+    html[data-theme="dark"] .callout-emerald,
+    html[data-theme="dark"] .section-kicker.emerald,
+    html[data-theme="dark"] .kpi-box.emerald .kpi-val,
+    html[data-theme="dark"] .hl-emerald,
+    html[data-theme="dark"] .opt-btn.opt-correct {
+      color: #6ee7b7;
+    }
+    html[data-theme="dark"] .oneliner.amber,
+    html[data-theme="dark"] .note-box,
+    html[data-theme="dark"] .callout.warn,
+    html[data-theme="dark"] .callout-amber,
+    html[data-theme="dark"] .risk-banner.level-warn,
+    html[data-theme="dark"] .notice-bar,
+    html[data-theme="dark"] .myth-card.amber .myth-tag,
+    html[data-theme="dark"] .section-kicker.amber,
+    html[data-theme="dark"] .badge-amber,
+    html[data-theme="dark"] .kpi-box.amber .kpi-val,
+    html[data-theme="dark"] .hl-amber {
+      color: #fde68a;
+    }
+    html[data-theme="dark"] .callout-coral,
+    html[data-theme="dark"] .risk-banner.level-high,
+    html[data-theme="dark"] .opt-btn.opt-wrong,
+    html[data-theme="dark"] .oneliner.coral,
+    html[data-theme="dark"] .kpi-box.coral .kpi-val,
+    html[data-theme="dark"] .hl-coral {
+      color: #fca5a5;
+    }
+    html[data-theme="dark"] .oneliner.blue,
+    html[data-theme="dark"] .callout-blue,
+    html[data-theme="dark"] .callout,
+    html[data-theme="dark"] .hl-blue {
+      color: #93c5fd;
+    }
+    html[data-theme="dark"] .ucits-box,
+    html[data-theme="dark"] .ucits-box strong {
+      color: #c7d2fe;
+    }
+
+    /* ===== 深色模式：少數 inline style 淺色橫幅／卡片適配 ===== */
+    html[data-theme="dark"] [style*="background:#ecfdf5"] {
+      background: rgba(16, 185, 129, 0.16) !important;
+      border-color: rgba(52, 211, 153, 0.45) !important;
+      color: #6ee7b7 !important;
+    }
+    html[data-theme="dark"] [style*="background:#fef2f2"] {
+      background: rgba(239, 68, 68, 0.16) !important;
+      border-color: rgba(248, 113, 113, 0.45) !important;
+      color: #fca5a5 !important;
+    }
+    html[data-theme="dark"] [style*="background:#fffbeb"] {
+      background: rgba(245, 158, 11, 0.16) !important;
+      border-color: rgba(251, 191, 36, 0.45) !important;
+      color: #fde68a !important;
+    }
+    html[data-theme="dark"] [style*="background:#f8fafc"],
+    html[data-theme="dark"] [style*="background:#ffffff"] {
+      background: var(--surface-soft) !important;
+      color: var(--ink) !important;
+    }
+
+    /* ===== 深色模式：淺色底 SVG 圖表精準適配（不影響原有深色底 SVG） ===== */
+    html[data-theme="dark"] svg rect[fill="#ffffff"],
+    html[data-theme="dark"] svg rect[fill="#fff"],
+    html[data-theme="dark"] svg rect[fill="#f8fafc"],
+    html[data-theme="dark"] svg rect[fill="#f4f7fb"],
+    html[data-theme="dark"] svg polygon[fill="#ffffff"],
+    html[data-theme="dark"] svg polygon[fill="#f8fafc"] {
+      fill: #131c31;
+    }
+    html[data-theme="dark"] svg rect[fill="#f1f5f9"],
+    html[data-theme="dark"] svg rect[fill="#e2e8f0"] {
+      fill: #1b2640;
+    }
+    html[data-theme="dark"] svg rect[fill="#ecfdf5"],
+    html[data-theme="dark"] svg rect[fill="#d1fae5"] {
+      fill: #0d2b22;
+    }
+    html[data-theme="dark"] svg rect[fill="#eff6ff"],
+    html[data-theme="dark"] svg rect[fill="#dbeafe"],
+    html[data-theme="dark"] svg rect[fill="#eef2ff"] {
+      fill: #132238;
+    }
+    html[data-theme="dark"] svg rect[fill="#fffbeb"],
+    html[data-theme="dark"] svg rect[fill="#fef3c7"],
+    html[data-theme="dark"] svg rect[fill="#fff7ed"] {
+      fill: #2b1f0e;
+    }
+    html[data-theme="dark"] svg rect[fill="#fef2f2"],
+    html[data-theme="dark"] svg rect[fill="#fee2e2"],
+    html[data-theme="dark"] svg rect[fill="#fff7f7"] {
+      fill: #2b1218;
+    }
+    html[data-theme="dark"] svg text[fill="#0f172a"],
+    html[data-theme="dark"] svg tspan[fill="#0f172a"],
+    html[data-theme="dark"] svg text[fill="#1e293b"],
+    html[data-theme="dark"] svg tspan[fill="#1e293b"] {
+      fill: #f1f5f9;
+    }
+    html[data-theme="dark"] svg text[fill="#334155"],
+    html[data-theme="dark"] svg tspan[fill="#334155"] {
+      fill: #cbd5e1;
+    }
+    html[data-theme="dark"] svg text[fill="#475569"],
+    html[data-theme="dark"] svg tspan[fill="#475569"],
+    html[data-theme="dark"] svg text[fill="#64748b"],
+    html[data-theme="dark"] svg tspan[fill="#64748b"] {
+      fill: #94a3b8;
+    }
+    html[data-theme="dark"] svg text[fill="#065f46"],
+    html[data-theme="dark"] svg text[fill="#047857"],
+    html[data-theme="dark"] svg text[fill="#059669"] {
+      fill: #6ee7b7;
+    }
+    html[data-theme="dark"] svg text[fill="#991b1b"],
+    html[data-theme="dark"] svg text[fill="#b91c1c"],
+    html[data-theme="dark"] svg text[fill="#dc2626"] {
+      fill: #fca5a5;
+    }
+    html[data-theme="dark"] svg text[fill="#92400e"],
+    html[data-theme="dark"] svg text[fill="#b45309"],
+    html[data-theme="dark"] svg text[fill="#d97706"] {
+      fill: #fde68a;
+    }
+    html[data-theme="dark"] svg text[fill="#1e40af"],
+    html[data-theme="dark"] svg text[fill="#1d4ed8"],
+    html[data-theme="dark"] svg text[fill="#2563eb"] {
+      fill: #93c5fd;
+    }
+    html[data-theme="dark"] svg [stroke="#e2e8f0"],
+    html[data-theme="dark"] svg [stroke="#f1f5f9"] {
+      stroke: #334155;
+    }
+    html[data-theme="dark"] svg [stroke="#cbd5e1"] {
+      stroke: #475569;
+    }
+    html[data-theme="dark"] svg [stroke="#d1fae5"] {
+      stroke: #1f4d3f;
+    }
+  </style>
+<!-- THEME_STYLE_END -->
+</head>
+<body>
+  <!-- 全站共用頂部導覽列 -->
+  <nav class="site-nav" aria-label="主要導覽">
+    <div class="nav-inner">
+      <a class="nav-brand" href="../index.html">
+        <span class="nav-brand-badge">指</span>
+        <span>投資教學・指數學派</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">🏠 首頁</a>
+        <a href="00_invest-basics.html">00 投資是什麼</a>
+        <a href="01_index-etf.html">01 什麼是指數ETF</a>
+        <a href="02_john-bogle.html">02 約翰・伯格</a>
+        <a href="03_voo-vs-brkb.html" class="active">03 VOO vs BRK.B</a>
+        <a href="04_etf-compare.html">04 0050 / VOO / VT</a>
+        <a href="05_asset-allocation.html">05 資產配置</a>
+        <a href="sso-vs-voo.html">⚡ SSO vs VOO</a>
+        <a href="00712-mreit.html">⚠️ 00712 陷阱</a>
+        <a href="quotes.html">💬 投資金句</a>
+        <a href="books.html">📚 推薦書單</a>
+        <a href="06_quiz.html" class="nav-quiz">⭐ 小測驗</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero 區塊 -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">📊 LESSON 03・2006–2025 完整 20 年</div>
+        <h1><span class="hl-em">VOO</span> vs <span class="hl-bl">BRK.B</span>：<br>20 年報酬與股災復原</h1>
+        <p class="hero-lead">標普 500 對決波克夏：誰賺得多、誰跌得深、誰先解套。</p>
+
+        <div class="hero-kpis">
+          <div class="hero-kpi">
+            <div class="label">20 年含息（2006–2025）</div>
+            <div class="val">BRK.B 11.33% vs VOO 10.96%</div>
+            <div class="sub">$10k → $85,603 vs $80,033</div>
+          </div>
+          <div class="hero-kpi">
+            <div class="label">15 年實盤（2011–2025）</div>
+            <div class="val">VOO 14.01% vs BRK.B 13.02%</div>
+            <div class="sub">$10k → $71,477 vs $62,733</div>
+          </div>
+          <div class="hero-kpi">
+            <div class="label">2008 海嘯雙腰斬</div>
+            <div class="val">-55.3% vs -53.9%</div>
+            <div class="sub">復原：VOO 53.8 月勝 62.2 月</div>
+          </div>
+          <div class="hero-kpi">
+            <div class="label">近三次危機復原</div>
+            <div class="val">2020 VOO・2022/25 BRK.B</div>
+            <div class="sub">科技 V 轉看大盤，震盪看波克夏</div>
+          </div>
+        </div>
+
+        <div class="hero-anchors">
+          <a class="hero-btn primary" href="#growth-section">📈 成長曲線</a>
+          <a class="hero-btn secondary" href="#crash-section">🌊 股災復原</a>
+          <a class="hero-btn secondary" href="#structure-section">⚙️ 本質差異</a>
+        </div>
+      </div>
+
+      <!-- Hero SVG：兩大投資引擎速覽 -->
+      <div class="hero-visual" aria-label="VOO 與 BRK.B 核心機制對決圖解">
+        <svg viewBox="0 0 560 368" xmlns="http://www.w3.org/2000/svg" role="img">
+          <rect x="0" y="0" width="560" height="368" rx="14" fill="#0b1220"/>
+          <text x="24" y="36" fill="#f8fafc" font-size="18" font-weight="800">500 強指數 vs 波克夏帝國</text>
+
+          <!-- 左卡 VOO -->
+          <rect x="20" y="56" width="244" height="222" rx="12" fill="#0f2523" stroke="#10b981" stroke-width="1.6"/>
+          <rect x="36" y="72" width="106" height="28" rx="14" fill="#10b981"/>
+          <text x="89" y="91" fill="#052e16" font-size="14" font-weight="900" text-anchor="middle">VOO (ETF)</text>
+          <text x="36" y="128" fill="#f8fafc" font-size="16" font-weight="800">美國 S&amp;P 500</text>
+          <text x="36" y="158" fill="#a7f3d0" font-size="14.5">● 內扣 0.03% / 年</text>
+          <text x="36" y="186" fill="#cbd5e1" font-size="14.5">● 自動汰弱留強</text>
+          <text x="36" y="214" fill="#cbd5e1" font-size="14.5">● 季配息 ~1.1%–1.2%</text>
+          <text x="36" y="242" fill="#cbd5e1" font-size="14.5">● 零單一接班風險</text>
+          <text x="142" y="268" fill="#6ee7b7" font-size="13.5" font-weight="700" text-anchor="middle">2010/09/07 上市</text>
+
+          <!-- VS 徽章 -->
+          <circle cx="280" cy="167" r="22" fill="#f59e0b" stroke="#0b1220" stroke-width="4"/>
+          <text x="280" y="173" fill="#0f172a" font-size="14" font-weight="900" text-anchor="middle">VS</text>
+
+          <!-- 右卡 BRK.B -->
+          <rect x="296" y="56" width="244" height="222" rx="12" fill="#111f38" stroke="#3b82f6" stroke-width="1.6"/>
+          <rect x="312" y="72" width="122" height="28" rx="14" fill="#3b82f6"/>
+          <text x="373" y="91" fill="#ffffff" font-size="14" font-weight="900" text-anchor="middle">BRK.B (個股)</text>
+          <text x="312" y="128" fill="#f8fafc" font-size="16" font-weight="800">波克夏・海瑟威</text>
+          <text x="312" y="158" fill="#93c5fd" font-size="14.5">● 內扣 0%（控股）</text>
+          <text x="312" y="186" fill="#cbd5e1" font-size="14.5">● 保險＋實業現金流</text>
+          <text x="312" y="214" fill="#cbd5e1" font-size="14.5">● 不配息免 30% 稅</text>
+          <text x="312" y="242" fill="#fde68a" font-size="14.5">● 2026 後巴菲特時代</text>
+          <text x="418" y="268" fill="#93c5fd" font-size="13.5" font-weight="700" text-anchor="middle">現金短債 ~3,774 億</text>
+
+          <!-- 底部重點條 -->
+          <rect x="20" y="296" width="520" height="54" rx="10" fill="#132238" stroke="#334155"/>
+          <text x="280" y="329" fill="#fde68a" font-size="14.5" font-weight="800" text-anchor="middle">💡 復原勝負：2008／2020 VOO 快 ｜ 2022／2025 BRK.B 快</text>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Section 1: 比較口徑與公平原則（精簡短條列） -->
+    <section class="section" id="methodology">
+      <div class="section-head">
+        <span class="section-tag tag-amber">STEP 1・比較鐵則</span>
+        <h2>公平比較必看 2 真相</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="callout-card amber">
+          <h3>📅 鐵則 1：VOO 銜接口徑</h3>
+          <ul class="bullet-list">
+            <li><strong>2010/09/07 上市</strong>，純實盤 15 年（2011–2025）。</li>
+            <li>2006–2010 以 <strong>S&amp;P 500 含息</strong>銜接，下圖可一鍵切換 20 / 15 年。</li>
+          </ul>
+        </div>
+
+        <div class="callout-card emerald">
+          <h3>💰 鐵則 2：必比含息總報酬</h3>
+          <ul class="bullet-list">
+            <li>BRK.B <strong>不配息（0% 稅）</strong>；VOO 季配 <strong>~1.1%–1.2%</strong>（扣 30% 美稅，年拖累 ~0.35%）。</li>
+            <li>只看股價會漏算 VOO 20 年逾 <strong>30%</strong> 股息複利！</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 圖表 1 - 20 年含息資產成長雙曲線互動圖 -->
+    <section class="section" id="growth-section">
+      <div class="section-head">
+        <span class="section-tag tag-emerald">CHART 01・成長曲線</span>
+        <h2>20 年完整 vs 15 年實盤：誰滾更多？</h2>
+      </div>
+
+      <div class="card">
+        <div class="controls-bar">
+          <div class="btn-group" role="group" aria-label="回測期間切換">
+            <button type="button" class="ctrl-btn active" data-range="20y">20 年（2006–2025）</button>
+            <button type="button" class="ctrl-btn" data-range="15y">15 年實盤（2011–2025）</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <div class="btn-group" role="group" aria-label="座標切換">
+              <button type="button" class="ctrl-btn active" data-scale="linear">線性</button>
+              <button type="button" class="ctrl-btn" data-scale="log">對數</button>
+            </div>
+            <div class="btn-group" role="group" aria-label="幣別本金切換">
+              <button type="button" class="ctrl-btn active" data-currency="usd">$10,000</button>
+              <button type="button" class="ctrl-btn" data-currency="twd">NT$100 萬</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-strip" id="growth-kpis"></div>
+
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-line" style="background:#10b981;"></span>VOO 含息（前段標普銜接）</span>
+          <span class="legend-item"><span class="legend-line" style="background:#2563eb;"></span>BRK.B（不配息）</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(239,68,68,0.18); border:1px solid rgba(239,68,68,0.45);"></span>股災年</span>
+        </div>
+
+        <div class="chart-wrap">
+          <svg id="growth-svg" viewBox="0 0 980 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VOO 與 BRK.B 含息資產成長互動折線圖"></svg>
+        </div>
+
+        <div class="inspect-bar" id="growth-inspect">
+          <span class="yr">點選年份看淨值</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 核心重點 - 歷次重大股災「最大跌幅 & 何時復原」 -->
+    <section class="section" id="crash-section">
+      <div class="section-head">
+        <span class="section-tag tag-coral">CHART 02 &amp; 03・股災與復原</span>
+        <h2>套牢後要熬幾個月才能「浮出水面」？</h2>
+      </div>
+
+      <!-- 圖表 2：股災回撤水下圖 -->
+      <div class="card">
+        <div class="controls-bar">
+          <div>
+            <strong style="font-size:1.08rem; color:var(--navy);">🌊 股災水下圖（2006–2025）</strong>
+          </div>
+          <div class="btn-group" role="group" aria-label="股災事件篩選">
+            <button type="button" class="ctrl-btn crash-btn active" data-crash="2008">2008 海嘯</button>
+            <button type="button" class="ctrl-btn crash-btn" data-crash="2020">2020 疫情</button>
+            <button type="button" class="ctrl-btn crash-btn" data-crash="2022">2022 升息</button>
+            <button type="button" class="ctrl-btn crash-btn" data-crash="2025">2025 關稅</button>
+          </div>
+        </div>
+
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-line" style="background:#10b981;"></span>VOO 含息</span>
+          <span class="legend-item"><span class="legend-line" style="background:#2563eb;"></span>BRK.B</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(245,158,11,0.22); border:1px solid #f59e0b;"></span>選取事件</span>
+        </div>
+
+        <div class="chart-wrap">
+          <svg id="underwater-svg" viewBox="0 0 980 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VOO 與 BRK.B 歷次股災回撤水下圖"></svg>
+        </div>
+
+        <div class="crash-detail-panel" id="crash-detail-panel"></div>
+      </div>
+
+      <!-- 圖表 3：股災復原耗時橫向甘特圖 -->
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px; margin-bottom:14px;">
+          <div>
+            <strong style="font-size:1.08rem; color:var(--navy);">⏱️ 跌破前高 → 重返前高：水下月數</strong>
+          </div>
+          <div class="chart-legend" style="margin-bottom:0;">
+            <span class="legend-item"><span class="legend-swatch" style="background:#ef4444;"></span>下跌</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>VOO 復原</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#3b82f6;"></span>BRK.B 復原</span>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <svg id="gantt-svg" viewBox="0 0 980 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VOO 與 BRK.B 股災下跌與復原月數甘特圖"></svg>
+        </div>
+
+        <!-- 股災完整對照總表 -->
+        <details style="margin-top:16px;">
+          <summary style="cursor:pointer; font-weight:800; font-size:0.96rem; color:var(--navy); padding:6px 0;">📋 展開四大股災精確日期表（2025 BRK.B 採 4 月盤中波段；5 月交棒公告後再回檔 ~15%）</summary>
+          <div class="table-wrap" style="margin-top:10px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>事件</th>
+                  <th>標的</th>
+                  <th>高點</th>
+                  <th>谷底</th>
+                  <th class="num">最大跌幅</th>
+                  <th>重返前高</th>
+                  <th class="num">下跌</th>
+                  <th class="num">反彈</th>
+                  <th class="num">總耗時</th>
+                </tr>
+              </thead>
+              <tbody id="crash-table-body"></tbody>
+            </table>
+          </div>
+        </details>
+
+        <div class="mini-note" style="background:#ecfdf5; border-color:#6ee7b7;">
+          <strong>🔎 股息威力：</strong>2008 後標普不含息等逾 65 月才回前高，<strong>含息僅 53.8 月</strong>，反比 BRK.B 快 <strong>8.4 月</strong>！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 圖表 4 - 20 年逐年報酬雙柱狀圖 + 明細表 -->
+    <section class="section" id="annual-section">
+      <div class="section-head">
+        <span class="section-tag tag-blue">CHART 04・20 年逐年戰績</span>
+        <h2>哪年大盤狂飆？哪年波克夏撐盤？</h2>
+        <p>20 年皆 <strong>17 漲 3 跌</strong>；BRK.B 勝 11 年、VOO 勝 9 年。</p>
+      </div>
+
+      <div class="card">
+        <div class="controls-bar">
+          <div class="btn-group" role="group" aria-label="年度篩選">
+            <button type="button" class="ctrl-btn active" data-filter="all">全部 20 年</button>
+            <button type="button" class="ctrl-btn" data-filter="voo-win">VOO 勝 (9)</button>
+            <button type="button" class="ctrl-btn" data-filter="brk-win">BRK.B 勝 (11)</button>
+            <button type="button" class="ctrl-btn" data-filter="bear">空頭／震盪</button>
+          </div>
+          <div class="chart-legend" style="margin-bottom:0;">
+            <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>VOO 含息</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#2563eb;"></span>BRK.B</span>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <svg id="annual-svg" viewBox="0 0 980 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2006 至 2025 年 VOO 與 BRK.B 逐年報酬雙柱狀圖"></svg>
+        </div>
+
+        <div class="inspect-bar" id="annual-inspect">
+          <span class="yr">點選柱體看勝出幅度</span>
+        </div>
+
+        <button type="button" class="toggle-table-btn" id="toggle-annual-table">📂 展開 2006–2025 明細表</button>
+
+        <div id="annual-table-container" style="display:none; margin-top:14px;">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>年份</th>
+                  <th>口徑</th>
+                  <th class="num">VOO</th>
+                  <th class="num">BRK.B</th>
+                  <th class="num">差距</th>
+                  <th class="num">VOO 淨值</th>
+                  <th class="num">BRK 淨值</th>
+                  <th>勝</th>
+                </tr>
+              </thead>
+              <tbody id="annual-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 圖表 5 - 本質結構差異視覺圖解與深度剖析 -->
+    <section class="section" id="structure-section">
+      <div class="section-head">
+        <span class="section-tag tag-emerald">CHART 05・結構本質</span>
+        <h2>自動汰換指數 vs 波克夏資本引擎</h2>
+      </div>
+
+      <div class="card">
+        <div class="chart-wrap">
+          <svg viewBox="0 0 980 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VOO 指數引擎與 BRK.B 波克夏資本配置引擎結構圖解">
+            <rect x="0" y="0" width="980" height="396" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+
+            <!-- 左半部：VOO -->
+            <rect x="18" y="18" width="456" height="360" rx="14" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+            <rect x="18" y="18" width="456" height="50" rx="14" fill="#059669"/>
+            <rect x="18" y="48" width="456" height="20" fill="#059669"/>
+            <text x="38" y="50" fill="#ffffff" font-size="18" font-weight="800">VOO：自動汰換指數引擎</text>
+
+            <g transform="translate(36, 86)">
+              <rect x="0" y="0" width="420" height="62" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+              <text x="16" y="26" fill="#065f46" font-size="15.5" font-weight="800">① 分散美國 500 大龍頭</text>
+              <text x="16" y="49" fill="#334155" font-size="14">跨產業分散，單一公司倒閉難傷根本</text>
+
+              <line x1="210" y1="62" x2="210" y2="84" stroke="#10b981" stroke-width="2.5"/>
+              <polygon points="210,88 203,78 217,78" fill="#10b981"/>
+
+              <rect x="0" y="88" width="420" height="62" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+              <text x="16" y="114" fill="#065f46" font-size="15.5" font-weight="800">② 市值加權自動換血</text>
+              <text x="16" y="137" fill="#334155" font-size="14">免猜霸主（Apple／NVDA），贏家變重倉</text>
+
+              <line x1="210" y1="150" x2="210" y2="172" stroke="#10b981" stroke-width="2.5"/>
+              <polygon points="210,176 203,166 217,166" fill="#10b981"/>
+
+              <rect x="0" y="176" width="420" height="94" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="16" y="208" fill="#059669" font-size="14.5" font-weight="800">✔ 費率 0.03%、無接班風險、牛市強</text>
+              <text x="16" y="242" fill="#dc2626" font-size="14.5" font-weight="800">✘ 滿倉無現金、台人配息扣 30% 稅</text>
+            </g>
+
+            <!-- 右半部：BRK.B -->
+            <rect x="506" y="18" width="456" height="360" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+            <rect x="506" y="18" width="456" height="50" rx="14" fill="#2563eb"/>
+            <rect x="506" y="48" width="456" height="20" fill="#2563eb"/>
+            <text x="526" y="50" fill="#ffffff" font-size="18" font-weight="800">BRK.B：波克夏控股引擎</text>
+
+            <g transform="translate(524, 86)">
+              <rect x="0" y="0" width="420" height="62" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+              <text x="16" y="26" fill="#1e40af" font-size="15.5" font-weight="800">① 保險浮存金＋實業現金牛</text>
+              <text x="16" y="49" fill="#334155" font-size="14">GEICO、BNSF 鐵路、能源與重倉股</text>
+
+              <line x1="210" y1="62" x2="210" y2="84" stroke="#3b82f6" stroke-width="2.5"/>
+              <polygon points="210,88 203,78 217,78" fill="#3b82f6"/>
+
+              <rect x="0" y="88" width="420" height="62" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+              <text x="16" y="114" fill="#1e40af" font-size="15.5" font-weight="800">② 約 3,700–3,800 億現金短債</text>
+              <text x="16" y="137" fill="#334155" font-size="14">2026 Q3 約 3,774 億，升息震盪抗跌</text>
+
+              <line x1="210" y1="150" x2="210" y2="172" stroke="#3b82f6" stroke-width="2.5"/>
+              <polygon points="210,176 203,166 217,166" fill="#3b82f6"/>
+
+              <rect x="0" y="176" width="420" height="94" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="16" y="208" fill="#2563eb" font-size="14.5" font-weight="800">✔ 費率 0%、免 30% 股息稅、抗震佳</text>
+              <text x="16" y="242" fill="#dc2626" font-size="14.5" font-weight="800">✘ 單一企業風險、後巴菲特時代考驗</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 後巴菲特時代精簡提醒卡 -->
+      <div class="callout-card coral" style="margin-top:20px;">
+        <h3>🏛️ 後巴菲特時代：2026 正式交棒</h3>
+        <ul class="bullet-list">
+          <li><strong>2026 關鍵里程碑</strong>：1 月 Greg Abel 接任 CEO、9 月 Howard Buffett 接董事長、<strong>2026/12/01 巴菲特辭世（享壽 96 歲）</strong>。</li>
+          <li><strong>本質差異</strong>：買 BRK.B 信任單一團隊；買 VOO 信任市場自動汰換制度。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 6: 實務決策建議（短句三卡） -->
+    <section class="section" id="takeaway">
+      <div class="section-head">
+        <span class="section-tag tag-amber">TAKEAWAY・3 句結論</span>
+        <h2>一般投資人怎麼選？</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="advice-card">
+          <span class="advice-icon" style="background:var(--emerald-bg); color:var(--emerald);">①</span>
+          <h3>核心基石選 VOO</h3>
+          <p>0.03% 費率＋自動換血，不賭接班最省心。</p>
+        </div>
+        <div class="advice-card">
+          <span class="advice-icon" style="background:var(--blue-bg); color:var(--blue);">②</span>
+          <h3>BRK.B 當防禦衛星</h3>
+          <p>想降波動、省股息稅，可 <strong>VOO 為主＋BRK.B 為輔</strong>。</p>
+        </div>
+        <div class="advice-card">
+          <span class="advice-icon" style="background:var(--coral-bg); color:var(--coral);">③</span>
+          <h3>別當定存短抱</h3>
+          <p>2008 皆腰斬、套牢逾 4–5 年，須 <strong>5 年+閒錢</strong>。</p>
+        </div>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="02_john-bogle.html">← 02 約翰・伯格</a>
+        <a href="04_etf-compare.html" class="next">下一課：04 0050 / VOO / VT →</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 全站共用頁尾 -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-disclaimer">
+        ⚠️ 本站內容僅供投資理財教學參考，非買賣建議；歷史績效不代表未來報酬。
+      </div>
+      <div class="footer-sources">
+        資料來源（2006–2025 完整年度）：Vanguard、Slickcharts、StatMuse、Testfol.io、PortfoliosLab。
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 單一資料來源：2006–2010 S&P 500 含息銜接；2011–2025 VOO 含息實盤 */
+      const ANNUAL_DATA = [
+        { year: 2006, voo: 15.79, brk: 24.89, src: '標普', note: '金融強勢' },
+        { year: 2007, voo: 5.49,  brk: 29.19, src: '標普', note: 'BRK 逆漲' },
+        { year: 2008, voo: -37.00, brk: -32.14, src: '標普', crash: true, note: '金融海嘯' },
+        { year: 2009, voo: 26.46, brk: 2.24,  src: '標普', note: '大盤強彈' },
+        { year: 2010, voo: 15.06, brk: 21.90, src: '標普', note: 'VOO 上市' },
+        { year: 2011, voo: 1.89,  brk: -4.76, src: 'VOO', note: '歐債震盪' },
+        { year: 2012, voo: 15.98, brk: 17.56, src: 'VOO', note: '標普先創高' },
+        { year: 2013, voo: 32.33, brk: 32.17, src: 'VOO', note: '雙漲逾 32%' },
+        { year: 2014, voo: 13.63, brk: 26.64, src: 'VOO', note: 'BRK 獲利大勝' },
+        { year: 2015, voo: 1.35,  brk: -12.06, src: 'VOO', note: '油價跌回檔' },
+        { year: 2016, voo: 11.93, brk: 23.43, src: 'VOO', note: '建倉蘋果' },
+        { year: 2017, voo: 21.78, brk: 21.62, src: 'VOO', note: '多頭打平' },
+        { year: 2018, voo: -4.42, brk: 3.01,  src: 'VOO', note: 'BRK 逆紅' },
+        { year: 2019, voo: 31.46, brk: 10.93, src: 'VOO', note: '科技股大漲' },
+        { year: 2020, voo: 18.35, brk: 2.37,  src: 'VOO', crash: true, note: '疫情 V 轉' },
+        { year: 2021, voo: 28.66, brk: 28.95, src: 'VOO', note: '疫後雙漲' },
+        { year: 2022, voo: -18.15, brk: 3.31, src: 'VOO', crash: true, note: '升息 BRK 勝' },
+        { year: 2023, voo: 26.25, brk: 15.46, src: 'VOO', note: 'AI 帶動反超' },
+        { year: 2024, voo: 24.98, brk: 27.09, src: 'VOO', note: '囤債小勝' },
+        { year: 2025, voo: 17.84, brk: 10.89, src: 'VOO', note: '關稅與交棒' }
+      ];
+
+      /* 四大股災單一資料來源（日收盤含息口徑） */
+      const CRASH_EVENTS = [
+        {
+          id: '2008',
+          shortTitle: '2008 海嘯',
+          title: '2008 全球金融海嘯',
+          xStart: 2007.77,
+          xEnd: 2013.13,
+          winner: 'voo',
+          winnerText: 'VOO（含息）早 8.4 月復原',
+          voo: {
+            name: 'VOO（標普銜接）',
+            peak: '2007/10/09',
+            trough: '2009/03/09',
+            recovery: '2012/04/02',
+            maxDD: -55.3,
+            dropMonths: 17.0,
+            reboundMonths: 36.8,
+            totalMonths: 53.8,
+            days: 1637
+          },
+          brk: {
+            name: 'BRK.B',
+            peak: '2007/12/10',
+            trough: '2009/03/05',
+            recovery: '2013/02/15',
+            maxDD: -53.9,
+            dropMonths: 14.8,
+            reboundMonths: 47.4,
+            totalMonths: 62.2,
+            days: 1894
+          },
+          insight: '兩者皆腰斬！大盤靠 2009 強彈＋股息再投入，早 8.4 月解套。'
+        },
+        {
+          id: '2020',
+          shortTitle: '2020 疫情',
+          title: '2020 新冠疫情閃崩',
+          xStart: 2020.04,
+          xEnd: 2020.88,
+          winner: 'voo',
+          winnerText: 'VOO 早 4.0 月 V 轉',
+          voo: {
+            name: 'VOO（含息）',
+            peak: '2020/02/19',
+            trough: '2020/03/23',
+            recovery: '2020/08/18',
+            maxDD: -33.9,
+            dropMonths: 1.1,
+            reboundMonths: 4.9,
+            totalMonths: 6.0,
+            days: 181
+          },
+          brk: {
+            name: 'BRK.B',
+            peak: '2020/01/17',
+            trough: '2020/03/23',
+            recovery: '2020/11/16',
+            maxDD: -29.6,
+            dropMonths: 2.2,
+            reboundMonths: 7.8,
+            totalMonths: 10.0,
+            days: 304
+          },
+          insight: 'BRK 跌較少，但無限 QE 暴拉科技股，VOO 僅 6 月創高。'
+        },
+        {
+          id: '2022',
+          shortTitle: '2022 升息',
+          title: '2022 暴力升息熊市',
+          xStart: 2022.01,
+          xEnd: 2023.95,
+          winner: 'brk',
+          winnerText: 'BRK.B 早 7.0 月創高',
+          voo: {
+            name: 'VOO（含息）',
+            peak: '2022/01/03',
+            trough: '2022/10/12',
+            recovery: '2023/12/13',
+            maxDD: -24.5,
+            dropMonths: 9.3,
+            reboundMonths: 14.0,
+            totalMonths: 23.3,
+            days: 709
+          },
+          brk: {
+            name: 'BRK.B',
+            peak: '2022/03/28',
+            trough: '2022/10/12',
+            recovery: '2023/08/07',
+            maxDD: -26.6,
+            dropMonths: 6.5,
+            reboundMonths: 9.8,
+            totalMonths: 16.3,
+            days: 497
+          },
+          insight: '高利率美債利息護體，BRK 全年逆漲 +3.3% 且早 7 月創高。'
+        },
+        {
+          id: '2025',
+          shortTitle: '2025 關稅',
+          title: '2025 對等關稅震盪',
+          xStart: 2025.13,
+          xEnd: 2025.49,
+          winner: 'brk',
+          winnerText: 'BRK.B 4 月波段 1 月創高',
+          voo: {
+            name: 'VOO（日收盤含息）',
+            peak: '2025/02/19',
+            trough: '2025/04/08',
+            recovery: '2025/06/27',
+            maxDD: -18.7,
+            dropMonths: 1.6,
+            reboundMonths: 2.6,
+            totalMonths: 4.2,
+            days: 128
+          },
+          brk: {
+            name: 'BRK.B（4月盤中波段）',
+            peak: '2025/04/02',
+            trough: '2025/04/08',
+            recovery: '2025/05/02',
+            maxDD: -14.3,
+            dropMonths: 0.2,
+            reboundMonths: 0.8,
+            totalMonths: 1.0,
+            days: 30
+          },
+          insight: '4 月關稅 BRK 盤中僅回 -14.3% 速復原；惟 5/3 宣布交棒後再回撤 ~15%。'
+        }
+      ];
+
+      /* 水下回撤關鍵節點（2006–2025） */
+      const UW_VOO = [
+        [2006.00, 0], [2006.50, -5.8], [2006.85, 0], [2007.77, 0],
+        [2008.20, -15.6], [2008.78, -38.5], [2009.19, -55.3],
+        [2009.99, -31.8], [2010.50, -39.5], [2010.99, -21.5],
+        [2011.33, -15.2], [2011.75, -29.8], [2012.25, 0],
+        [2013.00, 0], [2014.00, 0], [2015.65, -11.9], [2016.11, -12.7], [2016.53, 0],
+        [2017.99, 0], [2018.12, -9.9], [2018.72, 0], [2018.98, -17.4], [2019.30, 0],
+        [2020.13, 0], [2020.23, -33.9], [2020.63, 0],
+        [2021.99, 0], [2022.01, 0], [2022.46, -22.9], [2022.78, -24.5],
+        [2023.58, -4.8], [2023.82, -13.1], [2023.95, 0],
+        [2024.59, -8.4], [2024.75, 0], [2025.13, 0], [2025.27, -18.7], [2025.49, 0], [2025.99, 0]
+      ];
+
+      const UW_BRK = [
+        [2006.00, 0], [2006.45, -3.5], [2006.85, 0], [2007.94, 0],
+        [2008.55, -23.4], [2008.88, -43.0], [2009.18, -53.9],
+        [2009.99, -34.2], [2010.50, -28.0], [2010.99, -20.1],
+        [2011.15, -14.8], [2011.73, -31.5], [2012.50, -16.2], [2013.13, 0],
+        [2014.95, 0], [2015.99, -13.8], [2016.06, -16.9], [2016.86, 0],
+        [2018.08, 0], [2018.48, -14.1], [2018.80, 0], [2018.98, -15.8], [2019.35, 0],
+        [2020.04, 0], [2020.23, -29.6], [2020.52, -21.5], [2020.88, 0],
+        [2021.99, 0], [2022.24, 0], [2022.46, -24.2], [2022.78, -26.6],
+        [2023.22, -16.4], [2023.60, 0],
+        [2024.42, -5.6], [2024.67, 0], [2025.25, 0], [2025.27, -14.3], [2025.33, 0], [2025.55, -15.0], [2025.75, -11.5], [2025.99, -6.5]
+      ];
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      function el(tag, attrs, text) {
+        const node = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+        }
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+      }
+
+      function fmtMoney(val, currency) {
+        if (currency === 'twd') return 'NT$' + (val / 10000).toFixed(1) + ' 萬';
+        return '$' + Math.round(val).toLocaleString('en-US');
+      }
+
+      function fmtPct(num, sign) {
+        return (sign && num > 0 ? '+' : '') + num.toFixed(2) + '%';
+      }
+
+      function computeSeries(range, currency) {
+        const startYear = range === '20y' ? 2006 : 2011;
+        const base = currency === 'twd' ? 1000000 : 10000;
+        const slice = ANNUAL_DATA.filter(function (d) { return d.year >= startYear; });
+
+        const points = [{
+          year: startYear - 1, vooVal: base, brkVal: base,
+          vooRet: null, brkRet: null, src: '起點', note: '初始投入本金'
+        }];
+
+        let v = base, b = base;
+        slice.forEach(function (d) {
+          v = v * (1 + d.voo / 100);
+          b = b * (1 + d.brk / 100);
+          points.push({
+            year: d.year, vooVal: v, brkVal: b,
+            vooRet: d.voo, brkRet: d.brk, src: d.src, crash: !!d.crash, note: d.note
+          });
+        });
+
+        const n = slice.length;
+        const vooCagr = (Math.pow(v / base, 1 / n) - 1) * 100;
+        const brkCagr = (Math.pow(b / base, 1 / n) - 1) * 100;
+
+        function calcSD(arr) {
+          const mean = arr.reduce(function (a, c) { return a + c; }, 0) / arr.length;
+          return Math.sqrt(arr.reduce(function (a, c) { return a + Math.pow(c - mean, 2); }, 0) / (arr.length - 1));
+        }
+
+        return {
+          startYear: startYear, base: base, points: points,
+          finalVoo: v, finalBrk: b,
+          vooCagr: vooCagr, brkCagr: brkCagr,
+          vooTotal: (v / base - 1) * 100, brkTotal: (b / base - 1) * 100,
+          vooSD: calcSD(slice.map(function (d) { return d.voo; })),
+          brkSD: calcSD(slice.map(function (d) { return d.brk; }))
+        };
+      }
+
+      /* ===== 圖表 1：20 年含息資產成長雙曲線 ===== */
+      const growthState = { range: '20y', scale: 'linear', currency: 'usd', activeYear: 2025 };
+
+      function renderGrowth() {
+        const data = computeSeries(growthState.range, growthState.currency);
+        const diffCagr = data.vooCagr - data.brkCagr;
+        const winnerName = data.finalVoo >= data.finalBrk ? 'VOO 勝出' : 'BRK.B 勝出';
+
+        document.getElementById('growth-kpis').innerHTML =
+          '<div class="kpi-box voo">' +
+            '<div class="k-label">VOO 期末（' + data.startYear + '–2025）</div>' +
+            '<div class="k-val">' + fmtMoney(data.finalVoo, growthState.currency) + '</div>' +
+            '<div class="k-sub">+' + data.vooTotal.toFixed(1) + '% ｜ 年化 <strong>' + data.vooCagr.toFixed(2) + '%</strong></div>' +
+          '</div>' +
+          '<div class="kpi-box brk">' +
+            '<div class="k-label">BRK.B 期末（' + data.startYear + '–2025）</div>' +
+            '<div class="k-val">' + fmtMoney(data.finalBrk, growthState.currency) + '</div>' +
+            '<div class="k-sub">+' + data.brkTotal.toFixed(1) + '% ｜ 年化 <strong>' + data.brkCagr.toFixed(2) + '%</strong></div>' +
+          '</div>' +
+          '<div class="kpi-box diff">' +
+            '<div class="k-label">區間冠軍與差距</div>' +
+            '<div class="k-val">' + winnerName + '</div>' +
+            '<div class="k-sub">差 ' + fmtMoney(Math.abs(data.finalVoo - data.finalBrk), growthState.currency) + '（年化 ' + (diffCagr >= 0 ? '+' : '') + diffCagr.toFixed(2) + '%）</div>' +
+          '</div>' +
+          '<div class="kpi-box">' +
+            '<div class="k-label">年度波動標準差</div>' +
+            '<div class="k-val">' + data.vooSD.toFixed(2) + '% vs ' + data.brkSD.toFixed(2) + '%</div>' +
+            '<div class="k-sub">VOO ' + data.vooSD.toFixed(2) + '% ｜ BRK.B 較穩</div>' +
+          '</div>';
+
+        const svg = document.getElementById('growth-svg');
+        svg.innerHTML = '';
+
+        const W = 980, H = 430;
+        const pad = { top: 32, right: 32, bottom: 54, left: 108 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const pts = data.points;
+        const minYear = pts[0].year, maxYear = pts[pts.length - 1].year;
+        let maxVal = 0, minVal = Infinity;
+        pts.forEach(function (p) {
+          maxVal = Math.max(maxVal, p.vooVal, p.brkVal);
+          minVal = Math.min(minVal, p.vooVal, p.brkVal);
+        });
+
+        const yMin = growthState.scale === 'log' ? Math.max(data.base * 0.55, minVal * 0.86) : 0;
+        const yMax = growthState.scale === 'log' ? maxVal * 1.16 : maxVal * 1.1;
+
+        function xScale(yr) { return pad.left + ((yr - minYear) / (maxYear - minYear)) * plotW; }
+        function yScale(val) {
+          if (growthState.scale === 'log') {
+            return pad.top + (1 - (Math.log10(val) - Math.log10(yMin)) / (Math.log10(yMax) - Math.log10(yMin))) * plotH;
+          }
+          return pad.top + (1 - (val - yMin) / (yMax - yMin)) * plotH;
+        }
+
+        svg.appendChild(el('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#f8fafc', rx: 6 }));
+
+        // 股災陰影帶
+        [2008, 2020, 2022].forEach(function (cy) {
+          if (cy > minYear && cy <= maxYear) {
+            const x1 = xScale(cy - 0.42), x2 = xScale(cy + 0.42);
+            svg.appendChild(el('rect', { x: x1, y: pad.top, width: Math.max(10, x2 - x1), height: plotH, fill: '#ef4444', 'fill-opacity': 0.1 }));
+            svg.appendChild(el('text', {
+              x: (x1 + x2) / 2, y: pad.top + 18,
+              fill: '#dc2626', 'font-size': 13.5, 'font-weight': 800, 'text-anchor': 'middle'
+            }, cy + '股災'));
+          }
+        });
+
+        // Y 軸格線
+        let ticks = growthState.scale === 'log'
+          ? (growthState.currency === 'twd' ? [1000000, 2000000, 4000000, 8000000] : [10000, 20000, 40000, 80000])
+          : (growthState.currency === 'twd' ? [0, 2000000, 4000000, 6000000, 8000000] : [0, 20000, 40000, 60000, 80000]);
+
+        ticks.forEach(function (tv) {
+          if (tv < yMin || tv > yMax) return;
+          const yy = yScale(tv);
+          svg.appendChild(el('line', { x1: pad.left, y1: yy, x2: W - pad.right, y2: yy, stroke: '#e2e8f0', 'stroke-width': 1 }));
+          svg.appendChild(el('text', {
+            x: pad.left - 12, y: yy + 5, fill: '#475569', 'font-size': 13.5, 'text-anchor': 'end', 'font-weight': 700
+          }, fmtMoney(tv, growthState.currency)));
+        });
+
+        // 2010/09 VOO 上市標記線
+        if (growthState.range === '20y') {
+          const xVoo = xScale(2010.68);
+          svg.appendChild(el('line', {
+            x1: xVoo, y1: pad.top, x2: xVoo, y2: pad.top + plotH,
+            stroke: '#d97706', 'stroke-width': 2, 'stroke-dasharray': '5 4'
+          }));
+          svg.appendChild(el('rect', {
+            x: xVoo - 82, y: pad.top + plotH - 36, width: 164, height: 28, rx: 6,
+            fill: '#fffbeb', stroke: '#f59e0b', 'stroke-width': 1.2
+          }));
+          svg.appendChild(el('text', {
+            x: xVoo, y: pad.top + plotH - 17, fill: '#b45309', 'font-size': 13.5, 'font-weight': 800, 'text-anchor': 'middle'
+          }, '2010/09 VOO 上市'));
+        }
+
+        // X 軸年份
+        pts.forEach(function (p, idx) {
+          if (!(pts.length <= 16 || idx % 2 === 0 || idx === pts.length - 1)) return;
+          svg.appendChild(el('text', {
+            x: xScale(p.year), y: pad.top + plotH + 26,
+            fill: '#334155', 'font-size': 13.5, 'font-weight': 700, 'text-anchor': 'middle'
+          }, String(p.year)));
+        });
+
+        const vooPath = pts.map(function (p, i) { return (i === 0 ? 'M' : 'L') + xScale(p.year).toFixed(1) + ',' + yScale(p.vooVal).toFixed(1); }).join(' ');
+        const brkPath = pts.map(function (p, i) { return (i === 0 ? 'M' : 'L') + xScale(p.year).toFixed(1) + ',' + yScale(p.brkVal).toFixed(1); }).join(' ');
+
+        svg.appendChild(el('path', { d: brkPath, fill: 'none', stroke: '#2563eb', 'stroke-width': 3.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+        svg.appendChild(el('path', { d: vooPath, fill: 'none', stroke: '#10b981', 'stroke-width': 3.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+
+        const cursorLine = el('line', {
+          x1: xScale(2025), y1: pad.top, x2: xScale(2025), y2: pad.top + plotH,
+          stroke: '#0f172a', 'stroke-width': 1.4, 'stroke-dasharray': '3 3', opacity: 0.45
+        });
+        svg.appendChild(cursorLine);
+
+        const dotsGroup = el('g', {});
+        svg.appendChild(dotsGroup);
+
+        function updateInspect(pt) {
+          growthState.activeYear = pt.year;
+          const xx = xScale(pt.year);
+          cursorLine.setAttribute('x1', xx);
+          cursorLine.setAttribute('x2', xx);
+
+          const box = document.getElementById('growth-inspect');
+          if (pt.vooRet === null) {
+            box.innerHTML =
+              '<span class="yr">' + pt.year + ' 年底（起點）</span>' +
+              '<span class="inspect-pill pill-voo">VOO：' + fmtMoney(pt.vooVal, growthState.currency) + '</span>' +
+              '<span class="inspect-pill pill-brk">BRK.B：' + fmtMoney(pt.brkVal, growthState.currency) + '</span>';
+            return;
+          }
+          const lead = pt.vooVal >= pt.brkVal ? '累積領先：VOO' : '累積領先：BRK.B';
+          box.innerHTML =
+            '<span class="yr">' + pt.year + ' 年（' + pt.src + '）</span>' +
+            '<span class="inspect-pill pill-voo">VOO：' + fmtMoney(pt.vooVal, growthState.currency) + '（' + fmtPct(pt.vooRet, true) + '）</span>' +
+            '<span class="inspect-pill pill-brk">BRK.B：' + fmtMoney(pt.brkVal, growthState.currency) + '（' + fmtPct(pt.brkRet, true) + '）</span>' +
+            '<span class="inspect-pill pill-win">' + lead + '</span>' +
+            '<div style="width:100%; color:#cbd5e1; font-size:0.94rem;">📝 ' + pt.note + '</div>';
+        }
+
+        pts.forEach(function (p) {
+          const xx = xScale(p.year);
+          dotsGroup.appendChild(el('circle', { cx: xx, cy: yScale(p.brkVal), r: 4.6, fill: '#2563eb', stroke: '#ffffff', 'stroke-width': 1.6 }));
+          dotsGroup.appendChild(el('circle', { cx: xx, cy: yScale(p.vooVal), r: 4.8, fill: '#10b981', stroke: '#ffffff', 'stroke-width': 1.6 }));
+
+          const hit = el('rect', {
+            x: xx - (plotW / pts.length) / 2, y: pad.top,
+            width: plotW / pts.length, height: plotH, fill: 'transparent', style: 'cursor:pointer;'
+          });
+          hit.addEventListener('mouseenter', function () { updateInspect(p); });
+          hit.addEventListener('click', function () { updateInspect(p); });
+          dotsGroup.appendChild(hit);
+        });
+
+        const initPt = pts.find(function (p) { return p.year === growthState.activeYear; }) || pts[pts.length - 1];
+        updateInspect(initPt);
+      }
+
+      /* ===== 圖表 2：股災回撤水下圖 + 詳情卡 ===== */
+      let activeCrashId = '2008';
+
+      function renderUnderwater() {
+        const svg = document.getElementById('underwater-svg');
+        svg.innerHTML = '';
+
+        const W = 980, H = 390;
+        const pad = { top: 30, right: 32, bottom: 52, left: 74 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const minX = 2006, maxX = 2026, minY = -60, maxY = 0;
+        function xScale(x) { return pad.left + ((x - minX) / (maxX - minX)) * plotW; }
+        function yScale(y) { return pad.top + ((maxY - y) / (maxY - minY)) * plotH; }
+
+        svg.appendChild(el('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#f8fafc', rx: 6 }));
+
+        [0, -10, -20, -30, -40, -50, -60].forEach(function (tick) {
+          const yy = yScale(tick);
+          svg.appendChild(el('line', {
+            x1: pad.left, y1: yy, x2: W - pad.right, y2: yy,
+            stroke: tick === 0 ? '#0f172a' : '#e2e8f0', 'stroke-width': tick === 0 ? 2.2 : 1
+          }));
+          svg.appendChild(el('text', {
+            x: pad.left - 12, y: yy + 5,
+            fill: tick === 0 ? '#0f172a' : '#475569',
+            'font-size': 13.5, 'font-weight': tick === 0 ? 800 : 700, 'text-anchor': 'end'
+          }, tick + '%'));
+        });
+
+        // 股災高亮相對區間（標籤位置微調確保零重疊）
+        const labelOffsets = { '2008': 0, '2020': -14, '2022': 0, '2025': -18 };
+        CRASH_EVENTS.forEach(function (ev) {
+          const isSel = ev.id === activeCrashId;
+          const x1 = xScale(ev.xStart), x2 = xScale(ev.xEnd);
+          const bandW = Math.max(16, x2 - x1);
+
+          const band = el('rect', {
+            x: x1, y: pad.top, width: bandW, height: plotH,
+            fill: isSel ? '#f59e0b' : '#ef4444',
+            'fill-opacity': isSel ? 0.2 : 0.06,
+            stroke: isSel ? '#f59e0b' : 'none',
+            'stroke-width': isSel ? 1.8 : 0,
+            style: 'cursor:pointer;'
+          });
+          band.addEventListener('click', function () { selectCrash(ev.id); });
+          svg.appendChild(band);
+
+          const rawX = x1 + bandW / 2 + (labelOffsets[ev.id] || 0);
+          const labelX = Math.min(W - pad.right - 38, Math.max(pad.left + 44, rawX));
+          const lbl = el('text', {
+            x: labelX, y: pad.top + plotH - 12,
+            fill: isSel ? '#b45309' : '#64748b',
+            'font-size': 13.5, 'font-weight': 800, 'text-anchor': 'middle',
+            style: 'cursor:pointer;'
+          }, ev.shortTitle);
+          lbl.addEventListener('click', function () { selectCrash(ev.id); });
+          svg.appendChild(lbl);
+        });
+
+        function makeArea(arr) {
+          let d = 'M' + xScale(arr[0][0]).toFixed(1) + ',' + yScale(0).toFixed(1);
+          arr.forEach(function (p) { d += ' L' + xScale(p[0]).toFixed(1) + ',' + yScale(p[1]).toFixed(1); });
+          return d + ' L' + xScale(arr[arr.length - 1][0]).toFixed(1) + ',' + yScale(0).toFixed(1) + ' Z';
+        }
+        function makeLine(arr) {
+          return arr.map(function (p, i) { return (i === 0 ? 'M' : 'L') + xScale(p[0]).toFixed(1) + ',' + yScale(p[1]).toFixed(1); }).join(' ');
+        }
+
+        svg.appendChild(el('path', { d: makeArea(UW_VOO), fill: '#10b981', 'fill-opacity': 0.14 }));
+        svg.appendChild(el('path', { d: makeArea(UW_BRK), fill: '#2563eb', 'fill-opacity': 0.10 }));
+        svg.appendChild(el('path', { d: makeLine(UW_BRK), fill: 'none', stroke: '#2563eb', 'stroke-width': 2.8, 'stroke-linejoin': 'round' }));
+        svg.appendChild(el('path', { d: makeLine(UW_VOO), fill: 'none', stroke: '#10b981', 'stroke-width': 3.1, 'stroke-linejoin': 'round' }));
+
+        const selEv = CRASH_EVENTS.find(function (e) { return e.id === activeCrashId; });
+        const troughCoords = {
+          '2008': { voo: [2009.19, -55.3], brk: [2009.18, -53.9] },
+          '2020': { voo: [2020.23, -33.9], brk: [2020.23, -29.6] },
+          '2022': { voo: [2022.78, -24.5], brk: [2022.78, -26.6] },
+          '2025': { voo: [2025.27, -18.7], brk: [2025.27, -14.3] }
+        };
+        const tc = troughCoords[activeCrashId];
+        if (tc && selEv) {
+          const xv = xScale(tc.voo[0]), yv = yScale(tc.voo[1]);
+          const xb = xScale(tc.brk[0]), yb = yScale(tc.brk[1]);
+
+          svg.appendChild(el('circle', { cx: xv, cy: yv, r: 6.5, fill: '#10b981', stroke: '#ffffff', 'stroke-width': 2.2 }));
+          svg.appendChild(el('circle', { cx: xb, cy: yb, r: 6.5, fill: '#2563eb', stroke: '#ffffff', 'stroke-width': 2.2 }));
+
+          const isRightEdge = activeCrashId === '2025';
+          const dx = isRightEdge ? -14 : 14;
+          const anchor = isRightEdge ? 'end' : 'start';
+          const vooLower = tc.voo[1] <= tc.brk[1];
+
+          svg.appendChild(el('text', {
+            x: xv + dx, y: yv + (vooLower ? 17 : -10),
+            fill: '#059669', 'font-size': 14, 'font-weight': 900, 'text-anchor': anchor
+          }, 'VOO ' + selEv.voo.maxDD.toFixed(1) + '%'));
+          svg.appendChild(el('text', {
+            x: xb + dx, y: yb + (vooLower ? -10 : 17),
+            fill: '#1d4ed8', 'font-size': 14, 'font-weight': 900, 'text-anchor': anchor
+          }, 'BRK.B ' + selEv.brk.maxDD.toFixed(1) + '%'));
+        }
+
+        for (let y = 2006; y <= 2026; y += 2) {
+          svg.appendChild(el('text', {
+            x: xScale(y), y: pad.top + plotH + 26,
+            fill: '#334155', 'font-size': 13.5, 'font-weight': 700, 'text-anchor': 'middle'
+          }, String(y)));
+        }
+
+        document.getElementById('crash-detail-panel').innerHTML =
+          '<div class="crash-detail-head">' +
+            '<h3>📌 ' + selEv.title + '</h3>' +
+            '<span class="winner-badge ' + selEv.winner + '">🏆 ' + selEv.winnerText + '</span>' +
+          '</div>' +
+          '<div class="crash-compare-cols">' +
+            '<div class="crash-asset-box voo">' +
+              '<div class="crash-asset-title"><span>🟢 ' + selEv.voo.name + '</span><span class="crash-dd-num">' + selEv.voo.maxDD.toFixed(1) + '%</span></div>' +
+              '<div class="crash-metrics-list">' +
+                '<div>高點：<strong>' + selEv.voo.peak + '</strong></div>' +
+                '<div>谷底：<strong>' + selEv.voo.trough + '</strong></div>' +
+                '<div>創高：<strong>' + selEv.voo.recovery + '</strong></div>' +
+                '<div>總耗時：<strong>' + selEv.voo.totalMonths.toFixed(1) + ' 個月</strong></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="crash-asset-box brk">' +
+              '<div class="crash-asset-title"><span>🔵 ' + selEv.brk.name + '</span><span class="crash-dd-num">' + selEv.brk.maxDD.toFixed(1) + '%</span></div>' +
+              '<div class="crash-metrics-list">' +
+                '<div>高點：<strong>' + selEv.brk.peak + '</strong></div>' +
+                '<div>谷底：<strong>' + selEv.brk.trough + '</strong></div>' +
+                '<div>創高：<strong>' + selEv.brk.recovery + '</strong></div>' +
+                '<div>總耗時：<strong>' + selEv.brk.totalMonths.toFixed(1) + ' 個月</strong></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="crash-insight"><strong>💡 一句話關鍵：</strong>' + selEv.insight + '</div>';
+      }
+
+      function selectCrash(id) {
+        activeCrashId = id;
+        document.querySelectorAll('.crash-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-crash') === id);
+        });
+        renderUnderwater();
+        renderGantt();
+      }
+
+      /* ===== 圖表 3：股災復原耗時橫向甘特對比圖 ===== */
+      function renderGantt() {
+        const svg = document.getElementById('gantt-svg');
+        svg.innerHTML = '';
+
+        const W = 980, H = 440;
+        const pad = { top: 24, right: 215, bottom: 48, left: 190 };
+        const plotW = W - pad.left - pad.right;
+        const maxMonths = 66;
+        function xScale(m) { return pad.left + (m / maxMonths) * plotW; }
+
+        [0, 12, 24, 36, 48, 60].forEach(function (m) {
+          const xx = xScale(m);
+          svg.appendChild(el('line', {
+            x1: xx, y1: pad.top, x2: xx, y2: H - pad.bottom,
+            stroke: m === 0 ? '#334155' : '#e2e8f0',
+            'stroke-width': m === 0 ? 2 : 1,
+            'stroke-dasharray': m === 0 ? 'none' : '4 4'
+          }));
+          svg.appendChild(el('text', {
+            x: xx, y: H - pad.bottom + 24,
+            fill: '#475569', 'font-size': 13.5, 'font-weight': 700, 'text-anchor': 'middle'
+          }, m === 0 ? '0 月' : (m / 12) + ' 年'));
+        });
+
+        const groupH = 92;
+        CRASH_EVENTS.forEach(function (ev, idx) {
+          const baseY = pad.top + 6 + idx * groupH;
+          const isSel = ev.id === activeCrashId;
+
+          const bg = el('rect', {
+            x: 8, y: baseY - 4, width: W - 16, height: groupH - 10, rx: 11,
+            fill: isSel ? '#fffbeb' : '#f8fafc',
+            stroke: isSel ? '#f59e0b' : '#e2e8f0',
+            'stroke-width': isSel ? 1.8 : 1,
+            style: 'cursor:pointer;'
+          });
+          bg.addEventListener('click', function () { selectCrash(ev.id); });
+          svg.appendChild(bg);
+
+          svg.appendChild(el('text', {
+            x: 22, y: baseY + 30, fill: '#0f172a', 'font-size': 15, 'font-weight': 800
+          }, ev.shortTitle));
+          svg.appendChild(el('text', {
+            x: 22, y: baseY + 54, fill: ev.winner === 'voo' ? '#059669' : '#2563eb',
+            'font-size': 13.5, 'font-weight': 800
+          }, ev.winner === 'voo' ? 'VOO 較快' : 'BRK.B 較快'));
+
+          const rows = [
+            { label: 'VOO', data: ev.voo, color: '#10b981', y: baseY + 8 },
+            { label: 'BRK.B', data: ev.brk, color: '#3b82f6', y: baseY + 42 }
+          ];
+
+          rows.forEach(function (r) {
+            svg.appendChild(el('text', {
+              x: pad.left - 12, y: r.y + 18,
+              fill: '#334155', 'font-size': 13.5, 'font-weight': 800, 'text-anchor': 'end'
+            }, r.label));
+
+            const dropW = Math.max(5, xScale(r.data.dropMonths) - pad.left);
+            const recW = Math.max(5, xScale(r.data.totalMonths) - xScale(r.data.dropMonths));
+
+            svg.appendChild(el('rect', { x: pad.left, y: r.y, width: dropW, height: 25, rx: 4, fill: '#ef4444' }));
+            svg.appendChild(el('rect', { x: pad.left + dropW, y: r.y, width: recW, height: 25, rx: 4, fill: r.color }));
+
+            if (dropW > 64) {
+              svg.appendChild(el('text', {
+                x: pad.left + dropW / 2, y: r.y + 17,
+                fill: '#ffffff', 'font-size': 13.5, 'font-weight': 800, 'text-anchor': 'middle'
+              }, '跌 ' + r.data.dropMonths.toFixed(1) + 'm'));
+            }
+            if (recW > 88) {
+              svg.appendChild(el('text', {
+                x: pad.left + dropW + recW / 2, y: r.y + 17,
+                fill: '#ffffff', 'font-size': 13.5, 'font-weight': 800, 'text-anchor': 'middle'
+              }, '復原 ' + r.data.reboundMonths.toFixed(1) + 'm'));
+            }
+
+            svg.appendChild(el('text', {
+              x: pad.left + dropW + recW + 10, y: r.y + 18,
+              fill: '#0f172a', 'font-size': 13.5, 'font-weight': 900
+            }, '共 ' + r.data.totalMonths.toFixed(1) + ' 月（' + r.data.maxDD.toFixed(1) + '%）'));
+          });
+        });
+      }
+
+      /* ===== 股災總表 ===== */
+      function renderCrashTable() {
+        const tbody = document.getElementById('crash-table-body');
+        tbody.innerHTML = '';
+        CRASH_EVENTS.forEach(function (ev) {
+          [{ tag: 'voo', d: ev.voo }, { tag: 'brk', d: ev.brk }].forEach(function (item, i) {
+            const tr = document.createElement('tr');
+            tr.innerHTML =
+              (i === 0 ? '<td rowspan="2" style="font-weight:800; color:var(--navy); background:#f8fafc;">' + ev.shortTitle + '</td>' : '') +
+              '<td><span class="pill-mini ' + item.tag + '">' + item.d.name + '</span></td>' +
+              '<td>' + item.d.peak + '</td>' +
+              '<td>' + item.d.trough + '</td>' +
+              '<td class="num neg">' + item.d.maxDD.toFixed(1) + '%</td>' +
+              '<td><strong>' + item.d.recovery + '</strong></td>' +
+              '<td class="num">' + item.d.dropMonths.toFixed(1) + ' 月</td>' +
+              '<td class="num">' + item.d.reboundMonths.toFixed(1) + ' 月</td>' +
+              '<td class="num"><strong>' + item.d.totalMonths.toFixed(1) + ' 個月</strong></td>';
+            tbody.appendChild(tr);
+          });
+        });
+      }
+
+      /* ===== 圖表 4：20 年逐年報酬雙柱狀圖 ===== */
+      let annualFilter = 'all';
+
+      function renderAnnualChart() {
+        const svg = document.getElementById('annual-svg');
+        svg.innerHTML = '';
+
+        const W = 980, H = 380;
+        const pad = { top: 28, right: 24, bottom: 48, left: 68 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const minY = -42, maxY = 38;
+        function yScale(v) { return pad.top + ((maxY - v) / (maxY - minY)) * plotH; }
+
+        svg.appendChild(el('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#f8fafc', rx: 6 }));
+
+        [-40, -30, -20, -10, 0, 10, 20, 30].forEach(function (t) {
+          const yy = yScale(t);
+          svg.appendChild(el('line', {
+            x1: pad.left, y1: yy, x2: W - pad.right, y2: yy,
+            stroke: t === 0 ? '#0f172a' : '#e2e8f0', 'stroke-width': t === 0 ? 2 : 1
+          }));
+          svg.appendChild(el('text', {
+            x: pad.left - 10, y: yy + 5,
+            fill: t === 0 ? '#0f172a' : '#475569',
+            'font-size': 13.5, 'font-weight': 700, 'text-anchor': 'end'
+          }, (t > 0 ? '+' : '') + t + '%'));
+        });
+
+        const zeroY = yScale(0);
+        const slotW = plotW / ANNUAL_DATA.length;
+        const barW = Math.max(10, slotW * 0.35);
+
+        function updateAnnualInspect(d) {
+          const diff = d.voo - d.brk;
+          const winStr = diff >= 0 ? 'VOO 勝 +' + diff.toFixed(2) + '%' : 'BRK.B 勝 +' + Math.abs(diff).toFixed(2) + '%';
+          document.getElementById('annual-inspect').innerHTML =
+            '<span class="yr">' + d.year + ' 年</span>' +
+            '<span class="inspect-pill pill-voo">VOO：' + fmtPct(d.voo, true) + '</span>' +
+            '<span class="inspect-pill pill-brk">BRK.B：' + fmtPct(d.brk, true) + '</span>' +
+            '<span class="inspect-pill pill-win">' + winStr + '</span>' +
+            '<div style="width:100%; color:#cbd5e1; font-size:0.94rem;">📝 ' + d.note + '</div>';
+        }
+
+        ANNUAL_DATA.forEach(function (d, idx) {
+          const cx = pad.left + idx * slotW + slotW / 2;
+          let match = true;
+          if (annualFilter === 'voo-win') match = d.voo > d.brk;
+          if (annualFilter === 'brk-win') match = d.brk > d.voo;
+          if (annualFilter === 'bear') match = d.voo < 0 || d.brk < 0 || d.year === 2020;
+          const opacity = match ? 1 : 0.18;
+
+          const yV = yScale(d.voo);
+          svg.appendChild(el('rect', {
+            x: cx - barW - 1.5, y: d.voo >= 0 ? yV : zeroY,
+            width: barW, height: Math.max(2, Math.abs(yV - zeroY)),
+            rx: 3, fill: '#10b981', opacity: opacity
+          }));
+
+          const yB = yScale(d.brk);
+          svg.appendChild(el('rect', {
+            x: cx + 1.5, y: d.brk >= 0 ? yB : zeroY,
+            width: barW, height: Math.max(2, Math.abs(yB - zeroY)),
+            rx: 3, fill: '#2563eb', opacity: opacity
+          }));
+
+          svg.appendChild(el('text', {
+            x: cx, y: pad.top + plotH + 24,
+            fill: match ? '#334155' : '#94a3b8',
+            'font-size': 13.5, 'font-weight': 700, 'text-anchor': 'middle'
+          }, "'" + String(d.year).slice(2)));
+
+          const hit = el('rect', {
+            x: pad.left + idx * slotW, y: pad.top,
+            width: slotW, height: plotH, fill: 'transparent', style: 'cursor:pointer;'
+          });
+          hit.addEventListener('mouseenter', function () { updateAnnualInspect(d); });
+          hit.addEventListener('click', function () { updateAnnualInspect(d); });
+          svg.appendChild(hit);
+        });
+
+        updateAnnualInspect(ANNUAL_DATA[16]);
+      }
+
+      function renderAnnualTable() {
+        const series = computeSeries('20y', 'usd');
+        const tbody = document.getElementById('annual-table-body');
+        tbody.innerHTML = '';
+
+        series.points.slice(1).forEach(function (p) {
+          const diff = p.vooRet - p.brkRet;
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td><strong>' + p.year + '</strong>' + (p.crash ? ' <span class="pill-mini warn">股災</span>' : '') + '</td>' +
+            '<td style="color:var(--muted);">' + p.src + '</td>' +
+            '<td class="num ' + (p.vooRet >= 0 ? 'pos' : 'neg') + '">' + fmtPct(p.vooRet, true) + '</td>' +
+            '<td class="num ' + (p.brkRet >= 0 ? 'pos' : 'neg') + '">' + fmtPct(p.brkRet, true) + '</td>' +
+            '<td class="num" style="font-weight:700; color:' + (diff >= 0 ? '#059669' : '#2563eb') + ';">' + fmtPct(diff, true) + '</td>' +
+            '<td class="num">' + fmtMoney(p.vooVal, 'usd') + '</td>' +
+            '<td class="num">' + fmtMoney(p.brkVal, 'usd') + '</td>' +
+            '<td>' + (diff >= 0 ? '<span class="pill-mini voo">VOO</span>' : '<span class="pill-mini brk">BRK.B</span>') + '</td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      /* ===== 事件綁定與初始化 ===== */
+      document.querySelectorAll('[data-range]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          growthState.range = btn.getAttribute('data-range');
+          document.querySelectorAll('[data-range]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          renderGrowth();
+        });
+      });
+
+      document.querySelectorAll('[data-scale]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          growthState.scale = btn.getAttribute('data-scale');
+          document.querySelectorAll('[data-scale]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          renderGrowth();
+        });
+      });
+
+      document.querySelectorAll('[data-currency]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          growthState.currency = btn.getAttribute('data-currency');
+          document.querySelectorAll('[data-currency]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          renderGrowth();
+        });
+      });
+
+      document.querySelectorAll('.crash-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { selectCrash(btn.getAttribute('data-crash')); });
+      });
+
+      document.querySelectorAll('[data-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          annualFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('[data-filter]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          renderAnnualChart();
+        });
+      });
+
+      const toggleBtn = document.getElementById('toggle-annual-table');
+      const tableBox = document.getElementById('annual-table-container');
+      toggleBtn.addEventListener('click', function () {
+        const isOpen = tableBox.style.display !== 'none';
+        tableBox.style.display = isOpen ? 'none' : 'block';
+        toggleBtn.textContent = isOpen
+          ? '📂 展開 2006–2025 明細表'
+          : '📁 收合 2006–2025 明細表';
+      });
+
+      renderGrowth();
+      renderUnderwater();
+      renderGantt();
+      renderCrashTable();
+      renderAnnualChart();
+      renderAnnualTable();
+    })();
+  </script>
+<!-- WF_WIDESCREEN_SCRIPT_START -->
+  <script id="wf-widescreen-js">
+    (function () {
+      'use strict';
+      if (document.getElementById('wf-sidebar')) return;
+
+      var LS_FONT = 'agy_wf_large_font';
+      var LS_SIDEBAR = 'agy_wf_sidebar_collapsed';
+
+      // 預設關閉投影大字模式（除非使用者明確開啟過）
+      var savedFont = null;
+      try { savedFont = localStorage.getItem(LS_FONT); } catch (e) {}
+      var isLarge = (savedFont === '1');
+      document.documentElement.classList.toggle('wf-large-font', isLarge);
+
+      var savedCollapsed = false;
+      try { savedCollapsed = (localStorage.getItem(LS_SIDEBAR) === '1'); } catch (e) {}
+
+      document.body.classList.add('wf-wide-ready');
+      if (savedCollapsed && window.innerWidth > 1024) {
+        document.body.classList.add('wf-collapsed');
+      }
+
+      // 擷取既有導覽列連結（單一事實來源）
+      var navBrand = document.querySelector('.site-nav .nav-brand');
+      var homeHref = navBrand ? navBrand.getAttribute('href') : 'index.html';
+      var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.site-nav .nav-links a'));
+
+      // 收集本課章節
+      var tocItems = [];
+      var heroEl = document.querySelector('header.hero') || document.querySelector('header');
+      if (heroEl) {
+        if (!heroEl.id) heroEl.id = 'wf-top-hero';
+        var heroH1 = heroEl.querySelector('h1');
+        var heroTxt = heroH1 ? heroH1.textContent.replace(/\s+/g, ' ').trim() : '導論總覽';
+        if (heroTxt.length > 12) heroTxt = heroTxt.slice(0, 12) + '…';
+        tocItems.push({ id: heroEl.id, label: '00 導論・' + heroTxt, el: heroEl });
+      }
+
+      var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+      for (var i = 0; i < sections.length; i++) {
+        var sec = sections[i];
+        if (!sec.id) sec.id = 'wf-sec-' + (i + 1);
+        var label = '';
+        var kicker = sec.querySelector('.kicker, .section-kicker, .q-badge');
+        var h2 = sec.querySelector('h2');
+        var qText = sec.querySelector('.quote-text');
+        if (h2) {
+          var h2Txt = h2.textContent.replace(/\s+/g, ' ').trim();
+          var shortH2 = h2Txt.split('：')[0].split('？')[0].trim();
+          if (shortH2.length > 14) shortH2 = shortH2.slice(0, 14) + '…';
+          if (kicker) {
+            var kTxt = kicker.textContent.replace(/\s+/g, ' ').trim().split('・')[0].trim();
+            if (kTxt.length <= 10 && shortH2.indexOf(kTxt) === -1) {
+              label = kTxt + '・' + shortH2;
+            } else {
+              label = shortH2;
+            }
+          } else {
+            label = shortH2;
+          }
+        } else if (qText) {
+          var qt = qText.textContent.replace(/[「」\s]+/g, '').trim();
+          if (qt.length > 12) qt = qt.slice(0, 12) + '…';
+          var kq = kicker ? kicker.textContent.split('・')[0].trim() : ('金句 ' + (i + 1));
+          label = kq + '・' + qt;
+        } else {
+          var aria = sec.getAttribute('aria-label') || ('章節 ' + (i + 1));
+          label = aria.length > 15 ? aria.slice(0, 15) + '…' : aria;
+        }
+        if (label.length > 20) label = label.slice(0, 20) + '…';
+        tocItems.push({ id: sec.id, label: label, el: sec });
+      }
+
+      // 建立左欄 DOM
+      var aside = document.createElement('aside');
+      aside.id = 'wf-sidebar';
+      aside.className = 'wf-sidebar';
+      aside.setAttribute('aria-label', '寬螢幕課堂側邊導覽');
+
+      var tocHtml = tocItems.map(function (item, idx) {
+        return '<a class="wf-toc-link' + (idx === 0 ? ' is-active' : '') + '" href="#' + item.id + '" data-toc-id="' + item.id + '">' +
+               '<span class="wf-toc-dot"></span><span>' + item.label + '</span></a>';
+      }).join('');
+
+      var courseHtml = navAnchors.map(function (a) {
+        var isAct = a.classList.contains('active');
+        return '<a class="wf-course-link' + (isAct ? ' is-active' : '') + '" href="' + a.getAttribute('href') + '">' +
+               a.textContent.trim() + '</a>';
+      }).join('');
+
+      aside.innerHTML =
+        '<a class="wf-brand" href="' + homeHref + '">' +
+          '<span class="wf-brand-badge">指</span>' +
+          '<div>' +
+            '<div class="wf-brand-title">投資教學・指數學派</div>' +
+            '<div class="wf-brand-sub">寬螢幕課堂教學版</div>' +
+          '</div>' +
+        '</a>' +
+        '<div class="wf-controls">' +
+          '<button type="button" class="wf-ctrl-btn' + (isLarge ? ' is-on' : '') + '" id="wf-btn-font" aria-pressed="' + (isLarge ? 'true' : 'false') + '">' +
+            '<span>📽️ 投影大字模式</span>' +
+            '<span class="wf-ctrl-state" id="wf-font-state">' + (isLarge ? '開啟中' : '標準字') + '</span>' +
+          '</button>' +
+          '<button type="button" class="wf-ctrl-btn" id="wf-btn-toggle">' +
+            '<span>◧ 收合側欄</span>' +
+            '<span class="wf-ctrl-state">全寬畫布</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="wf-group">' +
+          '<div class="wf-group-title">本課章節導覽</div>' +
+          '<div class="wf-toc-list" id="wf-toc-list">' + tocHtml + '</div>' +
+        '</div>' +
+        '<div class="wf-group">' +
+          '<div class="wf-group-title">系列課程選單</div>' +
+          '<div class="wf-course-list" id="wf-course-list">' + courseHtml + '</div>' +
+        '</div>';
+
+      var expandBtn = document.createElement('button');
+      expandBtn.type = 'button';
+      expandBtn.id = 'wf-expand-btn';
+      expandBtn.className = 'wf-expand-btn';
+      expandBtn.innerHTML = '◨ 展開側欄';
+
+      var backdrop = document.createElement('div');
+      backdrop.className = 'wf-backdrop';
+      backdrop.id = 'wf-backdrop';
+
+      document.body.insertBefore(backdrop, document.body.firstChild);
+      document.body.insertBefore(expandBtn, document.body.firstChild);
+      document.body.insertBefore(aside, document.body.firstChild);
+
+      // 投影大字模式切換
+      var btnFont = document.getElementById('wf-btn-font');
+      var fontState = document.getElementById('wf-font-state');
+      btnFont.addEventListener('click', function () {
+        isLarge = !isLarge;
+        document.documentElement.classList.toggle('wf-large-font', isLarge);
+        btnFont.classList.toggle('is-on', isLarge);
+        btnFont.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+        fontState.textContent = isLarge ? '開啟中' : '標準字';
+        try { localStorage.setItem(LS_FONT, isLarge ? '1' : '0'); } catch (e) {}
+      });
+
+      // 收合／展開側欄
+      var btnToggle = document.getElementById('wf-btn-toggle');
+      btnToggle.addEventListener('click', function () {
+        if (window.innerWidth <= 1024) {
+          document.body.classList.remove('wf-mobile-open');
+        } else {
+          document.body.classList.add('wf-collapsed');
+          try { localStorage.setItem(LS_SIDEBAR, '1'); } catch (e) {}
+        }
+      });
+      expandBtn.addEventListener('click', function () {
+        if (window.innerWidth <= 1024) {
+          document.body.classList.add('wf-mobile-open');
+        } else {
+          document.body.classList.remove('wf-collapsed');
+          try { localStorage.setItem(LS_SIDEBAR, '0'); } catch (e) {}
+        }
+      });
+      backdrop.addEventListener('click', function () {
+        document.body.classList.remove('wf-mobile-open');
+      });
+
+      // 點擊章節連結（手機自動收起抽屜）
+      var tocLinks = Array.prototype.slice.call(aside.querySelectorAll('.wf-toc-link'));
+      function setActiveToc(id) {
+        for (var k = 0; k < tocLinks.length; k++) {
+          tocLinks[k].classList.toggle('is-active', tocLinks[k].getAttribute('data-toc-id') === id);
+        }
+      }
+      for (var t = 0; t < tocLinks.length; t++) {
+        (function (lnk) {
+          lnk.addEventListener('click', function () {
+            setActiveToc(lnk.getAttribute('data-toc-id'));
+            document.body.classList.remove('wf-mobile-open');
+          });
+        })(tocLinks[t]);
+      }
+
+      // ScrollSpy 自動追蹤目前章節
+      var ticking = false;
+      function updateScrollSpy() {
+        ticking = false;
+        var currentId = tocItems.length ? tocItems[0].id : '';
+        var offset = 140;
+        for (var s = 0; s < tocItems.length; s++) {
+          var rect = tocItems[s].el.getBoundingClientRect();
+          if (rect.top <= offset) {
+            currentId = tocItems[s].id;
+          }
+        }
+        if (currentId) setActiveToc(currentId);
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateScrollSpy);
+        }
+      }, { passive: true });
+    })();
+  </script>
+<!-- WF_WIDESCREEN_SCRIPT_END -->
+<!-- THEME_SCRIPT_START -->
+  <script id="site-theme-script">
+    (function () {
+      var LS_KEY = 'stock_index_theme';
+
+      function getCurrentTheme() {
+        return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      }
+
+      function syncThemeUI(theme) {
+        var isDark = theme === 'dark';
+        var wfBtn = document.getElementById('wf-btn-theme');
+        if (wfBtn) {
+          wfBtn.classList.toggle('is-on', isDark);
+          wfBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          var lbl = wfBtn.querySelector('.wf-theme-label');
+          var st = wfBtn.querySelector('.wf-ctrl-state');
+          if (lbl) lbl.textContent = isDark ? '🌙 深色模式' : '☀️ 淺色模式';
+          if (st) st.textContent = isDark ? '深色中' : '淺色中';
+        }
+        var navBtn = document.getElementById('nav-btn-theme');
+        if (navBtn) {
+          navBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          navBtn.textContent = isDark ? '☀️ 淺色' : '🌙 深色';
+          navBtn.title = isDark ? '切換為淺色版' : '切換為深色版';
+        }
+        var floatBtn = document.getElementById('wf-float-theme');
+        if (floatBtn) {
+          floatBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          floatBtn.textContent = isDark ? '☀️ 淺色' : '🌙 深色';
+          floatBtn.title = isDark ? '切換為淺色版' : '切換為深色版';
+        }
+      }
+
+      function applyTheme(theme, persist) {
+        var next = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        if (persist) {
+          try { localStorage.setItem(LS_KEY, next); } catch (e) {}
+        }
+        syncThemeUI(next);
+      }
+
+      function toggleTheme() {
+        applyTheme(getCurrentTheme() === 'dark' ? 'light' : 'dark', true);
+      }
+
+      // 1. 注入左側固定導覽欄的深淺色切換按鈕
+      var wfControls = document.querySelector('#wf-sidebar .wf-controls');
+      if (wfControls && !document.getElementById('wf-btn-theme')) {
+        var wfBtn = document.createElement('button');
+        wfBtn.type = 'button';
+        wfBtn.id = 'wf-btn-theme';
+        wfBtn.className = 'wf-ctrl-btn';
+        wfBtn.innerHTML = '<span class="wf-theme-label">☀️ 淺色模式</span><span class="wf-ctrl-state">淺色中</span>';
+        wfBtn.addEventListener('click', toggleTheme);
+        var wfToggle = document.getElementById('wf-btn-toggle');
+        if (wfToggle && wfToggle.parentNode === wfControls) {
+          wfControls.insertBefore(wfBtn, wfToggle);
+        } else {
+          wfControls.appendChild(wfBtn);
+        }
+      }
+
+      // 2. 注入頂部導覽列的主題切換按鈕（手機／平板／窄視窗）
+      var navLinks = document.querySelector('.site-nav .nav-links');
+      if (navLinks && !document.getElementById('nav-btn-theme')) {
+        var navBtn = document.createElement('button');
+        navBtn.type = 'button';
+        navBtn.id = 'nav-btn-theme';
+        navBtn.className = 'nav-theme-btn';
+        navBtn.addEventListener('click', toggleTheme);
+        navLinks.appendChild(navBtn);
+      }
+
+      // 3. 注入側欄收合時的浮動主題切換按鈕
+      var expandBtn = document.getElementById('wf-expand-btn');
+      if (expandBtn && !document.getElementById('wf-float-theme')) {
+        var floatBtn = document.createElement('button');
+        floatBtn.type = 'button';
+        floatBtn.id = 'wf-float-theme';
+        floatBtn.className = 'wf-float-theme';
+        floatBtn.addEventListener('click', toggleTheme);
+        expandBtn.parentNode.insertBefore(floatBtn, expandBtn.nextSibling);
+      }
+
+      // 初始化按鈕文字與跨分頁同步
+      syncThemeUI(getCurrentTheme());
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === LS_KEY && (ev.newValue === 'dark' || ev.newValue === 'light')) {
+          applyTheme(ev.newValue, false);
+        }
+      });
+    })();
+  </script>
+<!-- THEME_SCRIPT_END -->
+</body>
+</html>

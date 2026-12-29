@@ -1,0 +1,2467 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- THEME_INIT_START -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('stock_index_theme');
+        var theme = (saved === 'light') ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- THEME_INIT_END -->
+  <title>00 投資是什麼？給國中小生的第一堂理財課｜投資教學</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --navy-3: #334155;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --coral: #dc2626;
+      --coral-bg: #fef2f2;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --indigo: #4f46e5;
+      --indigo-bg: #eef2ff;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== 全站共用頂部導覽列（12 個連結） ===== */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+    .nav-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #10b981, #2563eb);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 900;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 9px;
+      transition: background 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    .nav-links a.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+    }
+    .nav-links a.nav-quiz {
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+    .nav-links a.nav-quiz:hover {
+      background: rgba(251, 191, 36, 0.15);
+      color: #fef3c7;
+    }
+
+    /* ===== Hero 區塊 ===== */
+    .hero {
+      background: radial-gradient(circle at 82% 18%, rgba(16, 185, 129, 0.22), transparent 46%),
+                  radial-gradient(circle at 12% 88%, rgba(59, 130, 246, 0.22), transparent 46%),
+                  linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      padding: 46px 20px 54px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.94fr 1.16fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.34);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.95rem, 3.3vw, 2.7rem);
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #6ee7b7, #fde68a, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-lead {
+      font-size: 1.04rem;
+      color: #cbd5e1;
+      margin: 0 0 22px;
+      max-width: 510px;
+    }
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .hero-kpi {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .hero-kpi strong {
+      display: block;
+      font-size: 1.05rem;
+      color: #6ee7b7;
+      margin-bottom: 2px;
+    }
+    .hero-kpi span {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+    .hero-visual {
+      background: rgba(11, 18, 32, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+    }
+    .hero-visual svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===== 主內容區 ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 38px 20px 64px;
+    }
+    .section {
+      margin-bottom: 42px;
+      scroll-margin-top: 84px;
+    }
+    .section-head {
+      margin-bottom: 18px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .kicker-em { background: var(--emerald-bg); color: var(--emerald); }
+    .kicker-bl { background: var(--blue-bg); color: var(--blue); }
+    .kicker-am { background: var(--amber-bg); color: var(--amber); }
+    .kicker-in { background: var(--indigo-bg); color: var(--indigo); }
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    /* 一句話重點盒 */
+    .oneliner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--emerald-bg);
+      border: 1.5px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-weight: 700;
+      color: #065f46;
+      font-size: 1rem;
+    }
+    .oneliner.blue {
+      background: var(--blue-bg);
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+    .oneliner.amber {
+      background: var(--amber-bg);
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .oneliner-icon {
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+
+    /* 按鈕群組 */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .pill-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--navy-3);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pill-btn:hover {
+      border-color: var(--navy-3);
+      color: var(--navy);
+    }
+    .pill-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+    }
+
+    .svg-box {
+      background: #0b1220;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .svg-box.light {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 三欄重點卡 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .mini-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .mini-card.em { border-top: 4px solid #10b981; }
+    .mini-card.bl { border-top: 4px solid #3b82f6; }
+    .mini-card.am { border-top: 4px solid #f59e0b; }
+    .mini-card.co { border-top: 4px solid #ef4444; }
+    .mini-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      color: var(--navy);
+    }
+    .mini-card ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+    }
+    .mini-card li { margin-bottom: 5px; }
+
+    /* 比較表 */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-top: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      font-size: 0.98rem;
+    }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 800;
+    }
+    tr:last-child td { border-bottom: none; }
+    .tag-good {
+      display: inline-block;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+    .tag-warn {
+      display: inline-block;
+      background: var(--amber-bg);
+      color: var(--amber);
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    /* 互動複利雪球機 */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.25fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .sim-controls {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .ctrl-group {
+      margin-bottom: 18px;
+    }
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .ctrl-val {
+      color: var(--emerald);
+      font-weight: 900;
+      font-size: 1.08rem;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #059669;
+      cursor: pointer;
+      height: 8px;
+    }
+    .sim-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .sim-kpi {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      text-align: center;
+    }
+    .sim-kpi.win {
+      background: var(--emerald-bg);
+      border-color: #6ee7b7;
+    }
+    .sim-kpi .lbl {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .sim-kpi .num {
+      display: block;
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .sim-kpi.win .num { color: var(--emerald); }
+    .fun-box {
+      background: linear-gradient(135deg, #fffbeb, #ecfdf5);
+      border: 1.5px solid #fcd34d;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 12px;
+    }
+
+    /* 72 法則小卡 */
+    .rule72-box {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 22px 26px;
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .rule72-formula {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    .rule72-formula .big {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #fde68a;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* 底部課程導覽 */
+    .lesson-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+    .pager-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      transition: all 0.16s ease;
+    }
+    .pager-link:hover {
+      border-color: var(--navy);
+      transform: translateY(-1px);
+    }
+    .pager-link.next {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    /* ===== 全站共用頁尾 ===== */
+    .site-footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 28px 20px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 0.94rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-disclaimer {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-inner, .sim-grid, .rule72-box, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .hero-kpis, .sim-kpis { grid-template-columns: 1fr; }
+    }
+  </style>
+<!-- WF_WIDESCREEN_STYLE_START -->
+  <style id="wf-widescreen-css">
+    /* ===== 寬螢幕課堂教學版 ＋ 左欄導覽 ＋ 投影大字模式（預設開啟） ===== */
+    html.wf-large-font {
+      font-size: 21px !important;
+    }
+    body.wf-wide-ready {
+      padding-left: 288px;
+      transition: padding-left 0.22s ease;
+    }
+    body.wf-wide-ready.wf-collapsed {
+      padding-left: 0;
+    }
+    body.wf-wide-ready .site-nav {
+      display: none !important;
+    }
+    body.wf-wide-ready .hero-inner,
+    body.wf-wide-ready .container,
+    body.wf-wide-ready .footer-inner {
+      max-width: 1620px !important;
+      width: 100%;
+    }
+    body.wf-wide-ready .container {
+      padding-left: 36px;
+      padding-right: 36px;
+    }
+    body.wf-wide-ready .hero {
+      padding-left: 36px;
+      padding-right: 36px;
+    }
+    body.wf-wide-ready .site-footer {
+      padding-left: 36px;
+      padding-right: 36px;
+    }
+
+    /* 左側固定導覽欄（字級採固定 px，不受大字模式影響） */
+    .wf-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 288px;
+      z-index: 900;
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      box-shadow: 2px 0 18px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #0f172a;
+      transition: transform 0.22s ease;
+    }
+    body.wf-collapsed .wf-sidebar {
+      transform: translateX(-100%);
+    }
+
+    .wf-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 18px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      text-decoration: none;
+      color: inherit;
+    }
+    .wf-brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0d9488, #2563eb);
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+    }
+    .wf-brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    .wf-brand-sub {
+      font-size: 12.5px;
+      color: #64748b;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .wf-controls {
+      padding: 14px 16px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .wf-ctrl-btn {
+      appearance: none;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .wf-ctrl-btn:hover {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+    .wf-ctrl-btn.is-on {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.26);
+    }
+    .wf-ctrl-btn.is-on:hover {
+      background: #115e59;
+      border-color: #115e59;
+    }
+    .wf-ctrl-state {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.88;
+    }
+
+    .wf-group {
+      padding: 14px 14px 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .wf-group:last-child {
+      border-bottom: none;
+      padding-bottom: 24px;
+    }
+    .wf-group-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #64748b;
+      letter-spacing: 0.04em;
+      padding: 0 8px 8px;
+    }
+
+    .wf-toc-list,
+    .wf-course-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .wf-toc-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      text-decoration: none;
+      color: #334155;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wf-toc-link:hover {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .wf-toc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+    .wf-toc-link.is-active {
+      background: #ecfdf5;
+      border-color: #99f6e4;
+      color: #0f766e;
+      font-weight: 800;
+    }
+    .wf-toc-link.is-active .wf-toc-dot {
+      background: #0f766e;
+    }
+
+    .wf-course-link {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      text-decoration: none;
+      color: #334155;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+    .wf-course-link:hover {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .wf-course-link.is-active {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #1d4ed8;
+      font-weight: 800;
+    }
+
+    /* 收合後浮動展開按鈕 */
+    .wf-expand-btn {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 910;
+      appearance: none;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      cursor: pointer;
+    }
+    .wf-expand-btn:hover {
+      background: #ffffff;
+      border-color: #0f766e;
+      color: #0f766e;
+    }
+    body.wf-collapsed .wf-expand-btn {
+      display: inline-flex;
+    }
+
+    /* 手機／平板抽屜模式 */
+    .wf-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 890;
+    }
+    @media (max-width: 1024px) {
+      body.wf-wide-ready {
+        padding-left: 0 !important;
+      }
+      body.wf-wide-ready .container,
+      body.wf-wide-ready .hero,
+      body.wf-wide-ready .site-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      .wf-sidebar {
+        transform: translateX(-100%);
+      }
+      body.wf-mobile-open .wf-sidebar {
+        transform: translateX(0);
+      }
+      body.wf-mobile-open .wf-backdrop {
+        display: block;
+      }
+      .wf-expand-btn {
+        display: inline-flex;
+      }
+      body.wf-mobile-open .wf-expand-btn {
+        display: none;
+      }
+    }
+  </style>
+<!-- WF_WIDESCREEN_STYLE_END -->
+<!-- THEME_STYLE_START -->
+  <style id="site-theme-css">
+    /* ===== Dark / Light 雙主題系統 ===== */
+    html[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    /* ===== 淺色模式：Hero 區塊與頂部導覽列改為清爽淺色系 ===== */
+    html[data-theme="light"] .site-nav {
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    html[data-theme="light"] .nav-brand {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .nav-links a {
+      color: #334155;
+    }
+    html[data-theme="light"] .nav-links a:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    html[data-theme="light"] .nav-links a.active {
+      color: #ffffff;
+    }
+    html[data-theme="light"] .nav-links a.nav-quiz {
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+    html[data-theme="light"] .nav-links a.nav-quiz:hover {
+      background: #fffbeb;
+      color: #92400e;
+    }
+    html[data-theme="light"] .nav-links a.active.nav-quiz {
+      color: #ffffff;
+    }
+    html[data-theme="light"] .nav-theme-btn {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    html[data-theme="light"] .nav-theme-btn:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+    }
+
+    html[data-theme="light"] .hero {
+      background: radial-gradient(circle at 82% 16%, rgba(16, 185, 129, 0.12), transparent 46%),
+                  radial-gradient(circle at 14% 85%, rgba(37, 99, 235, 0.11), transparent 46%),
+                  linear-gradient(135deg, #f8fbff 0%, #eef5ff 55%, #f0fdf4 100%);
+      color: #0f172a;
+      border-bottom: 1px solid #dbe4f0;
+    }
+    html[data-theme="light"] .hero .eyebrow {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+    html[data-theme="light"] .hero .warning-pill {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+    html[data-theme="light"] .hero h1 {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .hero h1 span {
+      background: linear-gradient(90deg, #059669, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html[data-theme="light"] .hero h1 .hl-em {
+      background: none;
+      -webkit-text-fill-color: #059669;
+      color: #059669;
+    }
+    html[data-theme="light"] .hero h1 .hl-bl,
+    html[data-theme="light"] .hero h1 .hl-voo {
+      background: none;
+      -webkit-text-fill-color: #2563eb;
+      color: #2563eb;
+    }
+    html[data-theme="light"] .hero h1 .hl-sso {
+      background: none;
+      -webkit-text-fill-color: #ea580c;
+      color: #ea580c;
+    }
+    html[data-theme="light"] .hero-lead {
+      color: #334155;
+    }
+    html[data-theme="light"] .hero-verdict {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: #cbd5e1;
+      color: #1e293b;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    html[data-theme="light"] .hero-verdict strong {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .pillar-chip,
+    html[data-theme="light"] .hero-kpi,
+    html[data-theme="light"] .hero-stat,
+    html[data-theme="light"] .stat-chip,
+    html[data-theme="light"] .hero-draw-box {
+      background: #ffffff;
+      border-color: #dbe4f0;
+      color: #0f172a;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    html[data-theme="light"] .pillar-chip strong,
+    html[data-theme="light"] .hero-kpi strong,
+    html[data-theme="light"] .hero-kpi .val,
+    html[data-theme="light"] .hero-stat strong,
+    html[data-theme="light"] .stat-chip strong,
+    html[data-theme="light"] .hero-draw-quote {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .pillar-chip span,
+    html[data-theme="light"] .hero-kpi span,
+    html[data-theme="light"] .hero-kpi .label,
+    html[data-theme="light"] .hero-kpi .sub,
+    html[data-theme="light"] .hero-stat span,
+    html[data-theme="light"] .stat-chip span,
+    html[data-theme="light"] .hero-draw-note {
+      color: #475569;
+    }
+    html[data-theme="light"] .hero-kpi.amber strong,
+    html[data-theme="light"] .hero-stat.amber strong,
+    html[data-theme="light"] .hero-kpi.warn .val {
+      color: #b45309;
+    }
+    html[data-theme="light"] .hero-kpi.coral strong,
+    html[data-theme="light"] .hero-kpi.bad .val {
+      color: #b91c1c;
+    }
+    html[data-theme="light"] .hero-kpi.good .val {
+      color: #047857;
+    }
+    html[data-theme="light"] .hero-cta-ghost,
+    html[data-theme="light"] .hero-btn.secondary,
+    html[data-theme="light"] .hero-anchors a,
+    html[data-theme="light"] .toc-pills a {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    html[data-theme="light"] .hero-cta-ghost:hover,
+    html[data-theme="light"] .hero-btn.secondary:hover,
+    html[data-theme="light"] .hero-anchors a:hover,
+    html[data-theme="light"] .toc-pills a:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+    html[data-theme="light"] .hero-visual {
+      background: #ffffff;
+      border-color: #dbe4f0;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-soft: #1b2640;
+      --navy: #f1f5f9;
+      --navy-2: #e2e8f0;
+      --navy-3: #cbd5e1;
+      --ink: #e2e8f0;
+      --ink-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #26334d;
+      --emerald: #34d399;
+      --emerald-light: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.15);
+      --amber: #fbbf24;
+      --amber-light: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --coral: #f87171;
+      --coral-light: #f87171;
+      --coral-bg: rgba(239, 68, 68, 0.16);
+      --blue: #60a5fa;
+      --blue-light: #60a5fa;
+      --blue-bg: rgba(59, 130, 246, 0.16);
+      --indigo: #818cf8;
+      --indigo-bg: rgba(99, 102, 241, 0.18);
+      --teal: #2dd4bf;
+      --teal-bg: rgba(20, 184, 166, 0.16);
+      --sso: #fb923c;
+      --sso-dark: #fdba74;
+      --sso-bg: rgba(249, 115, 22, 0.16);
+      --purple: #a78bfa;
+      --slate: #94a3b8;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+      --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.56);
+    }
+
+    /* 頂部導覽列主題切換鈕（窄螢幕／手機版） */
+    .nav-theme-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      margin-left: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f1f5f9;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+    .nav-theme-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(226, 232, 240, 0.6);
+    }
+
+    /* 全寬簡報模式（側欄收合時）的浮動主題鈕 */
+    .wf-float-theme {
+      position: fixed;
+      top: 14px;
+      left: 126px;
+      z-index: 950;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+      backdrop-filter: blur(8px);
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    body.wf-wide-ready.wf-collapsed .wf-float-theme {
+      display: inline-flex;
+    }
+    @media (max-width: 1024px) {
+      body.wf-wide-ready .wf-float-theme {
+        display: inline-flex;
+        top: 12px;
+        left: 122px;
+      }
+    }
+
+    /* ===== 深色模式：左側固定導覽欄與浮動按鈕 ===== */
+    html[data-theme="dark"] .wf-sidebar {
+      background: #0f172a;
+      border-right-color: #1e293b;
+      box-shadow: 2px 0 24px rgba(0, 0, 0, 0.48);
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] .wf-brand,
+    html[data-theme="dark"] .wf-controls {
+      border-bottom-color: #1e293b;
+    }
+    html[data-theme="dark"] .wf-brand-title {
+      color: #f8fafc;
+    }
+    html[data-theme="dark"] .wf-brand-sub,
+    html[data-theme="dark"] .wf-group-title {
+      color: #94a3b8;
+    }
+    html[data-theme="dark"] .wf-ctrl-btn {
+      background: #131c31;
+      border-color: #26334d;
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] .wf-ctrl-btn:hover {
+      background: #1b2640;
+      border-color: #475569;
+    }
+    html[data-theme="dark"] .wf-ctrl-btn.is-on {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #6ee7b7;
+    }
+    html[data-theme="dark"] .wf-ctrl-btn.is-on .wf-ctrl-state {
+      background: #059669;
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .wf-ctrl-state {
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+    html[data-theme="dark"] .wf-toc-link,
+    html[data-theme="dark"] .wf-course-link {
+      color: #cbd5e1;
+    }
+    html[data-theme="dark"] .wf-toc-link:hover,
+    html[data-theme="dark"] .wf-course-link:hover {
+      background: #1b2640;
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .wf-toc-link.is-active {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+    html[data-theme="dark"] .wf-course-link.is-active {
+      background: rgba(99, 102, 241, 0.22);
+      color: #c7d2fe;
+    }
+    html[data-theme="dark"] .wf-expand-btn,
+    html[data-theme="dark"] .wf-float-theme {
+      background: rgba(15, 23, 42, 0.94);
+      border-color: #334155;
+      color: #f1f5f9;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    html[data-theme="dark"] .wf-expand-btn:hover,
+    html[data-theme="dark"] .wf-float-theme:hover {
+      background: #1e293b;
+      border-color: #64748b;
+    }
+
+    /* ===== 深色模式：頁尾與原本使用 var(--navy) 當底色的元件 ===== */
+    html[data-theme="dark"] .site-footer {
+      background: #070b14;
+      border-top: 1px solid #1e293b;
+      color: #cbd5e1;
+    }
+    html[data-theme="dark"] th,
+    html[data-theme="dark"] .compare-table thead th {
+      background: #1e293b;
+      color: #f8fafc;
+      border-bottom-color: #334155;
+    }
+    html[data-theme="dark"] .tl-stat-box,
+    html[data-theme="dark"] .book-quote,
+    html[data-theme="dark"] .inspect-bar {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #f1f5f9;
+    }
+    html[data-theme="dark"] .ctrl-btn.is-active,
+    html[data-theme="dark"] .ctrl-btn.active,
+    html[data-theme="dark"] .pill-btn.active,
+    html[data-theme="dark"] .pill-btn.on,
+    html[data-theme="dark"] .tl-pill.active,
+    html[data-theme="dark"] .region-pill.is-active,
+    html[data-theme="dark"] .region-pill:hover,
+    html[data-theme="dark"] .toggle-btn:hover,
+    html[data-theme="dark"] .mode-tab.active,
+    html[data-theme="dark"] .q-dot-btn.is-current,
+    html[data-theme="dark"] .fb-review-link:hover,
+    html[data-theme="dark"] .book-lesson-link:hover,
+    html[data-theme="dark"] .review-cta,
+    html[data-theme="dark"] .slider-val,
+    html[data-theme="dark"] .sum-check,
+    html[data-theme="dark"] .q-num-pill {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    /* ===== 深色模式：硬編碼淺色背景元件覆寫 ===== */
+    html[data-theme="dark"] table,
+    html[data-theme="dark"] .table-wrap,
+    html[data-theme="dark"] .pager-link,
+    html[data-theme="dark"] .math-firm,
+    html[data-theme="dark"] .crash-asset-box,
+    html[data-theme="dark"] .crash-insight,
+    html[data-theme="dark"] .tier-item,
+    html[data-theme="dark"] .split-stat,
+    html[data-theme="dark"] .region-pill,
+    html[data-theme="dark"] .pill-btn,
+    html[data-theme="dark"] .q-dot-btn,
+    html[data-theme="dark"] .opt-idx,
+    html[data-theme="dark"] .fb-review-link,
+    html[data-theme="dark"] .review-cta.sec,
+    html[data-theme="dark"] .ctrl-btn:hover {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    html[data-theme="dark"] .compare-table td:first-child,
+    html[data-theme="dark"] tr:hover td {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    html[data-theme="dark"] .alert-banner {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.16) 0%, rgba(245, 158, 11, 0.14) 100%);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+    html[data-theme="dark"] .alert-banner h2 {
+      color: #fca5a5;
+    }
+    html[data-theme="dark"] .alert-banner p {
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] .fun-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(16, 185, 129, 0.14));
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    html[data-theme="dark"] .alert-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(239, 68, 68, 0.16));
+      border-color: rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+    }
+    html[data-theme="dark"] .timeline-detail {
+      background: linear-gradient(135deg, #131c31 0%, #1b2640 100%);
+      border-color: var(--border);
+    }
+    html[data-theme="dark"] .crash-detail-panel {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.12) 0%, #131c31 55%, rgba(59, 130, 246, 0.14) 100%);
+      border-color: var(--border);
+    }
+    html[data-theme="dark"] .rank-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, #131c31 55%, rgba(16, 185, 129, 0.15) 100%);
+      border-color: var(--border);
+    }
+    html[data-theme="dark"] .book-card.ps-card {
+      background: linear-gradient(180deg, #131c31 0%, #18223d 100%);
+    }
+    html[data-theme="dark"] .book-card.coral {
+      background: linear-gradient(180deg, #131c31 0%, #241822 100%);
+    }
+    html[data-theme="dark"] .badge-indigo {
+      background: rgba(99, 102, 241, 0.2);
+      color: #c7d2fe;
+    }
+    html[data-theme="dark"] .notice-date {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+    }
+    html[data-theme="dark"] .q-topic-pill.tl {
+      background: rgba(20, 184, 166, 0.18);
+      color: #5eead4;
+    }
+    html[data-theme="dark"] .q-topic-pill.cy {
+      background: rgba(6, 182, 212, 0.18);
+      color: #67e8f9;
+    }
+    html[data-theme="dark"] .q-topic-pill.in {
+      background: rgba(139, 92, 246, 0.2);
+      color: #c4b5fd;
+    }
+    html[data-theme="dark"] .q-topic-pill.sk {
+      background: rgba(14, 165, 233, 0.18);
+      color: #7dd3fc;
+    }
+
+    /* ===== 深色模式：硬編碼深色語意文字提亮（確保高對比） ===== */
+    html[data-theme="dark"] .oneliner,
+    html[data-theme="dark"] .math-takeaway,
+    html[data-theme="dark"] .tier-item.active-tier,
+    html[data-theme="dark"] .callout-emerald,
+    html[data-theme="dark"] .section-kicker.emerald,
+    html[data-theme="dark"] .kpi-box.emerald .kpi-val,
+    html[data-theme="dark"] .hl-emerald,
+    html[data-theme="dark"] .opt-btn.opt-correct {
+      color: #6ee7b7;
+    }
+    html[data-theme="dark"] .oneliner.amber,
+    html[data-theme="dark"] .note-box,
+    html[data-theme="dark"] .callout.warn,
+    html[data-theme="dark"] .callout-amber,
+    html[data-theme="dark"] .risk-banner.level-warn,
+    html[data-theme="dark"] .notice-bar,
+    html[data-theme="dark"] .myth-card.amber .myth-tag,
+    html[data-theme="dark"] .section-kicker.amber,
+    html[data-theme="dark"] .badge-amber,
+    html[data-theme="dark"] .kpi-box.amber .kpi-val,
+    html[data-theme="dark"] .hl-amber {
+      color: #fde68a;
+    }
+    html[data-theme="dark"] .callout-coral,
+    html[data-theme="dark"] .risk-banner.level-high,
+    html[data-theme="dark"] .opt-btn.opt-wrong,
+    html[data-theme="dark"] .oneliner.coral,
+    html[data-theme="dark"] .kpi-box.coral .kpi-val,
+    html[data-theme="dark"] .hl-coral {
+      color: #fca5a5;
+    }
+    html[data-theme="dark"] .oneliner.blue,
+    html[data-theme="dark"] .callout-blue,
+    html[data-theme="dark"] .callout,
+    html[data-theme="dark"] .hl-blue {
+      color: #93c5fd;
+    }
+    html[data-theme="dark"] .ucits-box,
+    html[data-theme="dark"] .ucits-box strong {
+      color: #c7d2fe;
+    }
+
+    /* ===== 深色模式：少數 inline style 淺色橫幅／卡片適配 ===== */
+    html[data-theme="dark"] [style*="background:#ecfdf5"] {
+      background: rgba(16, 185, 129, 0.16) !important;
+      border-color: rgba(52, 211, 153, 0.45) !important;
+      color: #6ee7b7 !important;
+    }
+    html[data-theme="dark"] [style*="background:#fef2f2"] {
+      background: rgba(239, 68, 68, 0.16) !important;
+      border-color: rgba(248, 113, 113, 0.45) !important;
+      color: #fca5a5 !important;
+    }
+    html[data-theme="dark"] [style*="background:#fffbeb"] {
+      background: rgba(245, 158, 11, 0.16) !important;
+      border-color: rgba(251, 191, 36, 0.45) !important;
+      color: #fde68a !important;
+    }
+    html[data-theme="dark"] [style*="background:#f8fafc"],
+    html[data-theme="dark"] [style*="background:#ffffff"] {
+      background: var(--surface-soft) !important;
+      color: var(--ink) !important;
+    }
+
+    /* ===== 深色模式：淺色底 SVG 圖表精準適配（不影響原有深色底 SVG） ===== */
+    html[data-theme="dark"] svg rect[fill="#ffffff"],
+    html[data-theme="dark"] svg rect[fill="#fff"],
+    html[data-theme="dark"] svg rect[fill="#f8fafc"],
+    html[data-theme="dark"] svg rect[fill="#f4f7fb"],
+    html[data-theme="dark"] svg polygon[fill="#ffffff"],
+    html[data-theme="dark"] svg polygon[fill="#f8fafc"] {
+      fill: #131c31;
+    }
+    html[data-theme="dark"] svg rect[fill="#f1f5f9"],
+    html[data-theme="dark"] svg rect[fill="#e2e8f0"] {
+      fill: #1b2640;
+    }
+    html[data-theme="dark"] svg rect[fill="#ecfdf5"],
+    html[data-theme="dark"] svg rect[fill="#d1fae5"] {
+      fill: #0d2b22;
+    }
+    html[data-theme="dark"] svg rect[fill="#eff6ff"],
+    html[data-theme="dark"] svg rect[fill="#dbeafe"],
+    html[data-theme="dark"] svg rect[fill="#eef2ff"] {
+      fill: #132238;
+    }
+    html[data-theme="dark"] svg rect[fill="#fffbeb"],
+    html[data-theme="dark"] svg rect[fill="#fef3c7"],
+    html[data-theme="dark"] svg rect[fill="#fff7ed"] {
+      fill: #2b1f0e;
+    }
+    html[data-theme="dark"] svg rect[fill="#fef2f2"],
+    html[data-theme="dark"] svg rect[fill="#fee2e2"],
+    html[data-theme="dark"] svg rect[fill="#fff7f7"] {
+      fill: #2b1218;
+    }
+    html[data-theme="dark"] svg text[fill="#0f172a"],
+    html[data-theme="dark"] svg tspan[fill="#0f172a"],
+    html[data-theme="dark"] svg text[fill="#1e293b"],
+    html[data-theme="dark"] svg tspan[fill="#1e293b"] {
+      fill: #f1f5f9;
+    }
+    html[data-theme="dark"] svg text[fill="#334155"],
+    html[data-theme="dark"] svg tspan[fill="#334155"] {
+      fill: #cbd5e1;
+    }
+    html[data-theme="dark"] svg text[fill="#475569"],
+    html[data-theme="dark"] svg tspan[fill="#475569"],
+    html[data-theme="dark"] svg text[fill="#64748b"],
+    html[data-theme="dark"] svg tspan[fill="#64748b"] {
+      fill: #94a3b8;
+    }
+    html[data-theme="dark"] svg text[fill="#065f46"],
+    html[data-theme="dark"] svg text[fill="#047857"],
+    html[data-theme="dark"] svg text[fill="#059669"] {
+      fill: #6ee7b7;
+    }
+    html[data-theme="dark"] svg text[fill="#991b1b"],
+    html[data-theme="dark"] svg text[fill="#b91c1c"],
+    html[data-theme="dark"] svg text[fill="#dc2626"] {
+      fill: #fca5a5;
+    }
+    html[data-theme="dark"] svg text[fill="#92400e"],
+    html[data-theme="dark"] svg text[fill="#b45309"],
+    html[data-theme="dark"] svg text[fill="#d97706"] {
+      fill: #fde68a;
+    }
+    html[data-theme="dark"] svg text[fill="#1e40af"],
+    html[data-theme="dark"] svg text[fill="#1d4ed8"],
+    html[data-theme="dark"] svg text[fill="#2563eb"] {
+      fill: #93c5fd;
+    }
+    html[data-theme="dark"] svg [stroke="#e2e8f0"],
+    html[data-theme="dark"] svg [stroke="#f1f5f9"] {
+      stroke: #334155;
+    }
+    html[data-theme="dark"] svg [stroke="#cbd5e1"] {
+      stroke: #475569;
+    }
+    html[data-theme="dark"] svg [stroke="#d1fae5"] {
+      stroke: #1f4d3f;
+    }
+  </style>
+<!-- THEME_STYLE_END -->
+</head>
+<body>
+  <!-- 全站共用頂部導覽列（12 個連結：00 放最左當起點） -->
+  <nav class="site-nav" aria-label="主要導覽">
+    <div class="nav-inner">
+      <a class="nav-brand" href="../index.html">
+        <span class="nav-brand-badge">指</span>
+        <span>投資教學・指數學派</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">🏠 首頁</a>
+        <a href="00_invest-basics.html" class="active">00 投資是什麼</a>
+        <a href="01_index-etf.html">01 什麼是指數ETF</a>
+        <a href="02_john-bogle.html">02 約翰・伯格</a>
+        <a href="03_voo-vs-brkb.html">03 VOO vs BRK.B</a>
+        <a href="04_etf-compare.html">04 0050 / VOO / VT</a>
+        <a href="05_asset-allocation.html">05 資產配置</a>
+        <a href="sso-vs-voo.html">⚡ SSO vs VOO</a>
+        <a href="00712-mreit.html">⚠️ 00712 陷阱</a>
+        <a href="quotes.html">💬 投資金句</a>
+        <a href="books.html">📚 推薦書單</a>
+        <a href="06_quiz.html" class="nav-quiz">⭐ 小測驗</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero 區塊 -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">🌱 起點課 00・國中小生也懂</div>
+        <h1>投資不是賭博，<br>而是<span>讓錢幫你工作</span></h1>
+        <p class="hero-lead">
+          用珍奶店與滾雪球，看懂投資本質、抗通膨與複利威力。
+        </p>
+        <div class="hero-kpis">
+          <div class="hero-kpi">
+            <strong>🏪 當小股東</strong>
+            <span>買股票＝入股好公司</span>
+          </div>
+          <div class="hero-kpi">
+            <strong>⚙️ 三大引擎</strong>
+            <span>土地・勞力・資本</span>
+          </div>
+          <div class="hero-kpi">
+            <strong>⛄ 複利雪球</strong>
+            <span>早起跑少存反而贏</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG 1：Hero 視覺圖——投機猜數字 vs 投資當小老闆 -->
+      <div class="hero-visual" aria-label="投資與賭博的本質差別示意圖">
+        <svg viewBox="0 0 560 350" xmlns="http://www.w3.org/2000/svg" role="img">
+          <rect width="560" height="350" rx="14" fill="#0b1220"/>
+          <text x="24" y="36" fill="#f8fafc" font-size="18" font-weight="800">一圖秒懂：「股票」的真相</text>
+          <text x="24" y="58" fill="#94a3b8" font-size="14">看背後賺錢的公司，別只看跳動數字</text>
+
+          <!-- 左邊：賭博投機 -->
+          <rect x="22" y="76" width="246" height="250" rx="14" fill="#231218" stroke="#ef4444" stroke-width="1.8"/>
+          <rect x="38" y="90" width="146" height="30" rx="15" fill="#dc2626"/>
+          <text x="111" y="110" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">❌ 誤會：賭大小</text>
+          <rect x="64" y="138" width="54" height="54" rx="11" fill="#450a0a" stroke="#f87171" stroke-width="2"/>
+          <circle cx="80" cy="154" r="4" fill="#fca5a5"/>
+          <circle cx="102" cy="176" r="4" fill="#fca5a5"/>
+          <circle cx="91" cy="165" r="4" fill="#fca5a5"/>
+          <path d="M134,176 L158,146 L182,186 L206,154 L236,194" fill="none" stroke="#f87171" stroke-width="3" stroke-dasharray="5 4"/>
+          <text x="145" y="230" fill="#fecaca" font-size="15" font-weight="800" text-anchor="middle">天天猜明天漲跌</text>
+          <text x="145" y="262" fill="#cbd5e1" font-size="14" text-anchor="middle">• 零和博弈，沒創新價值</text>
+          <text x="145" y="294" fill="#fca5a5" font-size="14" font-weight="700" text-anchor="middle">• 扣手續費越玩越少</text>
+
+          <!-- 右邊：真正投資 -->
+          <rect x="292" y="76" width="246" height="250" rx="14" fill="#0d261f" stroke="#10b981" stroke-width="2"/>
+          <rect x="308" y="90" width="154" height="30" rx="15" fill="#059669"/>
+          <text x="385" y="110" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">✅ 本質：當小老闆</text>
+          <g transform="translate(332, 132)">
+            <rect x="6" y="26" width="66" height="42" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+            <path d="M0,28 L10,6 L68,6 L78,28 Z" fill="#10b981"/>
+            <rect x="26" y="42" width="26" height="26" rx="3" fill="#fde68a"/>
+            <text x="39" y="23" fill="#052e16" font-size="13.5" font-weight="900" text-anchor="middle">珍奶店</text>
+          </g>
+          <path d="M428,186 L452,174 L476,164 L512,140" fill="none" stroke="#34d399" stroke-width="3.4" stroke-linecap="round"/>
+          <polygon points="518,136 506,136 514,146" fill="#34d399"/>
+          <text x="415" y="230" fill="#6ee7b7" font-size="15" font-weight="800" text-anchor="middle">入股好店・分享獲利</text>
+          <text x="415" y="262" fill="#e2e8f0" font-size="14" text-anchor="middle">• 餅越做越大，一起贏</text>
+          <text x="415" y="294" fill="#6ee7b7" font-size="14" font-weight="700" text-anchor="middle">• 睡覺也有企業幫你賺</text>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ========== 單元 1：投資的本質（珍珠奶茶店故事） ========== -->
+    <section class="section" id="essence">
+      <div class="section-head">
+        <span class="kicker kicker-em">UNIT 01・投資的本質</span>
+        <h2>把 1 萬元變成「好公司的小老闆」</h2>
+      </div>
+
+      <div class="card">
+        <div class="oneliner">
+          <span class="oneliner-icon">🧋</span>
+          <span>把閒錢交給賺錢企業當小股東，一起分享成長！</span>
+        </div>
+
+        <div class="btn-row" role="tablist" aria-label="入股方式切換">
+          <button type="button" class="pill-btn active" data-shop="single">🥤 只入股 1 家店（個股）</button>
+          <button type="button" class="pill-btn" data-shop="index">🏙️ 入股 500 強（指數 ETF）</button>
+        </div>
+
+        <div class="svg-box">
+          <svg id="svg-shop" viewBox="0 0 920 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="珍珠奶茶店入股與指數分散示意圖"></svg>
+        </div>
+
+        <div class="grid-3">
+          <div class="mini-card em">
+            <h3>1. 公司怎麼變值錢？</h3>
+            <ul>
+              <li>賣商品獲利、開分店與研發技術，讓企業規模長大。</li>
+            </ul>
+          </div>
+          <div class="mini-card bl">
+            <h3>2. 小股東賺什麼？</h3>
+            <ul>
+              <li><strong>股價上漲</strong>＋<strong>現金股利</strong>分紅。</li>
+            </ul>
+          </div>
+          <div class="mini-card am">
+            <h3>3. 為何買一籃子？</h3>
+            <ul>
+              <li>單店可能倒閉；<strong>大盤 ETF</strong> 自動汰弱留強。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 單元 2：資本主義三大要素（土地、勞力、資本） ========== -->
+    <section class="section" id="capitalism">
+      <div class="section-head">
+        <span class="kicker kicker-in">UNIT 02・社會運作引擎</span>
+        <h2>資本主義三大引擎：土地・勞力・資本</h2>
+      </div>
+
+      <div class="card">
+        <div class="oneliner blue">
+          <span class="oneliner-icon">⚙️</span>
+          <span>「勞力」每天最多 24 小時；「資本」能 24 小時全年幫你工作！</span>
+        </div>
+
+        <!-- SVG 3：土地、勞力、資本三大要素流向圖 -->
+        <div class="svg-box">
+          <svg viewBox="0 0 920 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="資本主義三大生產要素：土地、勞力、資本運作圖">
+            <rect width="920" height="340" rx="12" fill="#0b1220"/>
+            <text x="26" y="36" fill="#f8fafc" font-size="18.5" font-weight="800">資本主義三大賺錢引擎</text>
+            <text x="26" y="58" fill="#94a3b8" font-size="14">提供這三種資源，就能分走企業獲利</text>
+
+            <!-- 1. 土地 -->
+            <g transform="translate(26, 78)">
+              <rect width="272" height="170" rx="14" fill="#132238" stroke="#f59e0b" stroke-width="2"/>
+              <circle cx="42" cy="40" r="22" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1.8"/>
+              <text x="42" y="47" fill="#fde68a" font-size="20" text-anchor="middle">🏞️</text>
+              <text x="76" y="38" fill="#fde68a" font-size="18" font-weight="900">① 土地 Land</text>
+              <text x="76" y="59" fill="#cbd5e1" font-size="13.5">店面・工廠・礦產</text>
+              <line x1="18" y1="76" x2="254" y2="76" stroke="#334155" stroke-width="1"/>
+              <text x="18" y="106" fill="#e2e8f0" font-size="15" font-weight="700">報酬：租金 Rent</text>
+              <text x="18" y="138" fill="#94a3b8" font-size="14">• 門檻高，具稀缺性</text>
+            </g>
+
+            <!-- 2. 勞力 -->
+            <g transform="translate(324, 78)">
+              <rect width="272" height="170" rx="14" fill="#132238" stroke="#3b82f6" stroke-width="2"/>
+              <circle cx="42" cy="40" r="22" fill="#3b82f6" fill-opacity="0.22" stroke="#3b82f6" stroke-width="1.8"/>
+              <text x="42" y="47" fill="#93c5fd" font-size="20" text-anchor="middle">💪</text>
+              <text x="76" y="38" fill="#93c5fd" font-size="18" font-weight="900">② 勞力 Labor</text>
+              <text x="76" y="59" fill="#cbd5e1" font-size="13.5">時間・體力・專業</text>
+              <line x1="18" y1="76" x2="254" y2="76" stroke="#334155" stroke-width="1"/>
+              <text x="18" y="106" fill="#e2e8f0" font-size="15" font-weight="700">報酬：薪水 Wage</text>
+              <text x="18" y="138" fill="#fca5a5" font-size="14">• 停工或退休就停收</text>
+            </g>
+
+            <!-- 3. 資本 -->
+            <g transform="translate(622, 78)">
+              <rect width="272" height="170" rx="14" fill="#0d2b22" stroke="#10b981" stroke-width="2.4"/>
+              <circle cx="42" cy="40" r="22" fill="#10b981" fill-opacity="0.24" stroke="#10b981" stroke-width="1.8"/>
+              <text x="42" y="47" fill="#6ee7b7" font-size="20" text-anchor="middle">⚙️</text>
+              <text x="76" y="38" fill="#6ee7b7" font-size="18" font-weight="900">③ 資本 Capital</text>
+              <text x="76" y="59" fill="#cbd5e1" font-size="13.5">機器・AI・企業股權</text>
+              <line x1="18" y1="76" x2="254" y2="76" stroke="#1f4d3f" stroke-width="1"/>
+              <text x="18" y="106" fill="#ffffff" font-size="15" font-weight="800">報酬：利潤／股息</text>
+              <text x="18" y="138" fill="#6ee7b7" font-size="14" font-weight="700">• 買 ETF 幾千元就能擁有</text>
+            </g>
+
+            <!-- 底部總結橫條 -->
+            <rect x="26" y="268" width="868" height="52" rx="12" fill="#1e293b" stroke="#6ee7b7" stroke-width="1.4"/>
+            <text x="460" y="300" fill="#f8fafc" font-size="16" font-weight="800" text-anchor="middle">
+              💡 雙引擎策略：靠「工作（勞力）」存本金 → 買「指數 ETF（資本）」滾複利！
+            </text>
+          </svg>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card bl">
+            <h3>AI 時代為何要懂資本？</h3>
+            <ul>
+              <li>持有大盤 ETF，就能共享 AI 與科技帶來的企業獲利。</li>
+            </ul>
+          </div>
+          <div class="mini-card em">
+            <h3>勞力＋資本相輔相成</h3>
+            <ul>
+              <li><strong>勞力</strong>存燃料，<strong>資本</strong>靠複利加速放大。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 單元 3：長期定存 vs 投資的差異 ========== -->
+    <section class="section" id="deposit-vs-invest">
+      <div class="section-head">
+        <span class="kicker kicker-am">UNIT 03・對抗通膨怪獸</span>
+        <h2>長期定存 vs 投資：別讓購買力縮水</h2>
+      </div>
+
+      <div class="card">
+        <div class="oneliner amber">
+          <span class="oneliner-icon">🦖</span>
+          <span>定存守住「數字」，卻常輸「通膨」；長期投資才跑得贏物價！</span>
+        </div>
+
+        <!-- SVG 4：珍奶通膨怪獸 ＋ 30 年定存 vs 投資對比 -->
+        <div class="svg-box">
+          <svg viewBox="0 0 920 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="通貨膨脹與長期定存對比投資的購買力差異圖">
+            <rect width="920" height="355" rx="12" fill="#0b1220"/>
+
+            <!-- 左半：通膨怪獸（珍奶變貴） -->
+            <rect x="20" y="20" width="380" height="315" rx="14" fill="#171e2e" stroke="#f59e0b" stroke-width="1.6"/>
+            <text x="40" y="52" fill="#fde68a" font-size="17.5" font-weight="800">🧋 什麼是通貨膨脹？</text>
+            <text x="40" y="76" fill="#cbd5e1" font-size="14">同樣 100 元，20 年後越買越少</text>
+
+            <rect x="40" y="96" width="340" height="86" rx="12" fill="#0f172a" stroke="#334155"/>
+            <text x="58" y="126" fill="#93c5fd" font-size="15" font-weight="800">20 年前（一杯 ~30 元）</text>
+            <text x="58" y="164" fill="#f8fafc" font-size="22">🧋 🧋 🧋</text>
+            <text x="195" y="160" fill="#6ee7b7" font-size="16" font-weight="800">可買 3 杯</text>
+
+            <text x="210" y="206" fill="#f87171" font-size="14.5" font-weight="800" text-anchor="middle">⬇ 年通膨約 2%～3% ⬇</text>
+
+            <rect x="40" y="222" width="340" height="92" rx="12" fill="#231218" stroke="#ef4444"/>
+            <text x="58" y="252" fill="#fca5a5" font-size="15" font-weight="800">現在（一杯 ~65 元）</text>
+            <text x="58" y="294" fill="#f8fafc" font-size="22">🧋</text>
+            <text x="115" y="290" fill="#fca5a5" font-size="16" font-weight="800">只能買 1.5 杯</text>
+
+            <!-- 右半：10萬元放 30 年 -->
+            <rect x="420" y="20" width="480" height="315" rx="14" fill="#132238" stroke="#3b82f6" stroke-width="1.6"/>
+            <text x="442" y="52" fill="#f8fafc" font-size="17.5" font-weight="800">💰 10 萬元放 30 年結果對比</text>
+            <text x="442" y="76" fill="#94a3b8" font-size="14">現金 0% vs 定存 1.5% vs 指數 8%</text>
+
+            <text x="442" y="114" fill="#fca5a5" font-size="14.5" font-weight="800">📦 現金放抽屜（0%）</text>
+            <rect x="442" y="124" width="430" height="28" rx="7" fill="#0f172a"/>
+            <rect x="442" y="124" width="43" height="28" rx="7" fill="#ef4444"/>
+            <text x="496" y="143" fill="#fecaca" font-size="14" font-weight="800">10 萬（購買力剩 ~5 萬）</text>
+
+            <text x="442" y="182" fill="#93c5fd" font-size="14.5" font-weight="800">🏦 銀行定存（1.5%）</text>
+            <rect x="442" y="192" width="430" height="28" rx="7" fill="#0f172a"/>
+            <rect x="442" y="192" width="68" height="28" rx="7" fill="#3b82f6"/>
+            <text x="520" y="211" fill="#dbeafe" font-size="14" font-weight="800">約 15.6 萬（勉強抗通膨）</text>
+
+            <text x="442" y="250" fill="#6ee7b7" font-size="14.5" font-weight="800">📈 指數投資（年化 8%）</text>
+            <rect x="442" y="260" width="430" height="32" rx="7" fill="#0f172a"/>
+            <rect x="442" y="260" width="430" height="32" rx="7" fill="#10b981"/>
+            <text x="657" y="281" fill="#052e16" font-size="15.5" font-weight="900" text-anchor="middle">約 100.6 萬（翻 10 倍！）</text>
+
+            <text x="442" y="320" fill="#cbd5e1" font-size="13.5">※ 股市波動大，須長期持有度過股災。</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th>🏦 銀行定存</th>
+                <th>📈 大盤指數 ETF</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>長期年報酬</strong></td>
+                <td>約 1.5%～1.7%</td>
+                <td>歷史約 7%～10%（含息，不保證）</td>
+              </tr>
+              <tr>
+                <td><strong>波動風險</strong></td>
+                <td><span class="tag-good">幾乎不跌</span></td>
+                <td><span class="tag-warn">股災可跌 30%～50%</span></td>
+              </tr>
+              <tr>
+                <td><strong>抗通膨</strong></td>
+                <td>勉強打平</td>
+                <td>長期大幅勝出</td>
+              </tr>
+              <tr>
+                <td><strong>適用資金</strong></td>
+                <td><strong>急用金、3 年內要花</strong></td>
+                <td><strong>10 年以上閒錢</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 單元 4：盡早投資，享受複利 ========== -->
+    <section class="section" id="compounding">
+      <div class="section-head">
+        <span class="kicker kicker-em">UNIT 04・時間是最強超能力</span>
+        <h2>盡早投資，滾出「複利雪球」</h2>
+      </div>
+
+      <div class="card">
+        <div class="oneliner">
+          <span class="oneliner-icon">⛄</span>
+          <span>早 10 年起跑的「小早」，本金僅「小晚」的 1/3，最終反而大勝！</span>
+        </div>
+
+        <!-- SVG 5：小早 vs 小晚 經典故事圖 -->
+        <div class="svg-box">
+          <svg viewBox="0 0 920 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="小早15歲起跑與小晚25歲起跑的複利驚人差距圖">
+            <rect width="920" height="350" rx="12" fill="#0b1220"/>
+            <text x="26" y="34" fill="#f8fafc" font-size="18" font-weight="800">🏆 小早（15 歲起）vs 小晚（25 歲起）</text>
+            <text x="26" y="58" fill="#94a3b8" font-size="14">兩人每年初投入 3 萬元、年化 8% 複利，比拼 55 歲總資產</text>
+
+            <g stroke="#1e293b" stroke-width="1">
+              <line x1="80" y1="88" x2="620" y2="88"/>
+              <line x1="80" y1="142" x2="620" y2="142"/>
+              <line x1="80" y1="196" x2="620" y2="196"/>
+              <line x1="80" y1="250" x2="620" y2="250"/>
+              <line x1="80" y1="304" x2="620" y2="304"/>
+            </g>
+
+            <text x="72" y="93" fill="#94a3b8" font-size="13.5" text-anchor="end">500萬</text>
+            <text x="72" y="147" fill="#94a3b8" font-size="13.5" text-anchor="end">375萬</text>
+            <text x="72" y="201" fill="#94a3b8" font-size="13.5" text-anchor="end">250萬</text>
+            <text x="72" y="255" fill="#94a3b8" font-size="13.5" text-anchor="end">125萬</text>
+            <text x="72" y="309" fill="#94a3b8" font-size="13.5" text-anchor="end">0萬</text>
+
+            <text x="80" y="330" fill="#cbd5e1" font-size="14" font-weight="700" text-anchor="middle">15歲</text>
+            <text x="215" y="330" fill="#cbd5e1" font-size="14" font-weight="700" text-anchor="middle">25歲</text>
+            <text x="350" y="330" fill="#cbd5e1" font-size="14" font-weight="700" text-anchor="middle">35歲</text>
+            <text x="485" y="330" fill="#cbd5e1" font-size="14" font-weight="700" text-anchor="middle">45歲</text>
+            <text x="620" y="330" fill="#cbd5e1" font-size="14" font-weight="700" text-anchor="middle">55歲</text>
+
+            <line x1="215" y1="88" x2="215" y2="304" stroke="#10b981" stroke-width="1.4" stroke-dasharray="5 4"/>
+            <text x="224" y="108" fill="#6ee7b7" font-size="13.5" font-weight="700">25歲：小早停存、小晚起跑</text>
+
+            <path d="M80,304 C140,298 180,292 215,284 C280,272 315,266 350,260 C415,240 450,224 485,209 C545,175 585,134 620,100"
+                  fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="620" cy="100" r="6" fill="#10b981" stroke="#fff" stroke-width="2"/>
+
+            <path d="M215,304 C280,296 315,290 350,284 C415,268 450,254 485,240 C545,212 585,176 620,145"
+                  fill="none" stroke="#60a5fa" stroke-width="3.6" stroke-dasharray="8 5" stroke-linecap="round"/>
+            <circle cx="620" cy="145" r="6" fill="#60a5fa" stroke="#fff" stroke-width="2"/>
+
+            <g transform="translate(646, 82)">
+              <rect width="252" height="106" rx="12" fill="#0d2b22" stroke="#10b981" stroke-width="2"/>
+              <text x="16" y="30" fill="#6ee7b7" font-size="16" font-weight="900">🥇 小早（15～25歲）</text>
+              <text x="16" y="56" fill="#cbd5e1" font-size="14">存 10 年・本金 <tspan fill="#fde68a" font-weight="800">30 萬</tspan></text>
+              <text x="16" y="88" fill="#ffffff" font-size="22" font-weight="900">55 歲：472 萬</text>
+
+              <rect y="122" width="252" height="106" rx="12" fill="#132238" stroke="#60a5fa" stroke-width="1.8"/>
+              <text x="16" y="152" fill="#93c5fd" font-size="16" font-weight="900">🥈 小晚（25～55歲）</text>
+              <text x="16" y="178" fill="#cbd5e1" font-size="14">存 30 年・本金 <tspan fill="#fca5a5" font-weight="800">90 萬</tspan></text>
+              <text x="16" y="210" fill="#ffffff" font-size="22" font-weight="900">55 歲：367 萬</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 互動複利雪球機 -->
+        <h3 style="margin: 26px 0 14px; font-size: 1.25rem; color: var(--navy);">🎮 互動模擬：零用錢「複利雪球機」</h3>
+
+        <div class="sim-grid">
+          <div class="sim-controls">
+            <div class="btn-row" style="margin-bottom: 16px;">
+              <button type="button" class="pill-btn active" data-preset="kid">🎒 14 歲起跑</button>
+              <button type="button" class="pill-btn" data-preset="uni">🎓 20 歲起跑</button>
+              <button type="button" class="pill-btn" data-preset="late">💼 30 歲起跑</button>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-head">
+                <label for="sl-start">開始年齡</label>
+                <span class="ctrl-val" id="val-start">14 歲</span>
+              </div>
+              <input id="sl-start" type="range" min="10" max="40" step="1" value="14">
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-head">
+                <label for="sl-end">檢視年齡</label>
+                <span class="ctrl-val" id="val-end">55 歲</span>
+              </div>
+              <input id="sl-end" type="range" min="30" max="65" step="1" value="55">
+            </div>
+
+            <div class="ctrl-group" style="margin-bottom: 0;">
+              <div class="ctrl-head">
+                <label for="sl-monthly">每月投入</label>
+                <span class="ctrl-val" id="val-monthly">NT$ 2,000</span>
+              </div>
+              <input id="sl-monthly" type="range" min="500" max="10000" step="500" value="2000">
+            </div>
+
+            <div class="fun-box" id="sim-fun-text">
+              ✨ 計算中…
+            </div>
+          </div>
+
+          <div>
+            <div class="sim-kpis">
+              <div class="sim-kpi">
+                <span class="lbl">投入總本金</span>
+                <span class="num" id="out-principal">0 萬</span>
+              </div>
+              <div class="sim-kpi">
+                <span class="lbl">定存 (1.5%)</span>
+                <span class="num" id="out-deposit">0 萬</span>
+              </div>
+              <div class="sim-kpi win">
+                <span class="lbl">指數 (8%)</span>
+                <span class="num" id="out-invest">0 萬</span>
+              </div>
+            </div>
+
+            <div class="svg-box" style="margin-bottom: 0;">
+              <svg id="svg-snowball" viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="複利雪球機：本金、定存與指數投資三曲線互動圖"></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 72 法則速記卡 -->
+        <div class="rule72-box">
+          <div class="rule72-formula">
+            <span class="big">72 ÷ 年報酬 ≈ 翻倍年數</span>
+            <span style="font-size: 0.94rem; color: #cbd5e1;">速算「72 法則」</span>
+          </div>
+          <div style="font-size: 0.98rem; color: #e2e8f0;">
+            <div>🏦 定存 <strong>1.5%</strong>：72 ÷ 1.5 ＝ <strong>48 年</strong>翻 1 倍</div>
+            <div>📈 指數 <strong>8.0%</strong>：72 ÷ 8.0 ＝ <strong>9 年</strong>翻 1 倍（36 年有機會翻 <strong>16 倍</strong>）</div>
+          </div>
+        </div>
+      </div>
+      <!-- 底部課程導覽 -->
+      <nav class="lesson-pager" aria-label="課程前後頁切換">
+        <a class="pager-link" href="../index.html">← 回首頁</a>
+        <a class="pager-link" href="06_quiz.html">⭐ 挑戰小測驗</a>
+        <a class="pager-link next" href="01_index-etf.html">下一課：01 什麼是指數 ETF？ →</a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-disclaimer">
+        ⚠️ 本站內容僅供投資理財教學參考，非買賣建議；歷史績效不代表未來報酬。
+      </div>
+      <div>投資教學・指數學派系列｜00 投資是什麼</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===== 1. 珍珠奶茶店入股 vs 500強指數 互動圖解 ===== */
+      var shopSvg = document.getElementById('svg-shop');
+      var shopBtns = document.querySelectorAll('[data-shop]');
+
+      function renderShop(mode) {
+        if (mode === 'single') {
+          shopSvg.innerHTML =
+            '<rect width="920" height="270" rx="12" fill="#0b1220"/>' +
+            '<text x="26" y="36" fill="#fde68a" font-size="18" font-weight="800">🥤 情境 A：1 萬元只買 1 家珍奶店（單買個股）</text>' +
+            '<rect x="26" y="56" width="210" height="184" rx="14" fill="#132238" stroke="#3b82f6" stroke-width="1.8"/>' +
+            '<text x="131" y="92" fill="#93c5fd" font-size="16.5" font-weight="800" text-anchor="middle">你的 1 萬元</text>' +
+            '<text x="131" y="130" fill="#ffffff" font-size="28" text-anchor="middle">💰</text>' +
+            '<text x="131" y="168" fill="#cbd5e1" font-size="14.5" text-anchor="middle">占股 1% 小老闆</text>' +
+            '<text x="131" y="206" fill="#fde68a" font-size="14" font-weight="700" text-anchor="middle">單一籃子高風險</text>' +
+
+            '<path d="M248,148 L306,102" fill="none" stroke="#10b981" stroke-width="3"/>' +
+            '<path d="M248,148 L306,194" fill="none" stroke="#ef4444" stroke-width="3"/>' +
+
+            '<rect x="318" y="56" width="574" height="84" rx="12" fill="#0d2b22" stroke="#10b981" stroke-width="1.8"/>' +
+            '<text x="342" y="88" fill="#6ee7b7" font-size="16" font-weight="800">🌟 好運：爆紅開 10 家分店</text>' +
+            '<text x="342" y="120" fill="#e2e8f0" font-size="14.5">1% 股份漲成 10 萬元，還能領分紅！</text>' +
+
+            '<rect x="318" y="156" width="574" height="84" rx="12" fill="#2b1218" stroke="#ef4444" stroke-width="1.8"/>' +
+            '<text x="342" y="188" fill="#fca5a5" font-size="16" font-weight="800">💥 風險：競爭輸掉倒閉</text>' +
+            '<text x="342" y="220" fill="#e2e8f0" font-size="14.5">押錯單一公司，1 萬元可能重傷歸零！</text>';
+        } else {
+          shopSvg.innerHTML =
+            '<rect width="920" height="270" rx="12" fill="#0b1220"/>' +
+            '<text x="26" y="36" fill="#6ee7b7" font-size="18" font-weight="800">🏙️ 情境 B：1 萬元買「全市場 500 強」（指數 ETF）</text>' +
+            '<rect x="26" y="56" width="210" height="184" rx="14" fill="#0d2b22" stroke="#10b981" stroke-width="2"/>' +
+            '<text x="131" y="92" fill="#6ee7b7" font-size="16.5" font-weight="800" text-anchor="middle">你的 1 萬元</text>' +
+            '<text x="131" y="130" fill="#ffffff" font-size="28" text-anchor="middle">🧺</text>' +
+            '<text x="131" y="168" fill="#f8fafc" font-size="14.5" font-weight="700" text-anchor="middle">500 強迷你股東</text>' +
+            '<text x="131" y="206" fill="#fde68a" font-size="14" font-weight="700" text-anchor="middle">跨產業全分散</text>' +
+
+            '<path d="M248,148 L306,148" fill="none" stroke="#10b981" stroke-width="3.5"/>' +
+            '<polygon points="312,148 302,142 302,154" fill="#10b981"/>' +
+
+            '<rect x="318" y="56" width="574" height="184" rx="14" fill="#132238" stroke="#3b82f6" stroke-width="1.8"/>' +
+            '<text x="342" y="90" fill="#93c5fd" font-size="16.5" font-weight="800">🔄 自動「汰弱留強」機制</text>' +
+            '<rect x="342" y="108" width="164" height="62" rx="10" fill="#0d2b22" stroke="#10b981"/>' +
+            '<text x="424" y="134" fill="#6ee7b7" font-size="14.5" font-weight="800" text-anchor="middle">🏆 新王者崛起</text>' +
+            '<text x="424" y="158" fill="#e2e8f0" font-size="13.5" text-anchor="middle">自動納入加碼</text>' +
+
+            '<rect x="524" y="108" width="164" height="62" rx="10" fill="#2b1218" stroke="#ef4444"/>' +
+            '<text x="606" y="134" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">📉 衰敗公司</text>' +
+            '<text x="606" y="158" fill="#e2e8f0" font-size="13.5" text-anchor="middle">自動踢出名單</text>' +
+
+            '<rect x="706" y="108" width="164" height="62" rx="10" fill="#2b1f0e" stroke="#f59e0b"/>' +
+            '<text x="788" y="134" fill="#fde68a" font-size="14.5" font-weight="800" text-anchor="middle">😌 專心生活</text>' +
+            '<text x="788" y="158" fill="#e2e8f0" font-size="13.5" text-anchor="middle">不必天天猜股</text>' +
+
+            '<text x="342" y="214" fill="#f8fafc" font-size="15" font-weight="700">✅ 只要經濟持續進步，整體市場長期就能成長！</text>';
+        }
+      }
+
+      for (var i = 0; i < shopBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            for (var j = 0; j < shopBtns.length; j++) shopBtns[j].classList.remove('active');
+            btn.classList.add('active');
+            renderShop(btn.getAttribute('data-shop'));
+          });
+        })(shopBtns[i]);
+      }
+
+      /* ===== 2. 互動複利雪球機 ===== */
+      var slStart = document.getElementById('sl-start');
+      var slEnd = document.getElementById('sl-end');
+      var slMonthly = document.getElementById('sl-monthly');
+      var valStart = document.getElementById('val-start');
+      var valEnd = document.getElementById('val-end');
+      var valMonthly = document.getElementById('val-monthly');
+      var outPrincipal = document.getElementById('out-principal');
+      var outDeposit = document.getElementById('out-deposit');
+      var outInvest = document.getElementById('out-invest');
+      var simFunText = document.getElementById('sim-fun-text');
+      var snowballSvg = document.getElementById('svg-snowball');
+      var presetBtns = document.querySelectorAll('[data-preset]');
+
+      function fmtWan(ntd) {
+        var wan = ntd / 10000;
+        if (wan >= 100) return Math.round(wan).toLocaleString('zh-TW') + ' 萬';
+        return wan.toFixed(1) + ' 萬';
+      }
+
+      function simulateSnowball() {
+        var startAge = parseInt(slStart.value, 10);
+        var endAge = parseInt(slEnd.value, 10);
+        if (endAge <= startAge + 4) {
+          endAge = Math.min(65, startAge + 5);
+          slEnd.value = String(endAge);
+        }
+        var monthly = parseInt(slMonthly.value, 10);
+        var years = endAge - startAge;
+
+        valStart.textContent = startAge + ' 歲';
+        valEnd.textContent = endAge + ' 歲（' + years + ' 年）';
+        valMonthly.textContent = 'NT$ ' + monthly.toLocaleString('zh-TW');
+
+        var rDep = Math.pow(1 + 0.015, 1 / 12) - 1;
+        var rInv = Math.pow(1 + 0.08, 1 / 12) - 1;
+
+        var ptsP = [];
+        var ptsD = [];
+        var ptsI = [];
+        var curP = 0, curD = 0, curI = 0;
+
+        for (var y = 0; y <= years; y++) {
+          ptsP.push({ age: startAge + y, val: curP });
+          ptsD.push({ age: startAge + y, val: curD });
+          ptsI.push({ age: startAge + y, val: curI });
+          for (var m = 0; m < 12; m++) {
+            curP += monthly;
+            curD = (curD + monthly) * (1 + rDep);
+            curI = (curI + monthly) * (1 + rInv);
+          }
+        }
+
+        var finalP = ptsP[years].val;
+        var finalD = ptsD[years].val;
+        var finalI = ptsI[years].val;
+        var gainI = finalI - finalP;
+        var mult = finalP > 0 ? (finalI / finalP) : 1;
+
+        outPrincipal.textContent = fmtWan(finalP);
+        outDeposit.textContent = fmtWan(finalD);
+        outInvest.textContent = fmtWan(finalI);
+
+        var extraVsDep = finalI - finalD;
+        simFunText.textContent =
+          '⛄ ' + years + ' 年總本金 ' + fmtWan(finalP) +
+          '，複利多賺 ' + fmtWan(gainI) + '（本金 ' + mult.toFixed(1) +
+          ' 倍，勝定存 ' + fmtWan(extraVsDep) + '）';
+
+        // 繪製 SVG 三曲線
+        var W = 600, H = 320;
+        var padL = 74, padR = 26, padT = 36, padB = 46;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+        var maxV = Math.max(finalI * 1.12, 100000);
+
+        function sx(idx) { return padL + (idx / years) * plotW; }
+        function sy(v) { return padT + plotH - (v / maxV) * plotH; }
+        function buildPath(arr) {
+          return arr.map(function (pt, idx) {
+            return (idx === 0 ? 'M' : 'L') + sx(idx).toFixed(1) + ',' + sy(pt.val).toFixed(1);
+          }).join(' ');
+        }
+
+        var gridHtml = '';
+        for (var g = 0; g <= 4; g++) {
+          var gv = (maxV * g) / 4;
+          var gy = sy(gv);
+          gridHtml +=
+            '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#1e293b" stroke-width="1"/>' +
+            '<text x="' + (padL - 8) + '" y="' + (gy + 5).toFixed(1) + '" fill="#94a3b8" font-size="13.5" text-anchor="end">' + fmtWan(gv) + '</text>';
+        }
+
+        var xTicks = '';
+        var step = Math.max(1, Math.round(years / 4));
+        for (var xi = 0; xi <= years; xi += step) {
+          xTicks += '<text x="' + sx(xi).toFixed(1) + '" y="' + (H - 14) + '" fill="#cbd5e1" font-size="13.5" text-anchor="middle">' + (startAge + xi) + '歲</text>';
+        }
+        if (years % step !== 0) {
+          xTicks += '<text x="' + sx(years).toFixed(1) + '" y="' + (H - 14) + '" fill="#fde68a" font-size="13.5" font-weight="800" text-anchor="middle">' + endAge + '歲</text>';
+        }
+
+        var areaPath = buildPath(ptsI) + ' L' + sx(years).toFixed(1) + ',' + sy(0).toFixed(1) + ' L' + sx(0).toFixed(1) + ',' + sy(0).toFixed(1) + ' Z';
+
+        snowballSvg.innerHTML =
+          '<defs><linearGradient id="sb-area" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#10b981" stop-opacity="0.32"/>' +
+            '<stop offset="100%" stop-color="#10b981" stop-opacity="0.02"/>' +
+          '</linearGradient></defs>' +
+          '<rect width="' + W + '" height="' + H + '" rx="12" fill="#0b1220"/>' +
+          '<text x="' + padL + '" y="24" fill="#6ee7b7" font-size="14" font-weight="800">● 指數 8%</text>' +
+          '<text x="' + (padL + 110) + '" y="24" fill="#60a5fa" font-size="14" font-weight="700">● 定存 1.5%</text>' +
+          '<text x="' + (padL + 236) + '" y="24" fill="#94a3b8" font-size="14" font-weight="700">-- 總本金</text>' +
+          gridHtml +
+          xTicks +
+          '<path d="' + areaPath + '" fill="url(#sb-area)"/>' +
+          '<path d="' + buildPath(ptsP) + '" fill="none" stroke="#94a3b8" stroke-width="2.4" stroke-dasharray="5 4"/>' +
+          '<path d="' + buildPath(ptsD) + '" fill="none" stroke="#60a5fa" stroke-width="3"/>' +
+          '<path d="' + buildPath(ptsI) + '" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>' +
+          '<circle cx="' + sx(years).toFixed(1) + '" cy="' + sy(finalI).toFixed(1) + '" r="5.5" fill="#10b981" stroke="#fff" stroke-width="2"/>' +
+          '<circle cx="' + sx(years).toFixed(1) + '" cy="' + sy(finalD).toFixed(1) + '" r="4.5" fill="#60a5fa" stroke="#fff" stroke-width="1.6"/>';
+      }
+
+      slStart.addEventListener('input', simulateSnowball);
+      slEnd.addEventListener('input', simulateSnowball);
+      slMonthly.addEventListener('input', simulateSnowball);
+
+      var PRESETS = {
+        kid:  { start: 14, end: 55, monthly: 2000 },
+        uni:  { start: 20, end: 55, monthly: 3000 },
+        late: { start: 30, end: 55, monthly: 5000 }
+      };
+      for (var p = 0; p < presetBtns.length; p++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            for (var q = 0; q < presetBtns.length; q++) presetBtns[q].classList.remove('active');
+            btn.classList.add('active');
+            var cfg = PRESETS[btn.getAttribute('data-preset')];
+            slStart.value = String(cfg.start);
+            slEnd.value = String(cfg.end);
+            slMonthly.value = String(cfg.monthly);
+            simulateSnowball();
+          });
+        })(presetBtns[p]);
+      }
+
+      renderShop('single');
+      simulateSnowball();
+    })();
+  </script>
+<!-- WF_WIDESCREEN_SCRIPT_START -->
+  <script id="wf-widescreen-js">
+    (function () {
+      'use strict';
+      if (document.getElementById('wf-sidebar')) return;
+
+      var LS_FONT = 'agy_wf_large_font';
+      var LS_SIDEBAR = 'agy_wf_sidebar_collapsed';
+
+      // 預設關閉投影大字模式（除非使用者明確開啟過）
+      var savedFont = null;
+      try { savedFont = localStorage.getItem(LS_FONT); } catch (e) {}
+      var isLarge = (savedFont === '1');
+      document.documentElement.classList.toggle('wf-large-font', isLarge);
+
+      var savedCollapsed = false;
+      try { savedCollapsed = (localStorage.getItem(LS_SIDEBAR) === '1'); } catch (e) {}
+
+      document.body.classList.add('wf-wide-ready');
+      if (savedCollapsed && window.innerWidth > 1024) {
+        document.body.classList.add('wf-collapsed');
+      }
+
+      // 擷取既有導覽列連結（單一事實來源）
+      var navBrand = document.querySelector('.site-nav .nav-brand');
+      var homeHref = navBrand ? navBrand.getAttribute('href') : 'index.html';
+      var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.site-nav .nav-links a'));
+
+      // 收集本課章節
+      var tocItems = [];
+      var heroEl = document.querySelector('header.hero') || document.querySelector('header');
+      if (heroEl) {
+        if (!heroEl.id) heroEl.id = 'wf-top-hero';
+        var heroH1 = heroEl.querySelector('h1');
+        var heroTxt = heroH1 ? heroH1.textContent.replace(/\s+/g, ' ').trim() : '導論總覽';
+        if (heroTxt.length > 12) heroTxt = heroTxt.slice(0, 12) + '…';
+        tocItems.push({ id: heroEl.id, label: '00 導論・' + heroTxt, el: heroEl });
+      }
+
+      var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+      for (var i = 0; i < sections.length; i++) {
+        var sec = sections[i];
+        if (!sec.id) sec.id = 'wf-sec-' + (i + 1);
+        var label = '';
+        var kicker = sec.querySelector('.kicker, .section-kicker, .q-badge');
+        var h2 = sec.querySelector('h2');
+        var qText = sec.querySelector('.quote-text');
+        if (h2) {
+          var h2Txt = h2.textContent.replace(/\s+/g, ' ').trim();
+          var shortH2 = h2Txt.split('：')[0].split('？')[0].trim();
+          if (shortH2.length > 14) shortH2 = shortH2.slice(0, 14) + '…';
+          if (kicker) {
+            var kTxt = kicker.textContent.replace(/\s+/g, ' ').trim().split('・')[0].trim();
+            if (kTxt.length <= 10 && shortH2.indexOf(kTxt) === -1) {
+              label = kTxt + '・' + shortH2;
+            } else {
+              label = shortH2;
+            }
+          } else {
+            label = shortH2;
+          }
+        } else if (qText) {
+          var qt = qText.textContent.replace(/[「」\s]+/g, '').trim();
+          if (qt.length > 12) qt = qt.slice(0, 12) + '…';
+          var kq = kicker ? kicker.textContent.split('・')[0].trim() : ('金句 ' + (i + 1));
+          label = kq + '・' + qt;
+        } else {
+          var aria = sec.getAttribute('aria-label') || ('章節 ' + (i + 1));
+          label = aria.length > 15 ? aria.slice(0, 15) + '…' : aria;
+        }
+        if (label.length > 20) label = label.slice(0, 20) + '…';
+        tocItems.push({ id: sec.id, label: label, el: sec });
+      }
+
+      // 建立左欄 DOM
+      var aside = document.createElement('aside');
+      aside.id = 'wf-sidebar';
+      aside.className = 'wf-sidebar';
+      aside.setAttribute('aria-label', '寬螢幕課堂側邊導覽');
+
+      var tocHtml = tocItems.map(function (item, idx) {
+        return '<a class="wf-toc-link' + (idx === 0 ? ' is-active' : '') + '" href="#' + item.id + '" data-toc-id="' + item.id + '">' +
+               '<span class="wf-toc-dot"></span><span>' + item.label + '</span></a>';
+      }).join('');
+
+      var courseHtml = navAnchors.map(function (a) {
+        var isAct = a.classList.contains('active');
+        return '<a class="wf-course-link' + (isAct ? ' is-active' : '') + '" href="' + a.getAttribute('href') + '">' +
+               a.textContent.trim() + '</a>';
+      }).join('');
+
+      aside.innerHTML =
+        '<a class="wf-brand" href="' + homeHref + '">' +
+          '<span class="wf-brand-badge">指</span>' +
+          '<div>' +
+            '<div class="wf-brand-title">投資教學・指數學派</div>' +
+            '<div class="wf-brand-sub">寬螢幕課堂教學版</div>' +
+          '</div>' +
+        '</a>' +
+        '<div class="wf-controls">' +
+          '<button type="button" class="wf-ctrl-btn' + (isLarge ? ' is-on' : '') + '" id="wf-btn-font" aria-pressed="' + (isLarge ? 'true' : 'false') + '">' +
+            '<span>📽️ 投影大字模式</span>' +
+            '<span class="wf-ctrl-state" id="wf-font-state">' + (isLarge ? '開啟中' : '標準字') + '</span>' +
+          '</button>' +
+          '<button type="button" class="wf-ctrl-btn" id="wf-btn-toggle">' +
+            '<span>◧ 收合側欄</span>' +
+            '<span class="wf-ctrl-state">全寬畫布</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="wf-group">' +
+          '<div class="wf-group-title">本課章節導覽</div>' +
+          '<div class="wf-toc-list" id="wf-toc-list">' + tocHtml + '</div>' +
+        '</div>' +
+        '<div class="wf-group">' +
+          '<div class="wf-group-title">系列課程選單</div>' +
+          '<div class="wf-course-list" id="wf-course-list">' + courseHtml + '</div>' +
+        '</div>';
+
+      var expandBtn = document.createElement('button');
+      expandBtn.type = 'button';
+      expandBtn.id = 'wf-expand-btn';
+      expandBtn.className = 'wf-expand-btn';
+      expandBtn.innerHTML = '◨ 展開側欄';
+
+      var backdrop = document.createElement('div');
+      backdrop.className = 'wf-backdrop';
+      backdrop.id = 'wf-backdrop';
+
+      document.body.insertBefore(backdrop, document.body.firstChild);
+      document.body.insertBefore(expandBtn, document.body.firstChild);
+      document.body.insertBefore(aside, document.body.firstChild);
+
+      // 投影大字模式切換
+      var btnFont = document.getElementById('wf-btn-font');
+      var fontState = document.getElementById('wf-font-state');
+      btnFont.addEventListener('click', function () {
+        isLarge = !isLarge;
+        document.documentElement.classList.toggle('wf-large-font', isLarge);
+        btnFont.classList.toggle('is-on', isLarge);
+        btnFont.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+        fontState.textContent = isLarge ? '開啟中' : '標準字';
+        try { localStorage.setItem(LS_FONT, isLarge ? '1' : '0'); } catch (e) {}
+      });
+
+      // 收合／展開側欄
+      var btnToggle = document.getElementById('wf-btn-toggle');
+      btnToggle.addEventListener('click', function () {
+        if (window.innerWidth <= 1024) {
+          document.body.classList.remove('wf-mobile-open');
+        } else {
+          document.body.classList.add('wf-collapsed');
+          try { localStorage.setItem(LS_SIDEBAR, '1'); } catch (e) {}
+        }
+      });
+      expandBtn.addEventListener('click', function () {
+        if (window.innerWidth <= 1024) {
+          document.body.classList.add('wf-mobile-open');
+        } else {
+          document.body.classList.remove('wf-collapsed');
+          try { localStorage.setItem(LS_SIDEBAR, '0'); } catch (e) {}
+        }
+      });
+      backdrop.addEventListener('click', function () {
+        document.body.classList.remove('wf-mobile-open');
+      });
+
+      // 點擊章節連結（手機自動收起抽屜）
+      var tocLinks = Array.prototype.slice.call(aside.querySelectorAll('.wf-toc-link'));
+      function setActiveToc(id) {
+        for (var k = 0; k < tocLinks.length; k++) {
+          tocLinks[k].classList.toggle('is-active', tocLinks[k].getAttribute('data-toc-id') === id);
+        }
+      }
+      for (var t = 0; t < tocLinks.length; t++) {
+        (function (lnk) {
+          lnk.addEventListener('click', function () {
+            setActiveToc(lnk.getAttribute('data-toc-id'));
+            document.body.classList.remove('wf-mobile-open');
+          });
+        })(tocLinks[t]);
+      }
+
+      // ScrollSpy 自動追蹤目前章節
+      var ticking = false;
+      function updateScrollSpy() {
+        ticking = false;
+        var currentId = tocItems.length ? tocItems[0].id : '';
+        var offset = 140;
+        for (var s = 0; s < tocItems.length; s++) {
+          var rect = tocItems[s].el.getBoundingClientRect();
+          if (rect.top <= offset) {
+            currentId = tocItems[s].id;
+          }
+        }
+        if (currentId) setActiveToc(currentId);
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateScrollSpy);
+        }
+      }, { passive: true });
+    })();
+  </script>
+<!-- WF_WIDESCREEN_SCRIPT_END -->
+<!-- THEME_SCRIPT_START -->
+  <script id="site-theme-script">
+    (function () {
+      var LS_KEY = 'stock_index_theme';
+
+      function getCurrentTheme() {
+        return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      }
+
+      function syncThemeUI(theme) {
+        var isDark = theme === 'dark';
+        var wfBtn = document.getElementById('wf-btn-theme');
+        if (wfBtn) {
+          wfBtn.classList.toggle('is-on', isDark);
+          wfBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          var lbl = wfBtn.querySelector('.wf-theme-label');
+          var st = wfBtn.querySelector('.wf-ctrl-state');
+          if (lbl) lbl.textContent = isDark ? '🌙 深色模式' : '☀️ 淺色模式';
+          if (st) st.textContent = isDark ? '深色中' : '淺色中';
+        }
+        var navBtn = document.getElementById('nav-btn-theme');
+        if (navBtn) {
+          navBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          navBtn.textContent = isDark ? '☀️ 淺色' : '🌙 深色';
+          navBtn.title = isDark ? '切換為淺色版' : '切換為深色版';
+        }
+        var floatBtn = document.getElementById('wf-float-theme');
+        if (floatBtn) {
+          floatBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          floatBtn.textContent = isDark ? '☀️ 淺色' : '🌙 深色';
+          floatBtn.title = isDark ? '切換為淺色版' : '切換為深色版';
+        }
+      }
+
+      function applyTheme(theme, persist) {
+        var next = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        if (persist) {
+          try { localStorage.setItem(LS_KEY, next); } catch (e) {}
+        }
+        syncThemeUI(next);
+      }
+
+      function toggleTheme() {
+        applyTheme(getCurrentTheme() === 'dark' ? 'light' : 'dark', true);
+      }
+
+      // 1. 注入左側固定導覽欄的深淺色切換按鈕
+      var wfControls = document.querySelector('#wf-sidebar .wf-controls');
+      if (wfControls && !document.getElementById('wf-btn-theme')) {
+        var wfBtn = document.createElement('button');
+        wfBtn.type = 'button';
+        wfBtn.id = 'wf-btn-theme';
+        wfBtn.className = 'wf-ctrl-btn';
+        wfBtn.innerHTML = '<span class="wf-theme-label">☀️ 淺色模式</span><span class="wf-ctrl-state">淺色中</span>';
+        wfBtn.addEventListener('click', toggleTheme);
+        var wfToggle = document.getElementById('wf-btn-toggle');
+        if (wfToggle && wfToggle.parentNode === wfControls) {
+          wfControls.insertBefore(wfBtn, wfToggle);
+        } else {
+          wfControls.appendChild(wfBtn);
+        }
+      }
+
+      // 2. 注入頂部導覽列的主題切換按鈕（手機／平板／窄視窗）
+      var navLinks = document.querySelector('.site-nav .nav-links');
+      if (navLinks && !document.getElementById('nav-btn-theme')) {
+        var navBtn = document.createElement('button');
+        navBtn.type = 'button';
+        navBtn.id = 'nav-btn-theme';
+        navBtn.className = 'nav-theme-btn';
+        navBtn.addEventListener('click', toggleTheme);
+        navLinks.appendChild(navBtn);
+      }
+
+      // 3. 注入側欄收合時的浮動主題切換按鈕
+      var expandBtn = document.getElementById('wf-expand-btn');
+      if (expandBtn && !document.getElementById('wf-float-theme')) {
+        var floatBtn = document.createElement('button');
+        floatBtn.type = 'button';
+        floatBtn.id = 'wf-float-theme';
+        floatBtn.className = 'wf-float-theme';
+        floatBtn.addEventListener('click', toggleTheme);
+        expandBtn.parentNode.insertBefore(floatBtn, expandBtn.nextSibling);
+      }
+
+      // 初始化按鈕文字與跨分頁同步
+      syncThemeUI(getCurrentTheme());
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === LS_KEY && (ev.newValue === 'dark' || ev.newValue === 'light')) {
+          applyTheme(ev.newValue, false);
+        }
+      });
+    })();
+  </script>
+<!-- THEME_SCRIPT_END -->
+</body>
+</html>

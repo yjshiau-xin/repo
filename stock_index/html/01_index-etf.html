@@ -1,0 +1,2730 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- THEME_INIT_START -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('stock_index_theme');
+        var theme = (saved === 'light') ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- THEME_INIT_END -->
+  <title>01 什麼是指數 ETF？台美大盤、市值型與規模實證｜投資教學</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --navy-3: #334155;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --coral: #dc2626;
+      --coral-bg: #fef2f2;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --indigo: #4f46e5;
+      --indigo-bg: #eef2ff;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== 全站共用頂部導覽列（12 個連結） ===== */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.04rem;
+      white-space: nowrap;
+    }
+    .nav-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #10b981, #2563eb);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 900;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 9px;
+      transition: background 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    .nav-links a.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+    }
+    .nav-links a.nav-quiz {
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+    .nav-links a.nav-quiz:hover {
+      background: rgba(251, 191, 36, 0.15);
+      color: #fef3c7;
+    }
+
+    /* ===== Hero 區塊 ===== */
+    .hero {
+      background: radial-gradient(circle at 82% 18%, rgba(37, 99, 235, 0.24), transparent 46%),
+                  radial-gradient(circle at 12% 88%, rgba(16, 185, 129, 0.22), transparent 46%),
+                  linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      padding: 46px 20px 54px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.94fr 1.16fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #93c5fd;
+      background: rgba(37, 99, 235, 0.18);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.95rem, 3.3vw, 2.65rem);
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #6ee7b7, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-lead {
+      font-size: 1.04rem;
+      color: #cbd5e1;
+      margin: 0 0 22px;
+      max-width: 520px;
+    }
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .hero-kpi {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .hero-kpi strong {
+      display: block;
+      font-size: 1.02rem;
+      color: #6ee7b7;
+      margin-bottom: 2px;
+    }
+    .hero-kpi span {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+    .hero-visual {
+      background: rgba(11, 18, 32, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+    }
+    .hero-visual svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===== 主內容區 ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 38px 20px 64px;
+    }
+    .section {
+      margin-bottom: 42px;
+      scroll-margin-top: 84px;
+    }
+    .section-head {
+      margin-bottom: 18px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .kicker-em { background: var(--emerald-bg); color: var(--emerald); }
+    .kicker-bl { background: var(--blue-bg); color: var(--blue); }
+    .kicker-am { background: var(--amber-bg); color: var(--amber); }
+    .kicker-in { background: var(--indigo-bg); color: var(--indigo); }
+    .kicker-co { background: var(--coral-bg); color: var(--coral); }
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .oneliner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--emerald-bg);
+      border: 1.5px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-weight: 700;
+      color: #065f46;
+      font-size: 1rem;
+    }
+    .oneliner.blue {
+      background: var(--blue-bg);
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+    .oneliner.amber {
+      background: var(--amber-bg);
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .oneliner.coral {
+      background: var(--coral-bg);
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+    .oneliner-icon {
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .pill-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--navy-3);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pill-btn:hover {
+      border-color: var(--navy-3);
+      color: var(--navy);
+    }
+    .pill-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+    }
+
+    .svg-box {
+      background: #0b1220;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .mini-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .mini-card.em { border-top: 4px solid #10b981; }
+    .mini-card.bl { border-top: 4px solid #3b82f6; }
+    .mini-card.am { border-top: 4px solid #f59e0b; }
+    .mini-card.co { border-top: 4px solid #ef4444; }
+    .mini-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: var(--navy);
+    }
+    .mini-card ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+    }
+    .mini-card li { margin-bottom: 6px; }
+
+    /* 比較表 */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-top: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      font-size: 0.98rem;
+    }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 800;
+    }
+    tr:last-child td { border-bottom: none; }
+    .tag-good {
+      display: inline-block;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+    .tag-warn {
+      display: inline-block;
+      background: var(--amber-bg);
+      color: var(--amber);
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+    .tag-bad {
+      display: inline-block;
+      background: var(--coral-bg);
+      color: var(--coral);
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    /* 大字統計卡 */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      text-align: center;
+    }
+    .stat-card.hl {
+      background: var(--emerald-bg);
+      border-color: #6ee7b7;
+    }
+    .stat-card .lbl {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .stat-card .val {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .stat-card.hl .val { color: var(--emerald); }
+    .stat-card .sub {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      margin-top: 3px;
+    }
+
+    /* 警示框 */
+    .alert-box {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #fffbeb, #fef2f2);
+      border: 1.5px solid #fca5a5;
+      border-radius: 14px;
+      padding: 16px 20px;
+      color: #7f1d1d;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    /* 底部課程導覽 */
+    .lesson-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+    .pager-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      transition: all 0.16s ease;
+    }
+    .pager-link:hover {
+      border-color: var(--navy);
+      transform: translateY(-1px);
+    }
+    .pager-link.next {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    /* ===== 全站共用頁尾 ===== */
+    .site-footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 28px 20px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 0.94rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-disclaimer {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.94rem;
+    }
+
+    /* 數學實例算式卡 */
+    .math-panel {
+      margin-top: 24px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+    .math-panel h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: var(--navy);
+    }
+    .math-setup {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 16px;
+    }
+    .math-firm {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .math-firm.big { border-left: 5px solid var(--emerald); }
+    .math-firm.small { border-left: 5px solid var(--amber); }
+    .math-formula {
+      background: #0b1220;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+    .math-formula strong.bad { color: #fca5a5; }
+    .math-formula strong.good { color: #6ee7b7; }
+    .math-takeaway {
+      margin-top: 14px;
+      background: var(--emerald-bg);
+      border: 1.5px solid #6ee7b7;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-weight: 800;
+      color: #065f46;
+      font-size: 0.96rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-inner, .grid-3, .grid-2, .stat-row, .math-setup { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .hero-kpis { grid-template-columns: 1fr; }
+    }
+  </style>
+<!-- WF_WIDESCREEN_STYLE_START -->
+  <style id="wf-widescreen-css">
+    /* ===== 寬螢幕課堂教學版 ＋ 左欄導覽 ＋ 投影大字模式（預設開啟） ===== */
+    html.wf-large-font {
+      font-size: 21px !important;
+    }
+    body.wf-wide-ready {
+      padding-left: 288px;
+      transition: padding-left 0.22s ease;
+    }
+    body.wf-wide-ready.wf-collapsed {
+      padding-left: 0;
+    }
+    body.wf-wide-ready .site-nav {
+      display: none !important;
+    }
+    body.wf-wide-ready .hero-inner,
+    body.wf-wide-ready .container,
+    body.wf-wide-ready .footer-inner {
+      max-width: 1620px !important;
+      width: 100%;
+    }
+    body.wf-wide-ready .container {
+      padding-left: 36px;
+      padding-right: 36px;
+    }
+    body.wf-wide-ready .hero {
+      padding-left: 36px;
+      padding-right: 36px;
+    }
+    body.wf-wide-ready .site-footer {
+      padding-left: 36px;
+      padding-right: 36px;
+    }
+
+    /* 左側固定導覽欄（字級採固定 px，不受大字模式影響） */
+    .wf-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 288px;
+      z-index: 900;
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      box-shadow: 2px 0 18px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #0f172a;
+      transition: transform 0.22s ease;
+    }
+    body.wf-collapsed .wf-sidebar {
+      transform: translateX(-100%);
+    }
+
+    .wf-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 18px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      text-decoration: none;
+      color: inherit;
+    }
+    .wf-brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0d9488, #2563eb);
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+    }
+    .wf-brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    .wf-brand-sub {
+      font-size: 12.5px;
+      color: #64748b;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .wf-controls {
+      padding: 14px 16px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .wf-ctrl-btn {
+      appearance: none;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .wf-ctrl-btn:hover {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+    .wf-ctrl-btn.is-on {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.26);
+    }
+    .wf-ctrl-btn.is-on:hover {
+      background: #115e59;
+      border-color: #115e59;
+    }
+    .wf-ctrl-state {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.88;
+    }
+
+    .wf-group {
+      padding: 14px 14px 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .wf-group:last-child {
+      border-bottom: none;
+      padding-bottom: 24px;
+    }
+    .wf-group-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #64748b;
+      letter-spacing: 0.04em;
+      padding: 0 8px 8px;
+    }
+
+    .wf-toc-list,
+    .wf-course-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .wf-toc-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      text-decoration: none;
+      color: #334155;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wf-toc-link:hover {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .wf-toc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+    .wf-toc-link.is-active {
+      background: #ecfdf5;
+      border-color: #99f6e4;
+      color: #0f766e;
+      font-weight: 800;
+    }
+    .wf-toc-link.is-active .wf-toc-dot {
+      background: #0f766e;
+    }
+
+    .wf-course-link {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      text-decoration: none;
+      color: #334155;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+    .wf-course-link:hover {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .wf-course-link.is-active {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #1d4ed8;
+      font-weight: 800;
+    }
+
+    /* 收合後浮動展開按鈕 */
+    .wf-expand-btn {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 910;
+      appearance: none;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      cursor: pointer;
+    }
+    .wf-expand-btn:hover {
+      background: #ffffff;
+      border-color: #0f766e;
+      color: #0f766e;
+    }
+    body.wf-collapsed .wf-expand-btn {
+      display: inline-flex;
+    }
+
+    /* 手機／平板抽屜模式 */
+    .wf-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 890;
+    }
+    @media (max-width: 1024px) {
+      body.wf-wide-ready {
+        padding-left: 0 !important;
+      }
+      body.wf-wide-ready .container,
+      body.wf-wide-ready .hero,
+      body.wf-wide-ready .site-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      .wf-sidebar {
+        transform: translateX(-100%);
+      }
+      body.wf-mobile-open .wf-sidebar {
+        transform: translateX(0);
+      }
+      body.wf-mobile-open .wf-backdrop {
+        display: block;
+      }
+      .wf-expand-btn {
+        display: inline-flex;
+      }
+      body.wf-mobile-open .wf-expand-btn {
+        display: none;
+      }
+    }
+  </style>
+<!-- WF_WIDESCREEN_STYLE_END -->
+<!-- THEME_STYLE_START -->
+  <style id="site-theme-css">
+    /* ===== Dark / Light 雙主題系統 ===== */
+    html[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    /* ===== 淺色模式：Hero 區塊與頂部導覽列改為清爽淺色系 ===== */
+    html[data-theme="light"] .site-nav {
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    html[data-theme="light"] .nav-brand {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .nav-links a {
+      color: #334155;
+    }
+    html[data-theme="light"] .nav-links a:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    html[data-theme="light"] .nav-links a.active {
+      color: #ffffff;
+    }
+    html[data-theme="light"] .nav-links a.nav-quiz {
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+    html[data-theme="light"] .nav-links a.nav-quiz:hover {
+      background: #fffbeb;
+      color: #92400e;
+    }
+    html[data-theme="light"] .nav-links a.active.nav-quiz {
+      color: #ffffff;
+    }
+    html[data-theme="light"] .nav-theme-btn {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    html[data-theme="light"] .nav-theme-btn:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+    }
+
+    html[data-theme="light"] .hero {
+      background: radial-gradient(circle at 82% 16%, rgba(16, 185, 129, 0.12), transparent 46%),
+                  radial-gradient(circle at 14% 85%, rgba(37, 99, 235, 0.11), transparent 46%),
+                  linear-gradient(135deg, #f8fbff 0%, #eef5ff 55%, #f0fdf4 100%);
+      color: #0f172a;
+      border-bottom: 1px solid #dbe4f0;
+    }
+    html[data-theme="light"] .hero .eyebrow {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+    html[data-theme="light"] .hero .warning-pill {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+    html[data-theme="light"] .hero h1 {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .hero h1 span {
+      background: linear-gradient(90deg, #059669, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html[data-theme="light"] .hero h1 .hl-em {
+      background: none;
+      -webkit-text-fill-color: #059669;
+      color: #059669;
+    }
+    html[data-theme="light"] .hero h1 .hl-bl,
+    html[data-theme="light"] .hero h1 .hl-voo {
+      background: none;
+      -webkit-text-fill-color: #2563eb;
+      color: #2563eb;
+    }
+    html[data-theme="light"] .hero h1 .hl-sso {
+      background: none;
+      -webkit-text-fill-color: #ea580c;
+      color: #ea580c;
+    }
+    html[data-theme="light"] .hero-lead {
+      color: #334155;
+    }
+    html[data-theme="light"] .hero-verdict {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: #cbd5e1;
+      color: #1e293b;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    html[data-theme="light"] .hero-verdict strong {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .pillar-chip,
+    html[data-theme="light"] .hero-kpi,
+    html[data-theme="light"] .hero-stat,
+    html[data-theme="light"] .stat-chip,
+    html[data-theme="light"] .hero-draw-box {
+      background: #ffffff;
+      border-color: #dbe4f0;
+      color: #0f172a;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    html[data-theme="light"] .pillar-chip strong,
+    html[data-theme="light"] .hero-kpi strong,
+    html[data-theme="light"] .hero-kpi .val,
+    html[data-theme="light"] .hero-stat strong,
+    html[data-theme="light"] .stat-chip strong,
+    html[data-theme="light"] .hero-draw-quote {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .pillar-chip span,
+    html[data-theme="light"] .hero-kpi span,
+    html[data-theme="light"] .hero-kpi .label,
+    html[data-theme="light"] .hero-kpi .sub,
+    html[data-theme="light"] .hero-stat span,
+    html[data-theme="light"] .stat-chip span,
+    html[data-theme="light"] .hero-draw-note {
+      color: #475569;
+    }
+    html[data-theme="light"] .hero-kpi.amber strong,
+    html[data-theme="light"] .hero-stat.amber strong,
+    html[data-theme="light"] .hero-kpi.warn .val {
+      color: #b45309;
+    }
+    html[data-theme="light"] .hero-kpi.coral strong,
+    html[data-theme="light"] .hero-kpi.bad .val {
+      color: #b91c1c;
+    }
+    html[data-theme="light"] .hero-kpi.good .val {
+      color: #047857;
+    }
+    html[data-theme="light"] .hero-cta-ghost,
+    html[data-theme="light"] .hero-btn.secondary,
+    html[data-theme="light"] .hero-anchors a,
+    html[data-theme="light"] .toc-pills a {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    html[data-theme="light"] .hero-cta-ghost:hover,
+    html[data-theme="light"] .hero-btn.secondary:hover,
+    html[data-theme="light"] .hero-anchors a:hover,
+    html[data-theme="light"] .toc-pills a:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+    html[data-theme="light"] .hero-visual {
+      background: #ffffff;
+      border-color: #dbe4f0;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-soft: #1b2640;
+      --navy: #f1f5f9;
+      --navy-2: #e2e8f0;
+      --navy-3: #cbd5e1;
+      --ink: #e2e8f0;
+      --ink-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #26334d;
+      --emerald: #34d399;
+      --emerald-light: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.15);
+      --amber: #fbbf24;
+      --amber-light: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --coral: #f87171;
+      --coral-light: #f87171;
+      --coral-bg: rgba(239, 68, 68, 0.16);
+      --blue: #60a5fa;
+      --blue-light: #60a5fa;
+      --blue-bg: rgba(59, 130, 246, 0.16);
+      --indigo: #818cf8;
+      --indigo-bg: rgba(99, 102, 241, 0.18);
+      --teal: #2dd4bf;
+      --teal-bg: rgba(20, 184, 166, 0.16);
+      --sso: #fb923c;
+      --sso-dark: #fdba74;
+      --sso-bg: rgba(249, 115, 22, 0.16);
+      --purple: #a78bfa;
+      --slate: #94a3b8;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+      --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.56);
+    }
+
+    /* 頂部導覽列主題切換鈕（窄螢幕／手機版） */
+    .nav-theme-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      margin-left: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f1f5f9;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+    .nav-theme-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(226, 232, 240, 0.6);
+    }
+
+    /* 全寬簡報模式（側欄收合時）的浮動主題鈕 */
+    .wf-float-theme {
+      position: fixed;
+      top: 14px;
+      left: 126px;
+      z-index: 950;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+      backdrop-filter: blur(8px);
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    body.wf-wide-ready.wf-collapsed .wf-float-theme {
+      display: inline-flex;
+    }
+    @media (max-width: 1024px) {
+      body.wf-wide-ready .wf-float-theme {
+        display: inline-flex;
+        top: 12px;
+        left: 122px;
+      }
+    }
+
+    /* ===== 深色模式：左側固定導覽欄與浮動按鈕 ===== */
+    html[data-theme="dark"] .wf-sidebar {
+      background: #0f172a;
+      border-right-color: #1e293b;
+      box-shadow: 2px 0 24px rgba(0, 0, 0, 0.48);
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] .wf-brand,
+    html[data-theme="dark"] .wf-controls {
+      border-bottom-color: #1e293b;
+    }
+    html[data-theme="dark"] .wf-brand-title {
+      color: #f8fafc;
+    }
+    html[data-theme="dark"] .wf-brand-sub,
+    html[data-theme="dark"] .wf-group-title {
+      color: #94a3b8;
+    }
+    html[data-theme="dark"] .wf-ctrl-btn {
+      background: #131c31;
+      border-color: #26334d;
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] .wf-ctrl-btn:hover {
+      background: #1b2640;
+      border-color: #475569;
+    }
+    html[data-theme="dark"] .wf-ctrl-btn.is-on {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #6ee7b7;
+    }
+    html[data-theme="dark"] .wf-ctrl-btn.is-on .wf-ctrl-state {
+      background: #059669;
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .wf-ctrl-state {
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+    html[data-theme="dark"] .wf-toc-link,
+    html[data-theme="dark"] .wf-course-link {
+      color: #cbd5e1;
+    }
+    html[data-theme="dark"] .wf-toc-link:hover,
+    html[data-theme="dark"] .wf-course-link:hover {
+      background: #1b2640;
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .wf-toc-link.is-active {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+    html[data-theme="dark"] .wf-course-link.is-active {
+      background: rgba(99, 102, 241, 0.22);
+      color: #c7d2fe;
+    }
+    html[data-theme="dark"] .wf-expand-btn,
+    html[data-theme="dark"] .wf-float-theme {
+      background: rgba(15, 23, 42, 0.94);
+      border-color: #334155;
+      color: #f1f5f9;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    html[data-theme="dark"] .wf-expand-btn:hover,
+    html[data-theme="dark"] .wf-float-theme:hover {
+      background: #1e293b;
+      border-color: #64748b;
+    }
+
+    /* ===== 深色模式：頁尾與原本使用 var(--navy) 當底色的元件 ===== */
+    html[data-theme="dark"] .site-footer {
+      background: #070b14;
+      border-top: 1px solid #1e293b;
+      color: #cbd5e1;
+    }
+    html[data-theme="dark"] th,
+    html[data-theme="dark"] .compare-table thead th {
+      background: #1e293b;
+      color: #f8fafc;
+      border-bottom-color: #334155;
+    }
+    html[data-theme="dark"] .tl-stat-box,
+    html[data-theme="dark"] .book-quote,
+    html[data-theme="dark"] .inspect-bar {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #f1f5f9;
+    }
+    html[data-theme="dark"] .ctrl-btn.is-active,
+    html[data-theme="dark"] .ctrl-btn.active,
+    html[data-theme="dark"] .pill-btn.active,
+    html[data-theme="dark"] .pill-btn.on,
+    html[data-theme="dark"] .tl-pill.active,
+    html[data-theme="dark"] .region-pill.is-active,
+    html[data-theme="dark"] .region-pill:hover,
+    html[data-theme="dark"] .toggle-btn:hover,
+    html[data-theme="dark"] .mode-tab.active,
+    html[data-theme="dark"] .q-dot-btn.is-current,
+    html[data-theme="dark"] .fb-review-link:hover,
+    html[data-theme="dark"] .book-lesson-link:hover,
+    html[data-theme="dark"] .review-cta,
+    html[data-theme="dark"] .slider-val,
+    html[data-theme="dark"] .sum-check,
+    html[data-theme="dark"] .q-num-pill {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    /* ===== 深色模式：硬編碼淺色背景元件覆寫 ===== */
+    html[data-theme="dark"] table,
+    html[data-theme="dark"] .table-wrap,
+    html[data-theme="dark"] .pager-link,
+    html[data-theme="dark"] .math-firm,
+    html[data-theme="dark"] .crash-asset-box,
+    html[data-theme="dark"] .crash-insight,
+    html[data-theme="dark"] .tier-item,
+    html[data-theme="dark"] .split-stat,
+    html[data-theme="dark"] .region-pill,
+    html[data-theme="dark"] .pill-btn,
+    html[data-theme="dark"] .q-dot-btn,
+    html[data-theme="dark"] .opt-idx,
+    html[data-theme="dark"] .fb-review-link,
+    html[data-theme="dark"] .review-cta.sec,
+    html[data-theme="dark"] .ctrl-btn:hover {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    html[data-theme="dark"] .compare-table td:first-child,
+    html[data-theme="dark"] tr:hover td {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    html[data-theme="dark"] .alert-banner {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.16) 0%, rgba(245, 158, 11, 0.14) 100%);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+    html[data-theme="dark"] .alert-banner h2 {
+      color: #fca5a5;
+    }
+    html[data-theme="dark"] .alert-banner p {
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] .fun-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(16, 185, 129, 0.14));
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    html[data-theme="dark"] .alert-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(239, 68, 68, 0.16));
+      border-color: rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+    }
+    html[data-theme="dark"] .timeline-detail {
+      background: linear-gradient(135deg, #131c31 0%, #1b2640 100%);
+      border-color: var(--border);
+    }
+    html[data-theme="dark"] .crash-detail-panel {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.12) 0%, #131c31 55%, rgba(59, 130, 246, 0.14) 100%);
+      border-color: var(--border);
+    }
+    html[data-theme="dark"] .rank-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, #131c31 55%, rgba(16, 185, 129, 0.15) 100%);
+      border-color: var(--border);
+    }
+    html[data-theme="dark"] .book-card.ps-card {
+      background: linear-gradient(180deg, #131c31 0%, #18223d 100%);
+    }
+    html[data-theme="dark"] .book-card.coral {
+      background: linear-gradient(180deg, #131c31 0%, #241822 100%);
+    }
+    html[data-theme="dark"] .badge-indigo {
+      background: rgba(99, 102, 241, 0.2);
+      color: #c7d2fe;
+    }
+    html[data-theme="dark"] .notice-date {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+    }
+    html[data-theme="dark"] .q-topic-pill.tl {
+      background: rgba(20, 184, 166, 0.18);
+      color: #5eead4;
+    }
+    html[data-theme="dark"] .q-topic-pill.cy {
+      background: rgba(6, 182, 212, 0.18);
+      color: #67e8f9;
+    }
+    html[data-theme="dark"] .q-topic-pill.in {
+      background: rgba(139, 92, 246, 0.2);
+      color: #c4b5fd;
+    }
+    html[data-theme="dark"] .q-topic-pill.sk {
+      background: rgba(14, 165, 233, 0.18);
+      color: #7dd3fc;
+    }
+
+    /* ===== 深色模式：硬編碼深色語意文字提亮（確保高對比） ===== */
+    html[data-theme="dark"] .oneliner,
+    html[data-theme="dark"] .math-takeaway,
+    html[data-theme="dark"] .tier-item.active-tier,
+    html[data-theme="dark"] .callout-emerald,
+    html[data-theme="dark"] .section-kicker.emerald,
+    html[data-theme="dark"] .kpi-box.emerald .kpi-val,
+    html[data-theme="dark"] .hl-emerald,
+    html[data-theme="dark"] .opt-btn.opt-correct {
+      color: #6ee7b7;
+    }
+    html[data-theme="dark"] .oneliner.amber,
+    html[data-theme="dark"] .note-box,
+    html[data-theme="dark"] .callout.warn,
+    html[data-theme="dark"] .callout-amber,
+    html[data-theme="dark"] .risk-banner.level-warn,
+    html[data-theme="dark"] .notice-bar,
+    html[data-theme="dark"] .myth-card.amber .myth-tag,
+    html[data-theme="dark"] .section-kicker.amber,
+    html[data-theme="dark"] .badge-amber,
+    html[data-theme="dark"] .kpi-box.amber .kpi-val,
+    html[data-theme="dark"] .hl-amber {
+      color: #fde68a;
+    }
+    html[data-theme="dark"] .callout-coral,
+    html[data-theme="dark"] .risk-banner.level-high,
+    html[data-theme="dark"] .opt-btn.opt-wrong,
+    html[data-theme="dark"] .oneliner.coral,
+    html[data-theme="dark"] .kpi-box.coral .kpi-val,
+    html[data-theme="dark"] .hl-coral {
+      color: #fca5a5;
+    }
+    html[data-theme="dark"] .oneliner.blue,
+    html[data-theme="dark"] .callout-blue,
+    html[data-theme="dark"] .callout,
+    html[data-theme="dark"] .hl-blue {
+      color: #93c5fd;
+    }
+    html[data-theme="dark"] .ucits-box,
+    html[data-theme="dark"] .ucits-box strong {
+      color: #c7d2fe;
+    }
+
+    /* ===== 深色模式：少數 inline style 淺色橫幅／卡片適配 ===== */
+    html[data-theme="dark"] [style*="background:#ecfdf5"] {
+      background: rgba(16, 185, 129, 0.16) !important;
+      border-color: rgba(52, 211, 153, 0.45) !important;
+      color: #6ee7b7 !important;
+    }
+    html[data-theme="dark"] [style*="background:#fef2f2"] {
+      background: rgba(239, 68, 68, 0.16) !important;
+      border-color: rgba(248, 113, 113, 0.45) !important;
+      color: #fca5a5 !important;
+    }
+    html[data-theme="dark"] [style*="background:#fffbeb"] {
+      background: rgba(245, 158, 11, 0.16) !important;
+      border-color: rgba(251, 191, 36, 0.45) !important;
+      color: #fde68a !important;
+    }
+    html[data-theme="dark"] [style*="background:#f8fafc"],
+    html[data-theme="dark"] [style*="background:#ffffff"] {
+      background: var(--surface-soft) !important;
+      color: var(--ink) !important;
+    }
+
+    /* ===== 深色模式：淺色底 SVG 圖表精準適配（不影響原有深色底 SVG） ===== */
+    html[data-theme="dark"] svg rect[fill="#ffffff"],
+    html[data-theme="dark"] svg rect[fill="#fff"],
+    html[data-theme="dark"] svg rect[fill="#f8fafc"],
+    html[data-theme="dark"] svg rect[fill="#f4f7fb"],
+    html[data-theme="dark"] svg polygon[fill="#ffffff"],
+    html[data-theme="dark"] svg polygon[fill="#f8fafc"] {
+      fill: #131c31;
+    }
+    html[data-theme="dark"] svg rect[fill="#f1f5f9"],
+    html[data-theme="dark"] svg rect[fill="#e2e8f0"] {
+      fill: #1b2640;
+    }
+    html[data-theme="dark"] svg rect[fill="#ecfdf5"],
+    html[data-theme="dark"] svg rect[fill="#d1fae5"] {
+      fill: #0d2b22;
+    }
+    html[data-theme="dark"] svg rect[fill="#eff6ff"],
+    html[data-theme="dark"] svg rect[fill="#dbeafe"],
+    html[data-theme="dark"] svg rect[fill="#eef2ff"] {
+      fill: #132238;
+    }
+    html[data-theme="dark"] svg rect[fill="#fffbeb"],
+    html[data-theme="dark"] svg rect[fill="#fef3c7"],
+    html[data-theme="dark"] svg rect[fill="#fff7ed"] {
+      fill: #2b1f0e;
+    }
+    html[data-theme="dark"] svg rect[fill="#fef2f2"],
+    html[data-theme="dark"] svg rect[fill="#fee2e2"],
+    html[data-theme="dark"] svg rect[fill="#fff7f7"] {
+      fill: #2b1218;
+    }
+    html[data-theme="dark"] svg text[fill="#0f172a"],
+    html[data-theme="dark"] svg tspan[fill="#0f172a"],
+    html[data-theme="dark"] svg text[fill="#1e293b"],
+    html[data-theme="dark"] svg tspan[fill="#1e293b"] {
+      fill: #f1f5f9;
+    }
+    html[data-theme="dark"] svg text[fill="#334155"],
+    html[data-theme="dark"] svg tspan[fill="#334155"] {
+      fill: #cbd5e1;
+    }
+    html[data-theme="dark"] svg text[fill="#475569"],
+    html[data-theme="dark"] svg tspan[fill="#475569"],
+    html[data-theme="dark"] svg text[fill="#64748b"],
+    html[data-theme="dark"] svg tspan[fill="#64748b"] {
+      fill: #94a3b8;
+    }
+    html[data-theme="dark"] svg text[fill="#065f46"],
+    html[data-theme="dark"] svg text[fill="#047857"],
+    html[data-theme="dark"] svg text[fill="#059669"] {
+      fill: #6ee7b7;
+    }
+    html[data-theme="dark"] svg text[fill="#991b1b"],
+    html[data-theme="dark"] svg text[fill="#b91c1c"],
+    html[data-theme="dark"] svg text[fill="#dc2626"] {
+      fill: #fca5a5;
+    }
+    html[data-theme="dark"] svg text[fill="#92400e"],
+    html[data-theme="dark"] svg text[fill="#b45309"],
+    html[data-theme="dark"] svg text[fill="#d97706"] {
+      fill: #fde68a;
+    }
+    html[data-theme="dark"] svg text[fill="#1e40af"],
+    html[data-theme="dark"] svg text[fill="#1d4ed8"],
+    html[data-theme="dark"] svg text[fill="#2563eb"] {
+      fill: #93c5fd;
+    }
+    html[data-theme="dark"] svg [stroke="#e2e8f0"],
+    html[data-theme="dark"] svg [stroke="#f1f5f9"] {
+      stroke: #334155;
+    }
+    html[data-theme="dark"] svg [stroke="#cbd5e1"] {
+      stroke: #475569;
+    }
+    html[data-theme="dark"] svg [stroke="#d1fae5"] {
+      stroke: #1f4d3f;
+    }
+  </style>
+<!-- THEME_STYLE_END -->
+</head>
+<body>
+  <!-- 全站共用頂部導覽列（12 個連結） -->
+  <nav class="site-nav" aria-label="主要導覽">
+    <div class="nav-inner">
+      <a class="nav-brand" href="../index.html">
+        <span class="nav-brand-badge">指</span>
+        <span>投資教學・指數學派</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">🏠 首頁</a>
+        <a href="00_invest-basics.html">00 投資是什麼</a>
+        <a href="01_index-etf.html" class="active">01 什麼是指數ETF</a>
+        <a href="02_john-bogle.html">02 約翰・伯格</a>
+        <a href="03_voo-vs-brkb.html">03 VOO vs BRK.B</a>
+        <a href="04_etf-compare.html">04 0050 / VOO / VT</a>
+        <a href="05_asset-allocation.html">05 資產配置</a>
+        <a href="sso-vs-voo.html">⚡ SSO vs VOO</a>
+        <a href="00712-mreit.html">⚠️ 00712 陷阱</a>
+        <a href="quotes.html">💬 投資金句</a>
+        <a href="books.html">📚 推薦書單</a>
+        <a href="06_quiz.html" class="nav-quiz">⭐ 小測驗</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero 區塊 -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">🧭 LESSON 01・大盤指數與 ETF</div>
+        <h1>什麼是<span>指數 ETF</span>？<br>看懂全球億萬人的選擇</h1>
+        <p class="hero-lead">
+          一圖搞懂台美主要指數、市值型規則，與美國逾 16 兆美元（全球破 24 兆）ETF 浪潮。
+        </p>
+        <div class="hero-kpis">
+          <div class="hero-kpi">
+            <strong>📊 含息差 2.3 倍</strong>
+            <span>報酬 9.5 萬 vs 加權 4.1 萬</span>
+          </div>
+          <div class="hero-kpi">
+            <strong>⚖️ 市值型客觀</strong>
+            <span>S&amp;P 500 贏過道瓊</span>
+          </div>
+          <div class="hero-kpi">
+            <strong>🌍 美16兆・台2,100萬</strong>
+            <span>指數投資已成主流</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG #1：Hero 視覺圖——市場 → 指數 → ETF 三層結構 -->
+      <div class="hero-visual" aria-label="股市大盤、指數與ETF三層關係圖">
+        <svg viewBox="0 0 560 350" xmlns="http://www.w3.org/2000/svg" role="img">
+          <rect width="560" height="350" rx="14" fill="#0b1220"/>
+          <text x="24" y="34" fill="#f8fafc" font-size="18" font-weight="800">股市、指數、ETF 三層關係</text>
+          <text x="24" y="56" fill="#94a3b8" font-size="14">指數是「成績單」，ETF 讓你一鍵買整張</text>
+
+          <rect x="24" y="76" width="512" height="70" rx="12" fill="#132238" stroke="#3b82f6" stroke-width="1.8"/>
+          <circle cx="58" cy="111" r="18" fill="#2563eb"/>
+          <text x="58" y="117" fill="#fff" font-size="15" font-weight="900" text-anchor="middle">1</text>
+          <text x="90" y="104" fill="#93c5fd" font-size="16" font-weight="900">股票市場（真實上市企業）</text>
+          <text x="90" y="129" fill="#cbd5e1" font-size="14">台股約 1,000+ 家、美股 NYSE／Nasdaq 數千家</text>
+
+          <path d="M280,148 L280,166" stroke="#60a5fa" stroke-width="3"/>
+          <polygon points="280,172 274,162 286,162" fill="#60a5fa"/>
+
+          <rect x="24" y="174" width="512" height="70" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.8"/>
+          <circle cx="58" cy="209" r="18" fill="#4f46e5"/>
+          <text x="58" y="215" fill="#fff" font-size="15" font-weight="900" text-anchor="middle">2</text>
+          <text x="90" y="202" fill="#c7d2fe" font-size="16" font-weight="900">股價指數（市場成績單）</text>
+          <text x="90" y="227" fill="#e2e8f0" font-size="14">台灣加權、S&amp;P 500、Nasdaq-100（只能看不能買）</text>
+
+          <path d="M280,246 L280,264" stroke="#10b981" stroke-width="3"/>
+          <polygon points="280,270 274,260 286,260" fill="#10b981"/>
+
+          <rect x="24" y="272" width="512" height="64" rx="12" fill="#0d2b22" stroke="#10b981" stroke-width="2.2"/>
+          <circle cx="58" cy="304" r="18" fill="#059669"/>
+          <text x="58" y="310" fill="#fff" font-size="15" font-weight="900" text-anchor="middle">3</text>
+          <text x="90" y="298" fill="#6ee7b7" font-size="16" font-weight="900">指數 ETF（一鍵買進工具）</text>
+          <text x="90" y="322" fill="#f8fafc" font-size="14">0050、VOO、QQQ —— 像買股票般買整籃</text>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ========== UNIT 01：台灣加權指數 vs 報酬指數 ========== -->
+    <section class="section" id="taiex">
+      <div class="section-head">
+        <span class="kicker kicker-em">UNIT 01・台股大盤真相</span>
+        <h2>台灣加權指數 vs 報酬指數：別被「扣點」騙了</h2>
+      </div>
+
+      <div class="card">
+        <div class="oneliner">
+          <span class="oneliner-icon">📈</span>
+          <span>2003→2026/11，含息報酬指數（95,092）是不含息加權（41,120）的 2.31 倍！</span>
+        </div>
+
+        <div class="btn-row" role="tablist" aria-label="台股指數模式切換">
+          <button type="button" class="pill-btn active" data-taiex="growth">📊 2003→2026 成長差距</button>
+          <button type="button" class="pill-btn" data-taiex="exdiv">🔍 除息點數去哪了？</button>
+        </div>
+
+        <div class="svg-box">
+          <svg id="svg-taiex" viewBox="0 0 920 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="台灣加權指數與發行量加權股價報酬指數比較圖"></svg>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th>📉 加權指數（新聞大盤）</th>
+                <th>📈 加權報酬指數（含息）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>起算基準</strong></td>
+                <td>1966 年＝100（2002 底 4,452）</td>
+                <td>2003/01/02 發布（對齊 4,452）</td>
+              </tr>
+              <tr>
+                <td><strong>除息處理</strong></td>
+                <td><span class="tag-warn">直接扣點</span></td>
+                <td><span class="tag-good">股利再投入不扣點</span></td>
+              </tr>
+              <tr>
+                <td><strong>2026/11 點位</strong></td>
+                <td><strong>41,120 點</strong>（9.2 倍）</td>
+                <td><strong>95,092 點</strong>（21.4 倍，多 5.4 萬點）</td>
+              </tr>
+              <tr>
+                <td><strong>適用衡量</strong></td>
+                <td>短期漲跌氣氛</td>
+                <td><strong>長期含息總報酬基準</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== UNIT 02：什麼是市值型？ ========== -->
+    <section class="section" id="market-cap">
+      <div class="section-head">
+        <span class="kicker kicker-bl">UNIT 02・核心選股邏輯</span>
+        <h2>什麼是「市值型」？為何最客觀？</h2>
+      </div>
+
+      <div class="card">
+        <div class="oneliner blue">
+          <span class="oneliner-icon">⚖️</span>
+          <span>市值 ＝ 股價 × 總股數。企業真實規模越大，指數權重越高！</span>
+        </div>
+
+        <div class="btn-row" role="tablist" aria-label="市值型計算展示切換">
+          <button type="button" class="pill-btn active" data-mcap="formula">🏢 股價高 ≠ 公司大</button>
+          <button type="button" class="pill-btn" data-mcap="split">✂️ 1 拆 10：0% 失真</button>
+        </div>
+
+        <div class="svg-box">
+          <svg id="svg-mcap" viewBox="0 0 920 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="市值計算公式與拆股不失真圖解"></svg>
+        </div>
+
+        <div class="grid-3">
+          <div class="mini-card em">
+            <h3>1. 資金投票最客觀</h3>
+            <ul>
+              <li>不受主觀選股與拆股面額干擾。</li>
+            </ul>
+          </div>
+          <div class="mini-card bl">
+            <h3>2. 自動汰弱留強</h3>
+            <ul>
+              <li>強者權重自動升，弱者自然淘汰。</li>
+            </ul>
+          </div>
+          <div class="mini-card am">
+            <h3>3. 週轉低、費率省</h3>
+            <ul>
+              <li>無須頻繁換股，VOO 費率僅 0.03%。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== UNIT 03：S&P 500 由來 vs 道瓊指數為何不客觀 ========== -->
+    <section class="section" id="sp500-vs-dow">
+      <div class="section-head">
+        <span class="kicker kicker-co">UNIT 03・美股指數大對決</span>
+        <h2>S&amp;P 500 由來 vs 道瓊指數（DJIA）為何失真？</h2>
+      </div>
+
+      <div class="card">
+        <div class="oneliner coral">
+          <span class="oneliner-icon">🚨</span>
+          <span>道瓊看股價：高盛靠高股價排第一（~10%），AI 巨頭輝達拆股後竟佔不到 2%！</span>
+        </div>
+
+        <div class="btn-row" role="tablist" aria-label="美股指數對比切換">
+          <button type="button" class="pill-btn active" data-spdow="weights">📊 道瓊 vs S&amp;P 500 權重</button>
+          <button type="button" class="pill-btn" data-spdow="history">📜 S&amp;P 500 誕生時間軸</button>
+        </div>
+
+        <div class="svg-box">
+          <svg id="svg-spdow" viewBox="0 0 920 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="道瓊工業指數價格加權失真與S&P 500由來圖"></svg>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card co">
+            <h3>❌ 道瓊（DJIA）三大缺陷</h3>
+            <ul>
+              <li><strong>價格加權</strong>：只看單股價，一拆股權重就暴跌。</li>
+              <li><strong>僅 30 檔</strong>：漏掉 Meta、Tesla 等巨頭，主觀挑選。</li>
+            </ul>
+          </div>
+          <div class="mini-card em">
+            <h3>✅ S&amp;P 500 黃金標準</h3>
+            <ul>
+              <li><strong>市值加權</strong>：1957/03/04 推出，涵蓋全美約 <strong>80% 市值</strong>。</li>
+              <li><strong>500 強嚴選</strong>：跨 11 大產業，須具流動性與正獲利。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 股價加權 vs 市值加權 -->
+        <h3 style="margin: 24px 0 8px; font-size: 1.24rem; color: var(--navy);">📊 股價加權 vs 市值加權</h3>
+        <div class="oneliner blue" style="margin-bottom: 12px;">
+          <span class="oneliner-icon">💡</span>
+          <span>市值加權算整家公司總值；股價加權只看單股價，易被高價小公司綁架。</span>
+        </div>
+        <div class="table-wrap" style="margin-top: 8px;">
+          <table>
+            <thead>
+              <tr>
+                <th>維度</th>
+                <th>❌ 股價加權（道瓊）</th>
+                <th>✅ 市值加權（S&amp;P 500／0050）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>公式</strong></td>
+                <td>單股價 ÷ 股價總和</td>
+                <td><strong>總市值 ÷ 全體總市值和</strong></td>
+              </tr>
+              <tr>
+                <td><strong>1 拆 10</strong></td>
+                <td><span class="tag-bad">權重暴跌 90%</span></td>
+                <td><span class="tag-good">0% 失真</span></td>
+              </tr>
+              <tr>
+                <td><strong>市場反映</strong></td>
+                <td>恐與真實盈虧相反</td>
+                <td><strong>等於全體投資人平均報酬</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="math-panel">
+          <h3>🧮 實算：為何市場大賺 +8.2%，股價加權卻倒跌 -6.7%？</h3>
+
+          <div class="math-setup">
+            <div class="math-firm big">
+              <strong style="color: var(--emerald); font-size: 1.02rem;">🏢 巨無霸 A</strong>｜100 元 × 10 億股 ＝ <strong>1,000 億</strong><br>
+              <span style="color: var(--muted); font-size: 0.94rem;">市值比重：<strong>90.9%</strong></span>
+            </div>
+            <div class="math-firm small">
+              <strong style="color: var(--amber); font-size: 1.02rem;">🏪 迷你 B</strong>｜500 元 × 0.2 億股 ＝ <strong>100 億</strong><br>
+              <span style="color: var(--muted); font-size: 0.94rem;">市值比重：<strong>9.1%</strong></span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="math-formula">
+              <div style="color: #fca5a5; font-weight: 900; margin-bottom: 4px;">❌ 股價加權（股價和 600 元）</div>
+              <div>• A ＝ <strong>16.7%</strong>｜B ＝ <strong class="bad">83.3%</strong>（小公司反倒占 5 倍）</div>
+            </div>
+            <div class="math-formula">
+              <div style="color: #6ee7b7; font-weight: 900; margin-bottom: 4px;">✅ 市值加權（總市值 1,100 億）</div>
+              <div>• A ＝ <strong class="good">90.9%</strong>｜B ＝ <strong>9.1%</strong>（吻合真實體量）</div>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top: 14px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>情境：A 漲 +10%、B 跌 -10%</th>
+                  <th>算式</th>
+                  <th>結果</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>市場真實變化</strong></td>
+                  <td>1,100 億 → 1,190 億</td>
+                  <td><span class="tag-good">+8.2%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>✅ 市值加權</strong></td>
+                  <td>90.9%×(+10%) ＋ 9.1%×(-10%)</td>
+                  <td><span class="tag-good">+8.2%（吻合）</span></td>
+                </tr>
+                <tr>
+                  <td><strong>❌ 股價加權</strong></td>
+                  <td>16.7%×(+10%) ＋ 83.3%×(-10%)</td>
+                  <td><span class="tag-bad">-6.7%（失真）</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="math-takeaway">
+            💡 結論：唯有市值加權能讓「指數報酬 ＝ 市場平均真實報酬」，買大盤必選市值型！
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== UNIT 04：那斯達克指數 & 美國證券交易所全景 ========== -->
+    <section class="section" id="nasdaq-exchanges">
+      <div class="section-head">
+        <span class="kicker kicker-in">UNIT 04・美國交易所與那斯達克</span>
+        <h2>那斯達克指數與美國 29 家交易所</h2>
+      </div>
+
+      <div class="card">
+        <div class="oneliner blue">
+          <span class="oneliner-icon">🏛️</span>
+          <span>「交易所」是買賣場地（2026 SEC 共 29 家）；「指數」是選出來的成績單！</span>
+        </div>
+
+        <!-- SVG #5：美國 29 家交易所全景 + 那斯達克雙指數 -->
+        <div class="svg-box">
+          <svg viewBox="0 0 920 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="美國29家SEC註冊證券交易所生態與那斯達克雙指數圖解">
+            <rect width="920" height="430" rx="12" fill="#0b1220"/>
+            <text x="26" y="34" fill="#f8fafc" font-size="18" font-weight="800">美國 29 家 SEC 註冊全國性交易所（2026）</text>
+            <text x="26" y="57" fill="#94a3b8" font-size="14">涵蓋股票與選擇權，分屬四大體系</text>
+
+            <g transform="translate(26, 74)">
+              <rect width="206" height="156" rx="12" fill="#132238" stroke="#3b82f6" stroke-width="1.8"/>
+              <text x="14" y="30" fill="#93c5fd" font-size="16" font-weight="900">① NYSE 集團</text>
+              <text x="14" y="54" fill="#cbd5e1" font-size="13.5">1792 創立（主板）</text>
+              <line x1="14" y1="64" x2="192" y2="64" stroke="#334155"/>
+              <text x="14" y="90" fill="#e2e8f0" font-size="13.5">• 藍籌與波克夏</text>
+              <text x="14" y="116" fill="#6ee7b7" font-size="13.5" font-weight="800">• NYSE Arca：VOO</text>
+              <text x="14" y="140" fill="#6ee7b7" font-size="13.5" font-weight="800">  與 SPY 掛牌重鎮</text>
+            </g>
+
+            <g transform="translate(246, 74)">
+              <rect width="206" height="156" rx="12" fill="#0d2b22" stroke="#10b981" stroke-width="2"/>
+              <text x="14" y="30" fill="#6ee7b7" font-size="16" font-weight="900">② Nasdaq 集團</text>
+              <text x="14" y="54" fill="#cbd5e1" font-size="13.5">1971 首座電子所</text>
+              <line x1="14" y1="64" x2="192" y2="64" stroke="#1f4d3f"/>
+              <text x="14" y="90" fill="#f8fafc" font-size="13.5" font-weight="700">• 科技巨頭大本營</text>
+              <text x="14" y="116" fill="#cbd5e1" font-size="13.5">Apple・Nvidia</text>
+              <text x="14" y="140" fill="#cbd5e1" font-size="13.5">MSFT・QQQ</text>
+            </g>
+
+            <g transform="translate(466, 74)">
+              <rect width="206" height="156" rx="12" fill="#132238" stroke="#818cf8" stroke-width="1.8"/>
+              <text x="14" y="30" fill="#c7d2fe" font-size="16" font-weight="900">③ Cboe 集團</text>
+              <text x="14" y="54" fill="#cbd5e1" font-size="13.5">選擇權＆ETF 重鎮</text>
+              <line x1="14" y1="64" x2="192" y2="64" stroke="#334155"/>
+              <text x="14" y="90" fill="#e2e8f0" font-size="13.5">• BZX / BYX</text>
+              <text x="14" y="116" fill="#e2e8f0" font-size="13.5">• EDGA / EDGX</text>
+              <text x="14" y="140" fill="#fde68a" font-size="13.5">大量 ETF 在此掛牌</text>
+            </g>
+
+            <g transform="translate(686, 74)">
+              <rect width="208" height="156" rx="12" fill="#1e1b2e" stroke="#f59e0b" stroke-width="1.8"/>
+              <text x="14" y="30" fill="#fde68a" font-size="16" font-weight="900">④ 獨立／新興</text>
+              <text x="14" y="54" fill="#cbd5e1" font-size="13.5">低費與公平撮合</text>
+              <line x1="14" y1="64" x2="194" y2="64" stroke="#334155"/>
+              <text x="14" y="90" fill="#e2e8f0" font-size="13.5">• IEX・MEMX</text>
+              <text x="14" y="116" fill="#6ee7b7" font-size="13.5" font-weight="800">• TXSE 德州證交所</text>
+              <text x="14" y="140" fill="#cbd5e1" font-size="13.5">  （核准第 29 家）</text>
+            </g>
+
+            <line x1="26" y1="248" x2="894" y2="248" stroke="#334155" stroke-width="1.2" stroke-dasharray="6 5"/>
+            <text x="26" y="278" fill="#f8fafc" font-size="17.5" font-weight="800">那斯達克雙指數比較</text>
+
+            <g transform="translate(26, 294)">
+              <rect width="424" height="114" rx="12" fill="#132238" stroke="#3b82f6" stroke-width="1.8"/>
+              <text x="18" y="34" fill="#93c5fd" font-size="16" font-weight="900">Nasdaq Composite（綜合）</text>
+              <text x="18" y="64" fill="#e2e8f0" font-size="14">• 涵蓋全所 <tspan fill="#fde68a" font-weight="800">3,000+ 檔</tspan>（市值加權）</text>
+              <text x="18" y="94" fill="#cbd5e1" font-size="14">• 新聞常報的「那指點數」</text>
+            </g>
+
+            <g transform="translate(470, 294)">
+              <rect width="424" height="114" rx="12" fill="#0d2b22" stroke="#10b981" stroke-width="2"/>
+              <text x="18" y="34" fill="#6ee7b7" font-size="16" font-weight="900">Nasdaq-100（百強）</text>
+              <text x="18" y="64" fill="#e2e8f0" font-size="14">• 市值前 <tspan fill="#6ee7b7" font-weight="800">100 大非金融股</tspan>（科技濃度高）</text>
+              <text x="18" y="94" fill="#fde68a" font-size="14" font-weight="700">• 代表 ETF：QQQ（波動較大）</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>美股四大指數</th>
+                <th>檔數</th>
+                <th>加權法</th>
+                <th>代表 ETF</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>S&amp;P 500</strong></td>
+                <td>約 500 檔</td>
+                <td><span class="tag-good">市值加權</span></td>
+                <td><strong>VOO、IVV、SPY</strong></td>
+              </tr>
+              <tr>
+                <td><strong>道瓊（DJIA）</strong></td>
+                <td>僅 30 檔</td>
+                <td><span class="tag-bad">股價加權</span></td>
+                <td>DIA</td>
+              </tr>
+              <tr>
+                <td><strong>Nasdaq 綜合</strong></td>
+                <td>3,000+ 檔</td>
+                <td><span class="tag-good">市值加權</span></td>
+                <td>ONEQ</td>
+              </tr>
+              <tr>
+                <td><strong>Nasdaq-100</strong></td>
+                <td>100 檔（無金融）</td>
+                <td><span class="tag-good">修正市值</span></td>
+                <td><strong>QQQ、QQQM</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== UNIT 05：ETF 又是什麼？ ========== -->
+    <section class="section" id="what-is-etf">
+      <div class="section-head">
+        <span class="kicker kicker-em">UNIT 05・投資工具革新</span>
+        <h2>ETF 又是什麼？「交易所買賣的透明購物籃」</h2>
+      </div>
+
+      <div class="card">
+        <div class="oneliner">
+          <span class="oneliner-icon">🧺</span>
+          <span>ETF＝基金的分散＋股票的即時買賣，幾百元就能擁有一籃子企業！</span>
+        </div>
+
+        <!-- SVG #6：ETF 運作結構圖 -->
+        <div class="svg-box">
+          <svg viewBox="0 0 920 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ETF 運作結構與造市商套利機制圖">
+            <rect width="920" height="280" rx="12" fill="#0b1220"/>
+            <text x="26" y="34" fill="#f8fafc" font-size="18" font-weight="800">ETF 三角色分工 ＋ 造市商套利穩定器</text>
+
+            <g transform="translate(26, 56)">
+              <rect width="246" height="114" rx="12" fill="#132238" stroke="#818cf8" stroke-width="1.8"/>
+              <text x="123" y="34" fill="#c7d2fe" font-size="16" font-weight="900" text-anchor="middle">① 指數公司</text>
+              <text x="123" y="64" fill="#e2e8f0" font-size="14" text-anchor="middle">標普道瓊・臺灣指數</text>
+              <text x="123" y="94" fill="#cbd5e1" font-size="14" text-anchor="middle">制定規則與成分名單</text>
+            </g>
+
+            <path d="M276,113 L326,113" stroke="#60a5fa" stroke-width="3"/>
+            <polygon points="332,113 322,107 322,119" fill="#60a5fa"/>
+
+            <g transform="translate(336, 56)">
+              <rect width="246" height="114" rx="12" fill="#132238" stroke="#3b82f6" stroke-width="1.8"/>
+              <text x="123" y="34" fill="#93c5fd" font-size="16" font-weight="900" text-anchor="middle">② 投信發行商</text>
+              <text x="123" y="64" fill="#e2e8f0" font-size="14" text-anchor="middle">Vanguard・元大・富邦</text>
+              <text x="123" y="94" fill="#6ee7b7" font-size="14" font-weight="700" text-anchor="middle">按名單買股切片上市</text>
+            </g>
+
+            <path d="M586,113 L636,113" stroke="#10b981" stroke-width="3"/>
+            <polygon points="642,113 632,107 632,119" fill="#10b981"/>
+
+            <g transform="translate(646, 56)">
+              <rect width="248" height="114" rx="12" fill="#0d2b22" stroke="#10b981" stroke-width="2"/>
+              <text x="124" y="34" fill="#6ee7b7" font-size="16" font-weight="900" text-anchor="middle">③ 交易所買賣</text>
+              <text x="124" y="64" fill="#e2e8f0" font-size="14" text-anchor="middle">NYSE Arca・臺灣證交所</text>
+              <text x="124" y="94" fill="#fde68a" font-size="14" font-weight="800" text-anchor="middle">盤中一鍵買進一籃子</text>
+            </g>
+
+            <rect x="26" y="190" width="868" height="68" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="1.4"/>
+            <text x="460" y="218" fill="#fde68a" font-size="15" font-weight="900" text-anchor="middle">🔄 造市商實物申贖套利：市價緊貼淨值</text>
+            <text x="460" y="244" fill="#e2e8f0" font-size="14" text-anchor="middle">ETF 溢價時，造市商買股票換 ETF 賣出賺差價，瞬間拉回合理價。</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th>單一個股</th>
+                <th>主動共同基金</th>
+                <th>市值型指數 ETF</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>分散度</strong></td>
+                <td>極低</td>
+                <td>中～高</td>
+                <td><span class="tag-good">極高（數十至萬檔）</span></td>
+              </tr>
+              <tr>
+                <td><strong>交易方式</strong></td>
+                <td>盤中即時</td>
+                <td>收盤單一淨值</td>
+                <td><strong>盤中即時・可買零股</strong></td>
+              </tr>
+              <tr>
+                <td><strong>年內扣費</strong></td>
+                <td>無內扣</td>
+                <td>1.5%～2.5%</td>
+                <td><span class="tag-good">美 0.03%／台約 0.13%–0.22%</span></td>
+              </tr>
+              <tr>
+                <td><strong>透明度</strong></td>
+                <td>單一財報</td>
+                <td>月／季公布</td>
+                <td><strong>每日公開持股</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert-box">
+          ⚠️ ETF 只是外殼！裡面可能是大盤（0050/VOO），也可能是高風險槓桿（SSO）或 mREITs（00712），買前必看追蹤指數。
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== UNIT 06：美股與台股 ETF 規模與人數排名 ========== -->
+    <section class="section" id="rankings">
+      <div class="section-head">
+        <span class="kicker kicker-em">UNIT 06・全球實證數據（2026）</span>
+        <h2>美股 ＆ 台股 ETF 規模與人數 Top 5</h2>
+      </div>
+
+      <div class="card">
+        <div class="oneliner">
+          <span class="oneliner-icon">🌍</span>
+          <span>美國 ETF 破 16.2 兆美元、被動占比逾 54%；台灣 ETF 總受益人次衝破 2,100 萬！</span>
+        </div>
+
+        <div class="btn-row" role="tablist" aria-label="美台 ETF 規模排名切換">
+          <button type="button" class="pill-btn active" data-rank="us">🇺🇸 美國 ETF Top 5（2026）</button>
+          <button type="button" class="pill-btn" data-rank="tw">🇹🇼 台股 ETF Top 5（2026/11）</button>
+        </div>
+
+        <div class="stat-row" id="rank-stats"></div>
+
+        <div class="svg-box">
+          <svg id="svg-rank" viewBox="0 0 920 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="美國與台灣主要 ETF 規模與受益人數排行榜"></svg>
+        </div>
+
+        <div class="grid-2" id="rank-notes"></div>
+      </div>
+
+      <!-- 底部課程導覽 -->
+      <nav class="lesson-pager" aria-label="課程前後頁切換">
+        <a class="pager-link" href="00_invest-basics.html">← 上一課：00 投資是什麼</a>
+        <a class="pager-link next" href="02_john-bogle.html">下一課：02 約翰・伯格 →</a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-disclaimer">
+        ⚠️ 本站內容僅供投資理財教學參考，非買賣建議；歷史績效不代表未來報酬。
+      </div>
+      <div>投資教學・指數學派系列｜01 什麼是指數 ETF</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===== 1. UNIT 01：台灣加權 vs 報酬指數 ===== */
+      var taiexSvg = document.getElementById('svg-taiex');
+      var taiexBtns = document.querySelectorAll('[data-taiex]');
+
+      function renderTaiex(mode) {
+        if (mode === 'growth') {
+          taiexSvg.innerHTML =
+            '<rect width="920" height="320" rx="12" fill="#0b1220"/>' +
+            '<text x="26" y="34" fill="#f8fafc" font-size="18" font-weight="800">2003 → 2026/11 台股含息差距（起點 4,452 點）</text>' +
+            '<text x="26" y="57" fill="#94a3b8" font-size="14">來源：臺灣證券交易所（截至 2026/11/30）</text>' +
+
+            '<g stroke="#1e293b" stroke-width="1">' +
+              '<line x1="92" y1="84" x2="610" y2="84"/>' +
+              '<line x1="92" y1="138" x2="610" y2="138"/>' +
+              '<line x1="92" y1="192" x2="610" y2="192"/>' +
+              '<line x1="92" y1="246" x2="610" y2="246"/>' +
+              '<line x1="92" y1="286" x2="610" y2="286"/>' +
+            '</g>' +
+
+            '<text x="84" y="89" fill="#94a3b8" font-size="13.5" text-anchor="end">10萬</text>' +
+            '<text x="84" y="143" fill="#94a3b8" font-size="13.5" text-anchor="end">7.5萬</text>' +
+            '<text x="84" y="197" fill="#94a3b8" font-size="13.5" text-anchor="end">5萬</text>' +
+            '<text x="84" y="251" fill="#94a3b8" font-size="13.5" text-anchor="end">2.5萬</text>' +
+            '<text x="84" y="290" fill="#94a3b8" font-size="13.5" text-anchor="end">0</text>' +
+
+            '<text x="96" y="309" fill="#cbd5e1" font-size="13.5" font-weight="700" text-anchor="middle">2003</text>' +
+            '<text x="224" y="309" fill="#cbd5e1" font-size="13.5" font-weight="700" text-anchor="middle">2009</text>' +
+            '<text x="352" y="309" fill="#cbd5e1" font-size="13.5" font-weight="700" text-anchor="middle">2015</text>' +
+            '<text x="480" y="309" fill="#cbd5e1" font-size="13.5" font-weight="700" text-anchor="middle">2021</text>' +
+            '<text x="606" y="309" fill="#fde68a" font-size="13.5" font-weight="800" text-anchor="middle">2026/11</text>' +
+
+            '<path d="M96,277 C150,264 190,262 224,256 C275,244 310,236 352,224 C410,204 450,180 480,158 C535,126 570,104 606,94" fill="none" stroke="#10b981" stroke-width="4.2" stroke-linecap="round"/>' +
+            '<circle cx="606" cy="94" r="6" fill="#10b981" stroke="#fff" stroke-width="2"/>' +
+
+            '<path d="M96,277 C150,269 190,268 224,266 C275,260 310,256 352,252 C410,244 450,234 480,224 C535,212 570,206 606,198" fill="none" stroke="#60a5fa" stroke-width="3.4" stroke-dasharray="8 5" stroke-linecap="round"/>' +
+            '<circle cx="606" cy="198" r="5.5" fill="#60a5fa" stroke="#fff" stroke-width="2"/>' +
+
+            '<line x1="606" y1="103" x2="606" y2="189" stroke="#fbbf24" stroke-width="2.4"/>' +
+            '<polygon points="606,99 601,108 611,108" fill="#fbbf24"/>' +
+            '<polygon points="606,193 601,184 611,184" fill="#fbbf24"/>' +
+
+            '<g transform="translate(636, 80)">' +
+              '<rect width="260" height="96" rx="12" fill="#0d2b22" stroke="#10b981" stroke-width="2"/>' +
+              '<text x="16" y="28" fill="#6ee7b7" font-size="15" font-weight="900">📈 報酬指數（含息）</text>' +
+              '<text x="16" y="59" fill="#ffffff" font-size="22" font-weight="900">95,092 點</text>' +
+              '<text x="16" y="84" fill="#a7f3d0" font-size="14">成長約 21.4 倍</text>' +
+
+              '<rect y="110" width="260" height="96" rx="12" fill="#132238" stroke="#60a5fa" stroke-width="1.8"/>' +
+              '<text x="16" y="138" fill="#93c5fd" font-size="15" font-weight="900">📉 加權指數（無息）</text>' +
+              '<text x="16" y="169" fill="#ffffff" font-size="22" font-weight="900">41,120 點</text>' +
+              '<text x="16" y="194" fill="#cbd5e1" font-size="14">少算 5.4 萬點股利</text>' +
+            '</g>';
+        } else {
+          taiexSvg.innerHTML =
+            '<rect width="920" height="320" rx="12" fill="#0b1220"/>' +
+            '<text x="26" y="34" fill="#fde68a" font-size="18" font-weight="800">🔍 除息「蒸發」真相：錢沒消失，只是發到股東口袋</text>' +
+
+            '<rect x="26" y="64" width="420" height="226" rx="14" fill="#231218" stroke="#ef4444" stroke-width="1.8"/>' +
+            '<text x="48" y="98" fill="#fca5a5" font-size="16.5" font-weight="900">📉 一般加權（純價格）</text>' +
+            '<text x="48" y="134" fill="#f8fafc" font-size="15">1. 除息前市值：100 兆</text>' +
+            '<text x="48" y="166" fill="#fecaca" font-size="15">2. 發出現金股利：3 兆</text>' +
+            '<text x="48" y="198" fill="#fca5a5" font-size="15" font-weight="800">3. 指數直接扣 3% 點數</text>' +
+            '<rect x="48" y="222" width="376" height="48" rx="10" fill="#450a0a"/>' +
+            '<text x="236" y="252" fill="#fecaca" font-size="14" font-weight="800" text-anchor="middle">除息季大盤帳面自然蒸發</text>' +
+
+            '<rect x="474" y="64" width="420" height="226" rx="14" fill="#0d2b22" stroke="#10b981" stroke-width="2"/>' +
+            '<text x="496" y="98" fill="#6ee7b7" font-size="16.5" font-weight="900">📈 報酬指數（含息）</text>' +
+            '<text x="496" y="134" fill="#f8fafc" font-size="15">1. 除息前市值：100 兆</text>' +
+            '<text x="496" y="166" fill="#a7f3d0" font-size="15">2. 3 兆股利當日再投入</text>' +
+            '<text x="496" y="198" fill="#6ee7b7" font-size="15" font-weight="800">3. 指數完全不因發息下跌</text>' +
+            '<rect x="496" y="222" width="376" height="48" rx="10" fill="#064e3b"/>' +
+            '<text x="684" y="252" fill="#d1fae5" font-size="14" font-weight="800" text-anchor="middle">反映 0050／大盤真實總報酬</text>';
+        }
+      }
+
+      for (var i = 0; i < taiexBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            for (var j = 0; j < taiexBtns.length; j++) taiexBtns[j].classList.remove('active');
+            btn.classList.add('active');
+            renderTaiex(btn.getAttribute('data-taiex'));
+          });
+        })(taiexBtns[i]);
+      }
+
+      /* ===== 2. UNIT 02：市值型公式與拆股測試 ===== */
+      var mcapSvg = document.getElementById('svg-mcap');
+      var mcapBtns = document.querySelectorAll('[data-mcap]');
+
+      function renderMcap(mode) {
+        if (mode === 'formula') {
+          mcapSvg.innerHTML =
+            '<rect width="920" height="295" rx="12" fill="#0b1220"/>' +
+            '<text x="26" y="34" fill="#f8fafc" font-size="18" font-weight="800">股價貴 ≠ 公司大：市值 ＝ 股價 × 總股數</text>' +
+
+            '<rect x="26" y="58" width="420" height="212" rx="14" fill="#0d2b22" stroke="#10b981" stroke-width="2"/>' +
+            '<text x="48" y="92" fill="#6ee7b7" font-size="17" font-weight="900">🏢 公司 A（低股價巨頭）</text>' +
+            '<text x="48" y="124" fill="#e2e8f0" font-size="15.5">股價 <tspan fill="#93c5fd" font-weight="800">100 元</tspan> × <tspan fill="#93c5fd" font-weight="800">100 億股</tspan></text>' +
+            '<text x="48" y="160" fill="#ffffff" font-size="22" font-weight="900">市值 ＝ 1 兆元</text>' +
+            '<rect x="48" y="182" width="376" height="24" rx="8" fill="#064e3b"/>' +
+            '<rect x="48" y="182" width="358" height="24" rx="8" fill="#10b981"/>' +
+            '<text x="48" y="236" fill="#6ee7b7" font-size="15.5" font-weight="900">市值型權重：95.2%</text>' +
+
+            '<rect x="474" y="58" width="420" height="212" rx="14" fill="#132238" stroke="#f59e0b" stroke-width="1.8"/>' +
+            '<text x="496" y="92" fill="#fde68a" font-size="17" font-weight="900">🏪 公司 B（高股價小店）</text>' +
+            '<text x="496" y="124" fill="#e2e8f0" font-size="15.5">股價 <tspan fill="#fde68a" font-weight="800">500 元</tspan> × <tspan fill="#fde68a" font-weight="800">1 億股</tspan></text>' +
+            '<text x="496" y="160" fill="#ffffff" font-size="22" font-weight="900">市值 ＝ 500 億元</text>' +
+            '<rect x="496" y="182" width="376" height="24" rx="8" fill="#1e293b"/>' +
+            '<rect x="496" y="182" width="18" height="24" rx="8" fill="#f59e0b"/>' +
+            '<text x="496" y="236" fill="#fde68a" font-size="15.5" font-weight="900">市值型權重：4.8%</text>';
+        } else {
+          mcapSvg.innerHTML =
+            '<rect width="920" height="295" rx="12" fill="#0b1220"/>' +
+            '<text x="26" y="34" fill="#6ee7b7" font-size="18" font-weight="800">✂️ 拆股測試：1 張千元鈔換 10 張百元鈔，總值不變</text>' +
+
+            '<rect x="26" y="60" width="380" height="206" rx="14" fill="#132238" stroke="#3b82f6" stroke-width="1.8"/>' +
+            '<text x="48" y="94" fill="#93c5fd" font-size="16.5" font-weight="900">拆股前</text>' +
+            '<text x="48" y="130" fill="#e2e8f0" font-size="15.5">• 股價 1,000 元 × 1 億股</text>' +
+            '<text x="48" y="176" fill="#ffffff" font-size="21" font-weight="900">總市值 ＝ 1,000 億</text>' +
+            '<text x="48" y="228" fill="#93c5fd" font-size="15" font-weight="700">市值型權重：10.0%</text>' +
+
+            '<path d="M420,162 L494,162" stroke="#10b981" stroke-width="4"/>' +
+            '<polygon points="502,162 490,155 490,169" fill="#10b981"/>' +
+            '<text x="460" y="146" fill="#fde68a" font-size="14.5" font-weight="800" text-anchor="middle">1 拆 10</text>' +
+
+            '<rect x="514" y="60" width="380" height="206" rx="14" fill="#0d2b22" stroke="#10b981" stroke-width="2"/>' +
+            '<text x="536" y="94" fill="#6ee7b7" font-size="16.5" font-weight="900">拆股後</text>' +
+            '<text x="536" y="130" fill="#e2e8f0" font-size="15.5">• 股價 100 元 × 10 億股</text>' +
+            '<text x="536" y="176" fill="#6ee7b7" font-size="21" font-weight="900">總市值 ＝ 1,000 億</text>' +
+            '<text x="536" y="228" fill="#fde68a" font-size="15" font-weight="800">市值型權重：仍是 10.0%！</text>';
+        }
+      }
+
+      for (var m = 0; m < mcapBtns.length; m++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            for (var j = 0; j < mcapBtns.length; j++) mcapBtns[j].classList.remove('active');
+            btn.classList.add('active');
+            renderMcap(btn.getAttribute('data-mcap'));
+          });
+        })(mcapBtns[m]);
+      }
+
+      /* ===== 3. UNIT 03：道瓊 vs S&P 500 ===== */
+      var spdowSvg = document.getElementById('svg-spdow');
+      var spdowBtns = document.querySelectorAll('[data-spdow]');
+
+      function renderSpDow(mode) {
+        if (mode === 'weights') {
+          var rows = [
+            { name: '高盛 (GS)', dow: '~10% (#1)', dowW: 200, sp: '<0.5%', spW: 16 },
+            { name: '開拓重工 (CAT)', dow: '~6.7% (#2)', dowW: 138, sp: '<0.5%', spW: 16 },
+            { name: '蘋果 (AAPL)', dow: '~4.0%', dowW: 86, sp: '~6–7%', spW: 120 },
+            { name: '輝達 (NVDA)', dow: '<2.0%', dowW: 40, sp: '~7–8%', spW: 146 }
+          ];
+          var html =
+            '<rect width="920" height="330" rx="12" fill="#0b1220"/>' +
+            '<text x="26" y="36" fill="#f8fafc" font-size="18" font-weight="800">權重照妖鏡：道瓊（看股價）vs S&amp;P 500（看市值）</text>' +
+            '<text x="240" y="66" fill="#fca5a5" font-size="14.5" font-weight="800">❌ 道瓊 30（價格加權）</text>' +
+            '<text x="600" y="66" fill="#6ee7b7" font-size="14.5" font-weight="800">✅ S&amp;P 500（市值加權）</text>';
+
+          for (var r = 0; r < rows.length; r++) {
+            var y = 86 + r * 58;
+            html +=
+              '<rect x="26" y="' + y + '" width="868" height="46" rx="10" fill="#132238"/>' +
+              '<text x="42" y="' + (y + 29) + '" fill="#f8fafc" font-size="15" font-weight="800">' + rows[r].name + '</text>' +
+              '<rect x="240" y="' + (y + 13) + '" width="' + rows[r].dowW + '" height="20" rx="5" fill="#ef4444"/>' +
+              '<text x="' + (250 + rows[r].dowW) + '" y="' + (y + 29) + '" fill="#fecaca" font-size="14" font-weight="800">' + rows[r].dow + '</text>' +
+              '<rect x="600" y="' + (y + 13) + '" width="' + rows[r].spW + '" height="20" rx="5" fill="#10b981"/>' +
+              '<text x="' + (610 + rows[r].spW) + '" y="' + (y + 29) + '" fill="#a7f3d0" font-size="14" font-weight="800">' + rows[r].sp + '</text>';
+          }
+          spdowSvg.innerHTML = html;
+        } else {
+          spdowSvg.innerHTML =
+            '<rect width="920" height="330" rx="12" fill="#0b1220"/>' +
+            '<text x="26" y="36" fill="#f8fafc" font-size="18" font-weight="800">📜 S&amp;P 500 百年演進時間軸</text>' +
+            '<line x1="70" y1="158" x2="850" y2="158" stroke="#334155" stroke-width="4"/>' +
+
+            '<g transform="translate(30, 72)">' +
+              '<circle cx="80" cy="86" r="14" fill="#ef4444"/>' +
+              '<text x="80" y="54" fill="#fca5a5" font-size="17" font-weight="900" text-anchor="middle">1896</text>' +
+              '<rect y="112" width="186" height="106" rx="10" fill="#231218" stroke="#ef4444"/>' +
+              '<text x="93" y="142" fill="#fecaca" font-size="15" font-weight="800" text-anchor="middle">道瓊創立</text>' +
+              '<text x="93" y="170" fill="#cbd5e1" font-size="14" text-anchor="middle">無電腦時代</text>' +
+              '<text x="93" y="196" fill="#cbd5e1" font-size="14" text-anchor="middle">12 檔股價平均</text>' +
+            '</g>' +
+
+            '<g transform="translate(242, 72)">' +
+              '<circle cx="93" cy="86" r="14" fill="#3b82f6"/>' +
+              '<text x="93" y="54" fill="#93c5fd" font-size="17" font-weight="900" text-anchor="middle">1923</text>' +
+              '<rect y="112" width="186" height="106" rx="10" fill="#132238" stroke="#3b82f6"/>' +
+              '<text x="93" y="142" fill="#93c5fd" font-size="15" font-weight="800" text-anchor="middle">市值加權問世</text>' +
+              '<text x="93" y="170" fill="#cbd5e1" font-size="14" text-anchor="middle">Standard Statistics</text>' +
+              '<text x="93" y="196" fill="#cbd5e1" font-size="14" text-anchor="middle">首推 233 檔指數</text>' +
+            '</g>' +
+
+            '<g transform="translate(454, 72)">' +
+              '<circle cx="93" cy="86" r="14" fill="#818cf8"/>' +
+              '<text x="93" y="54" fill="#c7d2fe" font-size="17" font-weight="900" text-anchor="middle">1941</text>' +
+              '<rect y="112" width="186" height="106" rx="10" fill="#1e1b4b" stroke="#818cf8"/>' +
+              '<text x="93" y="142" fill="#c7d2fe" font-size="15" font-weight="800" text-anchor="middle">標普合併</text>' +
+              '<text x="93" y="170" fill="#cbd5e1" font-size="14" text-anchor="middle">與 Poor’s 合併</text>' +
+              '<text x="93" y="196" fill="#cbd5e1" font-size="14" text-anchor="middle">Standard &amp; Poor’s</text>' +
+            '</g>' +
+
+            '<g transform="translate(666, 72)">' +
+              '<circle cx="110" cy="86" r="16" fill="#10b981"/>' +
+              '<text x="110" y="54" fill="#6ee7b7" font-size="17" font-weight="900" text-anchor="middle">1957/03/04</text>' +
+              '<rect y="112" width="224" height="106" rx="10" fill="#0d2b22" stroke="#10b981" stroke-width="2"/>' +
+              '<text x="112" y="142" fill="#6ee7b7" font-size="15" font-weight="900" text-anchor="middle">S&amp;P 500 誕生</text>' +
+              '<text x="112" y="170" fill="#f8fafc" font-size="14" text-anchor="middle">涵蓋全美約 80% 市值</text>' +
+              '<text x="112" y="196" fill="#fde68a" font-size="14" font-weight="700" text-anchor="middle">VOO／SPY 追蹤基準</text>' +
+            '</g>';
+        }
+      }
+
+      for (var s = 0; s < spdowBtns.length; s++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            for (var j = 0; j < spdowBtns.length; j++) spdowBtns[j].classList.remove('active');
+            btn.classList.add('active');
+            renderSpDow(btn.getAttribute('data-spdow'));
+          });
+        })(spdowBtns[s]);
+      }
+
+      /* ===== 4. UNIT 06：美股與台股 ETF 規模與人數排名 ===== */
+      var rankStats = document.getElementById('rank-stats');
+      var rankSvg = document.getElementById('svg-rank');
+      var rankNotes = document.getElementById('rank-notes');
+      var rankBtns = document.querySelectorAll('[data-rank]');
+
+      function renderRank(region) {
+        if (region === 'us') {
+          rankStats.innerHTML =
+            '<div class="stat-card hl">' +
+              '<span class="lbl">全美 ETF 總規模</span>' +
+              '<span class="val">~$16.2 兆美元</span>' +
+              '<span class="sub">全球 ETF 規模逾 $24 兆（2026）</span>' +
+            '</div>' +
+            '<div class="stat-card">' +
+              '<span class="lbl">美國基金持有家庭</span>' +
+              '<span class="val">8,020 萬戶</span>' +
+              '<span class="sub">占 58.5%（ETF 2,170 萬戶）</span>' +
+            '</div>' +
+            '<div class="stat-card">' +
+              '<span class="lbl">被動占長期基金</span>' +
+              '<span class="val">逾 54%（過半）</span>' +
+              '<span class="sub">2010 年 19% → 2026 逾 54%</span>' +
+            '</div>';
+
+          var usList = [
+            { code: '1. VOO', name: 'S&P 500（0.03%）', aum: '~$1.08 兆', w: 460, col: '#10b981', tag: '首檔破兆！' },
+            { code: '2. IVV', name: 'S&P 500（0.03%）', aum: '~$8,530 億', w: 363, col: '#3b82f6', tag: '機構主力' },
+            { code: '3. SPY', name: 'S&P 500（0.0945%）', aum: '~$7,890 億', w: 336, col: '#60a5fa', tag: '成交量王' },
+            { code: '4. VTI', name: '全美市場（0.03%）', aum: '~$6,840 億', w: 291, col: '#34d399', tag: '大中小全包' },
+            { code: '5. QQQ', name: 'Nasdaq-100（0.18%）', aum: '~$4,630 億', w: 197, col: '#f59e0b', tag: '科技百強' }
+          ];
+          var svgH =
+            '<rect width="920" height="350" rx="12" fill="#0b1220"/>' +
+            '<text x="26" y="34" fill="#f8fafc" font-size="18" font-weight="800">🇺🇸 2026 美國 ETF 規模 Top 5（全是指數型）</text>' +
+            '<text x="26" y="57" fill="#94a3b8" font-size="14">來源：ETFDB / ICI 2026 公開統計（單位：美元）</text>';
+
+          for (var u = 0; u < usList.length; u++) {
+            var y = 78 + u * 52;
+            svgH +=
+              '<text x="26" y="' + (y + 20) + '" fill="#f8fafc" font-size="15.5" font-weight="900">' + usList[u].code + '</text>' +
+              '<text x="112" y="' + (y + 20) + '" fill="#cbd5e1" font-size="14">' + usList[u].name + '</text>' +
+              '<rect x="26" y="' + (y + 28) + '" width="460" height="14" rx="7" fill="#1e293b"/>' +
+              '<rect x="26" y="' + (y + 28) + '" width="' + usList[u].w + '" height="14" rx="7" fill="' + usList[u].col + '"/>' +
+              '<text x="506" y="' + (y + 40) + '" fill="#ffffff" font-size="15.5" font-weight="900">' + usList[u].aum + '</text>' +
+              '<text x="650" y="' + (y + 40) + '" fill="#6ee7b7" font-size="14" font-weight="700">' + usList[u].tag + '</text>';
+          }
+          rankSvg.innerHTML = svgH;
+
+          rankNotes.innerHTML =
+            '<div class="mini-card em">' +
+              '<h3>前三名全追蹤 S&amp;P 500</h3>' +
+              '<ul>' +
+                '<li>VOO＋IVV＋SPY 規模破 <strong>2.7 兆美元</strong>，VOO 靠 0.03% 費率於 2026 年率先破兆。</li>' +
+              '</ul>' +
+            '</div>' +
+            '<div class="mini-card bl">' +
+              '<h3>被動投資已成主流</h3>' +
+              '<ul>' +
+                '<li>美國 <strong>2,170 萬戶</strong>買 ETF（86% 同持共同基金），被動占長期基金比重已逾 <strong>54%</strong>。</li>' +
+              '</ul>' +
+            '</div>';
+        } else {
+          rankStats.innerHTML =
+            '<div class="stat-card hl">' +
+              '<span class="lbl">台股 ETF 總受益人次</span>' +
+              '<span class="val">破 2,100 萬</span>' +
+              '<span class="sub">集保 2026/11（含一人多檔）</span>' +
+            '</div>' +
+            '<div class="stat-card">' +
+              '<span class="lbl">規模＆人數雙冠王</span>' +
+              '<span class="val">0050（412 萬人）</span>' +
+              '<span class="sub">規模約 2.63 兆新台幣</span>' +
+            '</div>' +
+            '<div class="stat-card">' +
+              '<span class="lbl">台灣 50 雙雄合計</span>' +
+              '<span class="val">逾 3 兆 / 488 萬人次</span>' +
+              '<span class="sub">0050＋006208 市值型顯學</span>' +
+            '</div>';
+
+          var twList = [
+            { code: '1. 0050 元大台灣50', type: '市值型', aum: '~2.63 兆', ppl: '412.2 萬人', w: 460, col: '#10b981' },
+            { code: '2. 0056 元大高股息', type: '高股息', aum: '~7,733 億', ppl: '183.5 萬人', w: 135, col: '#f59e0b' },
+            { code: '3. 00878 國泰永續高股息', type: '高股息', aum: '~6,078 億', ppl: '182.2 萬人', w: 106, col: '#fbbf24' },
+            { code: '4. 00919 群益台灣精選高息', type: '高股息', aum: '~5,783 億', ppl: '155.2 萬人', w: 101, col: '#fbbf24' },
+            { code: '5. 006208 富邦台50', type: '市值型', aum: '~4,401 億', ppl: '76.1 萬人', w: 77, col: '#34d399' }
+          ];
+          var twH =
+            '<rect width="920" height="350" rx="12" fill="#0b1220"/>' +
+            '<text x="26" y="34" fill="#f8fafc" font-size="18" font-weight="800">🇹🇼 台股 ETF 規模＆人數 Top 5（2026/11）</text>' +
+            '<text x="26" y="57" fill="#94a3b8" font-size="14">來源：集保結算所公開統計（單位：新台幣）</text>';
+
+          for (var t = 0; t < twList.length; t++) {
+            var ty = 78 + t * 52;
+            twH +=
+              '<text x="26" y="' + (ty + 20) + '" fill="#f8fafc" font-size="15" font-weight="900">' + twList[t].code + '</text>' +
+              '<text x="264" y="' + (ty + 20) + '" fill="' + (twList[t].type === '市值型' ? '#6ee7b7' : '#fde68a') + '" font-size="13.5" font-weight="800">[' + twList[t].type + ']</text>' +
+              '<rect x="26" y="' + (ty + 28) + '" width="460" height="14" rx="7" fill="#1e293b"/>' +
+              '<rect x="26" y="' + (ty + 28) + '" width="' + twList[t].w + '" height="14" rx="7" fill="' + twList[t].col + '"/>' +
+              '<text x="506" y="' + (ty + 40) + '" fill="#ffffff" font-size="15" font-weight="900">' + twList[t].aum + '</text>' +
+              '<text x="646" y="' + (ty + 40) + '" fill="#93c5fd" font-size="15" font-weight="900">👥 ' + twList[t].ppl + '</text>';
+          }
+          rankSvg.innerHTML = twH;
+
+          rankNotes.innerHTML =
+            '<div class="mini-card em">' +
+              '<h3>0050 為何衝破 412 萬人？</h3>' +
+              '<ul>' +
+                '<li>2025 年降費＋1 拆 4 降低門檻，與 006208 合計近 <strong>488 萬人次</strong>。</li>' +
+              '</ul>' +
+            '</div>' +
+            '<div class="mini-card am">' +
+              '<h3>市值型 vs 高股息</h3>' +
+              '<ul>' +
+                '<li>前五名由市值型與高股息二分天下；0050／VOO／VT 細節見第 04 課。</li>' +
+              '</ul>' +
+            '</div>';
+        }
+      }
+
+      for (var r = 0; r < rankBtns.length; r++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            for (var j = 0; j < rankBtns.length; j++) rankBtns[j].classList.remove('active');
+            btn.classList.add('active');
+            renderRank(btn.getAttribute('data-rank'));
+          });
+        })(rankBtns[r]);
+      }
+
+      renderTaiex('growth');
+      renderMcap('formula');
+      renderSpDow('weights');
+      renderRank('us');
+    })();
+  </script>
+<!-- WF_WIDESCREEN_SCRIPT_START -->
+  <script id="wf-widescreen-js">
+    (function () {
+      'use strict';
+      if (document.getElementById('wf-sidebar')) return;
+
+      var LS_FONT = 'agy_wf_large_font';
+      var LS_SIDEBAR = 'agy_wf_sidebar_collapsed';
+
+      // 預設關閉投影大字模式（除非使用者明確開啟過）
+      var savedFont = null;
+      try { savedFont = localStorage.getItem(LS_FONT); } catch (e) {}
+      var isLarge = (savedFont === '1');
+      document.documentElement.classList.toggle('wf-large-font', isLarge);
+
+      var savedCollapsed = false;
+      try { savedCollapsed = (localStorage.getItem(LS_SIDEBAR) === '1'); } catch (e) {}
+
+      document.body.classList.add('wf-wide-ready');
+      if (savedCollapsed && window.innerWidth > 1024) {
+        document.body.classList.add('wf-collapsed');
+      }
+
+      // 擷取既有導覽列連結（單一事實來源）
+      var navBrand = document.querySelector('.site-nav .nav-brand');
+      var homeHref = navBrand ? navBrand.getAttribute('href') : 'index.html';
+      var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.site-nav .nav-links a'));
+
+      // 收集本課章節
+      var tocItems = [];
+      var heroEl = document.querySelector('header.hero') || document.querySelector('header');
+      if (heroEl) {
+        if (!heroEl.id) heroEl.id = 'wf-top-hero';
+        var heroH1 = heroEl.querySelector('h1');
+        var heroTxt = heroH1 ? heroH1.textContent.replace(/\s+/g, ' ').trim() : '導論總覽';
+        if (heroTxt.length > 12) heroTxt = heroTxt.slice(0, 12) + '…';
+        tocItems.push({ id: heroEl.id, label: '00 導論・' + heroTxt, el: heroEl });
+      }
+
+      var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+      for (var i = 0; i < sections.length; i++) {
+        var sec = sections[i];
+        if (!sec.id) sec.id = 'wf-sec-' + (i + 1);
+        var label = '';
+        var kicker = sec.querySelector('.kicker, .section-kicker, .q-badge');
+        var h2 = sec.querySelector('h2');
+        var qText = sec.querySelector('.quote-text');
+        if (h2) {
+          var h2Txt = h2.textContent.replace(/\s+/g, ' ').trim();
+          var shortH2 = h2Txt.split('：')[0].split('？')[0].trim();
+          if (shortH2.length > 14) shortH2 = shortH2.slice(0, 14) + '…';
+          if (kicker) {
+            var kTxt = kicker.textContent.replace(/\s+/g, ' ').trim().split('・')[0].trim();
+            if (kTxt.length <= 10 && shortH2.indexOf(kTxt) === -1) {
+              label = kTxt + '・' + shortH2;
+            } else {
+              label = shortH2;
+            }
+          } else {
+            label = shortH2;
+          }
+        } else if (qText) {
+          var qt = qText.textContent.replace(/[「」\s]+/g, '').trim();
+          if (qt.length > 12) qt = qt.slice(0, 12) + '…';
+          var kq = kicker ? kicker.textContent.split('・')[0].trim() : ('金句 ' + (i + 1));
+          label = kq + '・' + qt;
+        } else {
+          var aria = sec.getAttribute('aria-label') || ('章節 ' + (i + 1));
+          label = aria.length > 15 ? aria.slice(0, 15) + '…' : aria;
+        }
+        if (label.length > 20) label = label.slice(0, 20) + '…';
+        tocItems.push({ id: sec.id, label: label, el: sec });
+      }
+
+      // 建立左欄 DOM
+      var aside = document.createElement('aside');
+      aside.id = 'wf-sidebar';
+      aside.className = 'wf-sidebar';
+      aside.setAttribute('aria-label', '寬螢幕課堂側邊導覽');
+
+      var tocHtml = tocItems.map(function (item, idx) {
+        return '<a class="wf-toc-link' + (idx === 0 ? ' is-active' : '') + '" href="#' + item.id + '" data-toc-id="' + item.id + '">' +
+               '<span class="wf-toc-dot"></span><span>' + item.label + '</span></a>';
+      }).join('');
+
+      var courseHtml = navAnchors.map(function (a) {
+        var isAct = a.classList.contains('active');
+        return '<a class="wf-course-link' + (isAct ? ' is-active' : '') + '" href="' + a.getAttribute('href') + '">' +
+               a.textContent.trim() + '</a>';
+      }).join('');
+
+      aside.innerHTML =
+        '<a class="wf-brand" href="' + homeHref + '">' +
+          '<span class="wf-brand-badge">指</span>' +
+          '<div>' +
+            '<div class="wf-brand-title">投資教學・指數學派</div>' +
+            '<div class="wf-brand-sub">寬螢幕課堂教學版</div>' +
+          '</div>' +
+        '</a>' +
+        '<div class="wf-controls">' +
+          '<button type="button" class="wf-ctrl-btn' + (isLarge ? ' is-on' : '') + '" id="wf-btn-font" aria-pressed="' + (isLarge ? 'true' : 'false') + '">' +
+            '<span>📽️ 投影大字模式</span>' +
+            '<span class="wf-ctrl-state" id="wf-font-state">' + (isLarge ? '開啟中' : '標準字') + '</span>' +
+          '</button>' +
+          '<button type="button" class="wf-ctrl-btn" id="wf-btn-toggle">' +
+            '<span>◧ 收合側欄</span>' +
+            '<span class="wf-ctrl-state">全寬畫布</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="wf-group">' +
+          '<div class="wf-group-title">本課章節導覽</div>' +
+          '<div class="wf-toc-list" id="wf-toc-list">' + tocHtml + '</div>' +
+        '</div>' +
+        '<div class="wf-group">' +
+          '<div class="wf-group-title">系列課程選單</div>' +
+          '<div class="wf-course-list" id="wf-course-list">' + courseHtml + '</div>' +
+        '</div>';
+
+      var expandBtn = document.createElement('button');
+      expandBtn.type = 'button';
+      expandBtn.id = 'wf-expand-btn';
+      expandBtn.className = 'wf-expand-btn';
+      expandBtn.innerHTML = '◨ 展開側欄';
+
+      var backdrop = document.createElement('div');
+      backdrop.className = 'wf-backdrop';
+      backdrop.id = 'wf-backdrop';
+
+      document.body.insertBefore(backdrop, document.body.firstChild);
+      document.body.insertBefore(expandBtn, document.body.firstChild);
+      document.body.insertBefore(aside, document.body.firstChild);
+
+      // 投影大字模式切換
+      var btnFont = document.getElementById('wf-btn-font');
+      var fontState = document.getElementById('wf-font-state');
+      btnFont.addEventListener('click', function () {
+        isLarge = !isLarge;
+        document.documentElement.classList.toggle('wf-large-font', isLarge);
+        btnFont.classList.toggle('is-on', isLarge);
+        btnFont.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+        fontState.textContent = isLarge ? '開啟中' : '標準字';
+        try { localStorage.setItem(LS_FONT, isLarge ? '1' : '0'); } catch (e) {}
+      });
+
+      // 收合／展開側欄
+      var btnToggle = document.getElementById('wf-btn-toggle');
+      btnToggle.addEventListener('click', function () {
+        if (window.innerWidth <= 1024) {
+          document.body.classList.remove('wf-mobile-open');
+        } else {
+          document.body.classList.add('wf-collapsed');
+          try { localStorage.setItem(LS_SIDEBAR, '1'); } catch (e) {}
+        }
+      });
+      expandBtn.addEventListener('click', function () {
+        if (window.innerWidth <= 1024) {
+          document.body.classList.add('wf-mobile-open');
+        } else {
+          document.body.classList.remove('wf-collapsed');
+          try { localStorage.setItem(LS_SIDEBAR, '0'); } catch (e) {}
+        }
+      });
+      backdrop.addEventListener('click', function () {
+        document.body.classList.remove('wf-mobile-open');
+      });
+
+      // 點擊章節連結（手機自動收起抽屜）
+      var tocLinks = Array.prototype.slice.call(aside.querySelectorAll('.wf-toc-link'));
+      function setActiveToc(id) {
+        for (var k = 0; k < tocLinks.length; k++) {
+          tocLinks[k].classList.toggle('is-active', tocLinks[k].getAttribute('data-toc-id') === id);
+        }
+      }
+      for (var t = 0; t < tocLinks.length; t++) {
+        (function (lnk) {
+          lnk.addEventListener('click', function () {
+            setActiveToc(lnk.getAttribute('data-toc-id'));
+            document.body.classList.remove('wf-mobile-open');
+          });
+        })(tocLinks[t]);
+      }
+
+      // ScrollSpy 自動追蹤目前章節
+      var ticking = false;
+      function updateScrollSpy() {
+        ticking = false;
+        var currentId = tocItems.length ? tocItems[0].id : '';
+        var offset = 140;
+        for (var s = 0; s < tocItems.length; s++) {
+          var rect = tocItems[s].el.getBoundingClientRect();
+          if (rect.top <= offset) {
+            currentId = tocItems[s].id;
+          }
+        }
+        if (currentId) setActiveToc(currentId);
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateScrollSpy);
+        }
+      }, { passive: true });
+    })();
+  </script>
+<!-- WF_WIDESCREEN_SCRIPT_END -->
+<!-- THEME_SCRIPT_START -->
+  <script id="site-theme-script">
+    (function () {
+      var LS_KEY = 'stock_index_theme';
+
+      function getCurrentTheme() {
+        return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      }
+
+      function syncThemeUI(theme) {
+        var isDark = theme === 'dark';
+        var wfBtn = document.getElementById('wf-btn-theme');
+        if (wfBtn) {
+          wfBtn.classList.toggle('is-on', isDark);
+          wfBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          var lbl = wfBtn.querySelector('.wf-theme-label');
+          var st = wfBtn.querySelector('.wf-ctrl-state');
+          if (lbl) lbl.textContent = isDark ? '🌙 深色模式' : '☀️ 淺色模式';
+          if (st) st.textContent = isDark ? '深色中' : '淺色中';
+        }
+        var navBtn = document.getElementById('nav-btn-theme');
+        if (navBtn) {
+          navBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          navBtn.textContent = isDark ? '☀️ 淺色' : '🌙 深色';
+          navBtn.title = isDark ? '切換為淺色版' : '切換為深色版';
+        }
+        var floatBtn = document.getElementById('wf-float-theme');
+        if (floatBtn) {
+          floatBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          floatBtn.textContent = isDark ? '☀️ 淺色' : '🌙 深色';
+          floatBtn.title = isDark ? '切換為淺色版' : '切換為深色版';
+        }
+      }
+
+      function applyTheme(theme, persist) {
+        var next = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        if (persist) {
+          try { localStorage.setItem(LS_KEY, next); } catch (e) {}
+        }
+        syncThemeUI(next);
+      }
+
+      function toggleTheme() {
+        applyTheme(getCurrentTheme() === 'dark' ? 'light' : 'dark', true);
+      }
+
+      // 1. 注入左側固定導覽欄的深淺色切換按鈕
+      var wfControls = document.querySelector('#wf-sidebar .wf-controls');
+      if (wfControls && !document.getElementById('wf-btn-theme')) {
+        var wfBtn = document.createElement('button');
+        wfBtn.type = 'button';
+        wfBtn.id = 'wf-btn-theme';
+        wfBtn.className = 'wf-ctrl-btn';
+        wfBtn.innerHTML = '<span class="wf-theme-label">☀️ 淺色模式</span><span class="wf-ctrl-state">淺色中</span>';
+        wfBtn.addEventListener('click', toggleTheme);
+        var wfToggle = document.getElementById('wf-btn-toggle');
+        if (wfToggle && wfToggle.parentNode === wfControls) {
+          wfControls.insertBefore(wfBtn, wfToggle);
+        } else {
+          wfControls.appendChild(wfBtn);
+        }
+      }
+
+      // 2. 注入頂部導覽列的主題切換按鈕（手機／平板／窄視窗）
+      var navLinks = document.querySelector('.site-nav .nav-links');
+      if (navLinks && !document.getElementById('nav-btn-theme')) {
+        var navBtn = document.createElement('button');
+        navBtn.type = 'button';
+        navBtn.id = 'nav-btn-theme';
+        navBtn.className = 'nav-theme-btn';
+        navBtn.addEventListener('click', toggleTheme);
+        navLinks.appendChild(navBtn);
+      }
+
+      // 3. 注入側欄收合時的浮動主題切換按鈕
+      var expandBtn = document.getElementById('wf-expand-btn');
+      if (expandBtn && !document.getElementById('wf-float-theme')) {
+        var floatBtn = document.createElement('button');
+        floatBtn.type = 'button';
+        floatBtn.id = 'wf-float-theme';
+        floatBtn.className = 'wf-float-theme';
+        floatBtn.addEventListener('click', toggleTheme);
+        expandBtn.parentNode.insertBefore(floatBtn, expandBtn.nextSibling);
+      }
+
+      // 初始化按鈕文字與跨分頁同步
+      syncThemeUI(getCurrentTheme());
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === LS_KEY && (ev.newValue === 'dark' || ev.newValue === 'light')) {
+          applyTheme(ev.newValue, false);
+        }
+      });
+    })();
+  </script>
+<!-- THEME_SCRIPT_END -->
+</body>
+</html>

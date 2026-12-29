@@ -1,0 +1,2586 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- THEME_INIT_START -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('stock_index_theme');
+        var theme = (saved === 'light') ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- THEME_INIT_END -->
+  <title>📚 推薦書單｜5＋1 本指數經典 ＆ 2 本個股期貨震撼教育｜投資教學</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --navy-3: #334155;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --coral: #dc2626;
+      --coral-bg: #fef2f2;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --indigo: #4f46e5;
+      --indigo-bg: #eef2ff;
+      --teal: #0d9488;
+      --teal-bg: #f0fdfa;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== 全站共用頂部導覽列 ===== */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 18px;
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.02rem;
+      white-space: nowrap;
+    }
+    .nav-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #10b981, #2563eb);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 900;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 9px;
+      transition: background 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    .nav-links a.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+    }
+    .nav-links a.nav-quiz {
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+    .nav-links a.nav-quiz:hover {
+      background: rgba(251, 191, 36, 0.15);
+      color: #fef3c7;
+    }
+
+    /* ===== Hero 區塊 ===== */
+    .hero {
+      background: radial-gradient(circle at 82% 18%, rgba(16, 185, 129, 0.2), transparent 46%),
+                  radial-gradient(circle at 12% 88%, rgba(220, 38, 38, 0.18), transparent 46%),
+                  linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      padding: 46px 20px 54px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.96fr 1.14fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.95rem, 3.3vw, 2.65rem);
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #6ee7b7, #fde68a, #fca5a5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-lead {
+      font-size: 1.04rem;
+      color: #cbd5e1;
+      margin: 0 0 22px;
+      max-width: 530px;
+    }
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .hero-kpi {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .hero-kpi strong {
+      display: block;
+      font-size: 1.02rem;
+      color: #6ee7b7;
+      margin-bottom: 2px;
+    }
+    .hero-kpi.amber strong {
+      color: #fde68a;
+    }
+    .hero-kpi.warn strong {
+      color: #fca5a5;
+    }
+    .hero-kpi span {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+    .hero-visual {
+      background: rgba(11, 18, 32, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+    }
+    .hero-visual svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===== 主內容區 ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .section {
+      margin-bottom: 42px;
+      scroll-margin-top: 84px;
+    }
+    .section-head {
+      margin-bottom: 18px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .kicker-em { background: var(--emerald-bg); color: var(--emerald); }
+    .kicker-bl { background: var(--blue-bg); color: var(--blue); }
+    .kicker-am { background: var(--amber-bg); color: var(--amber); }
+    .kicker-in { background: var(--indigo-bg); color: var(--indigo); }
+    .kicker-co { background: var(--coral-bg); color: var(--coral); }
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    /* 一句話重點盒 */
+    .oneliner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--emerald-bg);
+      border: 1.5px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-weight: 700;
+      color: #065f46;
+      font-size: 1rem;
+    }
+    .oneliner.coral {
+      background: var(--coral-bg);
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+    .oneliner.blue {
+      background: var(--blue-bg);
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+    .oneliner.amber {
+      background: var(--amber-bg);
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .oneliner-icon {
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+
+    /* 互動按鈕群組 */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .pill-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--navy-3);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pill-btn:hover {
+      border-color: var(--navy-3);
+      color: var(--navy);
+    }
+    .pill-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+    }
+    .pill-btn.danger.active {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      border-color: #dc2626;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.28);
+    }
+
+    /* 互動選書結果箱 */
+    .pick-result {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 20px 24px;
+      border-left: 6px solid #10b981;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .pick-result.is-warn {
+      border-left-color: #ef4444;
+    }
+    .pick-badge {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      margin-bottom: 8px;
+    }
+    .pick-result.is-warn .pick-badge {
+      background: rgba(239, 68, 68, 0.24);
+      color: #fca5a5;
+    }
+    .pick-result h3 {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      color: #ffffff;
+    }
+    .pick-result p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+    .pick-action {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pick-jump {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 9px 14px;
+      border-radius: 10px;
+      transition: transform 0.15s ease;
+    }
+    .pick-result.is-warn .pick-jump {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+    }
+    .pick-jump:hover { transform: translateY(-1px); }
+
+    .svg-box {
+      background: #0b1220;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 書單卡片網格 */
+    .book-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      border-left: 6px solid var(--emerald);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .book-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.09);
+    }
+    .book-card.blue { border-left-color: var(--blue); }
+    .book-card.indigo { border-left-color: var(--indigo); }
+    .book-card.amber { border-left-color: var(--amber); }
+    .book-card.teal { border-left-color: var(--teal); }
+    .book-card.ps-card {
+      border: 1.5px dashed #6366f1;
+      border-left: 6px solid var(--indigo);
+      background: linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%);
+    }
+    .book-card.coral {
+      border-left-color: var(--coral);
+      background: linear-gradient(180deg, #ffffff 0%, #fff9f9 100%);
+    }
+    .book-card.hidden {
+      display: none;
+    }
+
+    .book-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .book-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .book-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .book-num {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 900;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+    .book-card.blue .book-num { background: var(--blue-bg); color: var(--blue); }
+    .book-card.indigo .book-num,
+    .book-card.ps-card .book-num { background: var(--indigo-bg); color: var(--indigo); }
+    .book-card.amber .book-num { background: var(--amber-bg); color: var(--amber); }
+    .book-card.teal .book-num { background: var(--teal-bg); color: var(--teal); }
+    .book-card.coral .book-num { background: var(--coral-bg); color: var(--coral); }
+
+    .book-level {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .book-card h3 {
+      margin: 4px 0 0;
+      font-size: clamp(1.28rem, 2vw, 1.52rem);
+      color: var(--navy);
+      line-height: 1.32;
+    }
+    .book-en {
+      font-size: 0.94rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .book-lesson-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      color: var(--navy);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .book-fit-tag {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--blue-bg);
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+    html[data-theme="dark"] .book-fit-tag {
+      background: rgba(59, 130, 246, 0.14);
+      border-color: rgba(147, 197, 253, 0.35);
+      color: #93c5fd;
+    }
+    .book-lesson-link:hover {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .book-quote {
+      background: var(--navy);
+      border-radius: 12px;
+      padding: 13px 18px;
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #fde68a;
+    }
+    .book-card.ps-card .book-quote {
+      background: #1e1b4b;
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #e0e7ff;
+    }
+    .book-card.coral .book-quote {
+      background: #2b1218;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .mini-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 15px 18px;
+    }
+    .mini-card.em { border-top: 4px solid #10b981; }
+    .mini-card.bl { border-top: 4px solid #3b82f6; }
+    .mini-card.in { border-top: 4px solid #6366f1; }
+    .mini-card.am { border-top: 4px solid #f59e0b; }
+    .mini-card.co { border-top: 4px solid #ef4444; }
+    .mini-card h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+    .mini-card ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+    }
+    .mini-card li { margin-bottom: 5px; }
+
+    /* 比較表 */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-top: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      font-size: 0.96rem;
+    }
+    th, td {
+      padding: 13px 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    .tag-good {
+      display: inline-block;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .tag-ps {
+      display: inline-block;
+      background: var(--indigo-bg);
+      color: var(--indigo);
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .tag-bad {
+      display: inline-block;
+      background: var(--coral-bg);
+      color: var(--coral);
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    /* 警示分界橫幅 */
+    .reality-banner {
+      background: linear-gradient(135deg, #2b1218 0%, #0f172a 100%);
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      border: 1.5px solid rgba(239, 68, 68, 0.5);
+      margin-bottom: 22px;
+    }
+    .reality-banner h3 {
+      margin: 0 0 8px;
+      font-size: 1.32rem;
+      color: #fca5a5;
+    }
+    .reality-banner p {
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 0.98rem;
+    }
+
+    /* 底部課程導覽 */
+    .lesson-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+    .pager-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      transition: all 0.16s ease;
+    }
+    .pager-link:hover {
+      border-color: var(--navy);
+      transform: translateY(-1px);
+    }
+    .pager-link.next {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    /* ===== 全站共用頁尾 ===== */
+    .site-footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 28px 20px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 0.92rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-disclaimer {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-inner, .grid-2, .grid-3, .pick-result { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .hero-kpis { grid-template-columns: 1fr; }
+    }
+  </style>
+<!-- WF_WIDESCREEN_STYLE_START -->
+  <style id="wf-widescreen-css">
+    /* ===== 寬螢幕課堂教學版 ＋ 左欄導覽 ＋ 投影大字模式（預設開啟） ===== */
+    html.wf-large-font {
+      font-size: 21px !important;
+    }
+    body.wf-wide-ready {
+      padding-left: 288px;
+      transition: padding-left 0.22s ease;
+    }
+    body.wf-wide-ready.wf-collapsed {
+      padding-left: 0;
+    }
+    body.wf-wide-ready .site-nav {
+      display: none !important;
+    }
+    body.wf-wide-ready .hero-inner,
+    body.wf-wide-ready .container,
+    body.wf-wide-ready .footer-inner {
+      max-width: 1620px !important;
+      width: 100%;
+    }
+    body.wf-wide-ready .container {
+      padding-left: 36px;
+      padding-right: 36px;
+    }
+    body.wf-wide-ready .hero {
+      padding-left: 36px;
+      padding-right: 36px;
+    }
+    body.wf-wide-ready .site-footer {
+      padding-left: 36px;
+      padding-right: 36px;
+    }
+
+    /* 左側固定導覽欄（字級採固定 px，不受大字模式影響） */
+    .wf-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 288px;
+      z-index: 900;
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      box-shadow: 2px 0 18px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #0f172a;
+      transition: transform 0.22s ease;
+    }
+    body.wf-collapsed .wf-sidebar {
+      transform: translateX(-100%);
+    }
+
+    .wf-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 18px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      text-decoration: none;
+      color: inherit;
+    }
+    .wf-brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0d9488, #2563eb);
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+    }
+    .wf-brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    .wf-brand-sub {
+      font-size: 12.5px;
+      color: #64748b;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .wf-controls {
+      padding: 14px 16px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .wf-ctrl-btn {
+      appearance: none;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .wf-ctrl-btn:hover {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+    .wf-ctrl-btn.is-on {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.26);
+    }
+    .wf-ctrl-btn.is-on:hover {
+      background: #115e59;
+      border-color: #115e59;
+    }
+    .wf-ctrl-state {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.88;
+    }
+
+    .wf-group {
+      padding: 14px 14px 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .wf-group:last-child {
+      border-bottom: none;
+      padding-bottom: 24px;
+    }
+    .wf-group-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #64748b;
+      letter-spacing: 0.04em;
+      padding: 0 8px 8px;
+    }
+
+    .wf-toc-list,
+    .wf-course-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .wf-toc-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      text-decoration: none;
+      color: #334155;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wf-toc-link:hover {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .wf-toc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+    .wf-toc-link.is-active {
+      background: #ecfdf5;
+      border-color: #99f6e4;
+      color: #0f766e;
+      font-weight: 800;
+    }
+    .wf-toc-link.is-active .wf-toc-dot {
+      background: #0f766e;
+    }
+
+    .wf-course-link {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      text-decoration: none;
+      color: #334155;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+    .wf-course-link:hover {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .wf-course-link.is-active {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #1d4ed8;
+      font-weight: 800;
+    }
+
+    /* 收合後浮動展開按鈕 */
+    .wf-expand-btn {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 910;
+      appearance: none;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      cursor: pointer;
+    }
+    .wf-expand-btn:hover {
+      background: #ffffff;
+      border-color: #0f766e;
+      color: #0f766e;
+    }
+    body.wf-collapsed .wf-expand-btn {
+      display: inline-flex;
+    }
+
+    /* 手機／平板抽屜模式 */
+    .wf-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 890;
+    }
+    @media (max-width: 1024px) {
+      body.wf-wide-ready {
+        padding-left: 0 !important;
+      }
+      body.wf-wide-ready .container,
+      body.wf-wide-ready .hero,
+      body.wf-wide-ready .site-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      .wf-sidebar {
+        transform: translateX(-100%);
+      }
+      body.wf-mobile-open .wf-sidebar {
+        transform: translateX(0);
+      }
+      body.wf-mobile-open .wf-backdrop {
+        display: block;
+      }
+      .wf-expand-btn {
+        display: inline-flex;
+      }
+      body.wf-mobile-open .wf-expand-btn {
+        display: none;
+      }
+    }
+  </style>
+<!-- WF_WIDESCREEN_STYLE_END -->
+<!-- THEME_STYLE_START -->
+  <style id="site-theme-css">
+    /* ===== Dark / Light 雙主題系統 ===== */
+    html[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    /* ===== 淺色模式：Hero 區塊與頂部導覽列改為清爽淺色系 ===== */
+    html[data-theme="light"] .site-nav {
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    html[data-theme="light"] .nav-brand {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .nav-links a {
+      color: #334155;
+    }
+    html[data-theme="light"] .nav-links a:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    html[data-theme="light"] .nav-links a.active {
+      color: #ffffff;
+    }
+    html[data-theme="light"] .nav-links a.nav-quiz {
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+    html[data-theme="light"] .nav-links a.nav-quiz:hover {
+      background: #fffbeb;
+      color: #92400e;
+    }
+    html[data-theme="light"] .nav-links a.active.nav-quiz {
+      color: #ffffff;
+    }
+    html[data-theme="light"] .nav-theme-btn {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    html[data-theme="light"] .nav-theme-btn:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+    }
+
+    html[data-theme="light"] .hero {
+      background: radial-gradient(circle at 82% 16%, rgba(16, 185, 129, 0.12), transparent 46%),
+                  radial-gradient(circle at 14% 85%, rgba(37, 99, 235, 0.11), transparent 46%),
+                  linear-gradient(135deg, #f8fbff 0%, #eef5ff 55%, #f0fdf4 100%);
+      color: #0f172a;
+      border-bottom: 1px solid #dbe4f0;
+    }
+    html[data-theme="light"] .hero .eyebrow {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+    html[data-theme="light"] .hero .warning-pill {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+    html[data-theme="light"] .hero h1 {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .hero h1 span {
+      background: linear-gradient(90deg, #059669, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html[data-theme="light"] .hero h1 .hl-em {
+      background: none;
+      -webkit-text-fill-color: #059669;
+      color: #059669;
+    }
+    html[data-theme="light"] .hero h1 .hl-bl,
+    html[data-theme="light"] .hero h1 .hl-voo {
+      background: none;
+      -webkit-text-fill-color: #2563eb;
+      color: #2563eb;
+    }
+    html[data-theme="light"] .hero h1 .hl-sso {
+      background: none;
+      -webkit-text-fill-color: #ea580c;
+      color: #ea580c;
+    }
+    html[data-theme="light"] .hero-lead {
+      color: #334155;
+    }
+    html[data-theme="light"] .hero-verdict {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: #cbd5e1;
+      color: #1e293b;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    html[data-theme="light"] .hero-verdict strong {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .pillar-chip,
+    html[data-theme="light"] .hero-kpi,
+    html[data-theme="light"] .hero-stat,
+    html[data-theme="light"] .stat-chip,
+    html[data-theme="light"] .hero-draw-box {
+      background: #ffffff;
+      border-color: #dbe4f0;
+      color: #0f172a;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    html[data-theme="light"] .pillar-chip strong,
+    html[data-theme="light"] .hero-kpi strong,
+    html[data-theme="light"] .hero-kpi .val,
+    html[data-theme="light"] .hero-stat strong,
+    html[data-theme="light"] .stat-chip strong,
+    html[data-theme="light"] .hero-draw-quote {
+      color: #0f172a;
+    }
+    html[data-theme="light"] .pillar-chip span,
+    html[data-theme="light"] .hero-kpi span,
+    html[data-theme="light"] .hero-kpi .label,
+    html[data-theme="light"] .hero-kpi .sub,
+    html[data-theme="light"] .hero-stat span,
+    html[data-theme="light"] .stat-chip span,
+    html[data-theme="light"] .hero-draw-note {
+      color: #475569;
+    }
+    html[data-theme="light"] .hero-kpi.amber strong,
+    html[data-theme="light"] .hero-stat.amber strong,
+    html[data-theme="light"] .hero-kpi.warn .val {
+      color: #b45309;
+    }
+    html[data-theme="light"] .hero-kpi.coral strong,
+    html[data-theme="light"] .hero-kpi.bad .val {
+      color: #b91c1c;
+    }
+    html[data-theme="light"] .hero-kpi.good .val {
+      color: #047857;
+    }
+    html[data-theme="light"] .hero-cta-ghost,
+    html[data-theme="light"] .hero-btn.secondary,
+    html[data-theme="light"] .hero-anchors a,
+    html[data-theme="light"] .toc-pills a {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    html[data-theme="light"] .hero-cta-ghost:hover,
+    html[data-theme="light"] .hero-btn.secondary:hover,
+    html[data-theme="light"] .hero-anchors a:hover,
+    html[data-theme="light"] .toc-pills a:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+    html[data-theme="light"] .hero-visual {
+      background: #ffffff;
+      border-color: #dbe4f0;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-soft: #1b2640;
+      --navy: #f1f5f9;
+      --navy-2: #e2e8f0;
+      --navy-3: #cbd5e1;
+      --ink: #e2e8f0;
+      --ink-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #26334d;
+      --emerald: #34d399;
+      --emerald-light: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.15);
+      --amber: #fbbf24;
+      --amber-light: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --coral: #f87171;
+      --coral-light: #f87171;
+      --coral-bg: rgba(239, 68, 68, 0.16);
+      --blue: #60a5fa;
+      --blue-light: #60a5fa;
+      --blue-bg: rgba(59, 130, 246, 0.16);
+      --indigo: #818cf8;
+      --indigo-bg: rgba(99, 102, 241, 0.18);
+      --teal: #2dd4bf;
+      --teal-bg: rgba(20, 184, 166, 0.16);
+      --sso: #fb923c;
+      --sso-dark: #fdba74;
+      --sso-bg: rgba(249, 115, 22, 0.16);
+      --purple: #a78bfa;
+      --slate: #94a3b8;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+      --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.56);
+    }
+
+    /* 頂部導覽列主題切換鈕（窄螢幕／手機版） */
+    .nav-theme-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      margin-left: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f1f5f9;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+    .nav-theme-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(226, 232, 240, 0.6);
+    }
+
+    /* 全寬簡報模式（側欄收合時）的浮動主題鈕 */
+    .wf-float-theme {
+      position: fixed;
+      top: 14px;
+      left: 126px;
+      z-index: 950;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+      backdrop-filter: blur(8px);
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    body.wf-wide-ready.wf-collapsed .wf-float-theme {
+      display: inline-flex;
+    }
+    @media (max-width: 1024px) {
+      body.wf-wide-ready .wf-float-theme {
+        display: inline-flex;
+        top: 12px;
+        left: 122px;
+      }
+    }
+
+    /* ===== 深色模式：左側固定導覽欄與浮動按鈕 ===== */
+    html[data-theme="dark"] .wf-sidebar {
+      background: #0f172a;
+      border-right-color: #1e293b;
+      box-shadow: 2px 0 24px rgba(0, 0, 0, 0.48);
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] .wf-brand,
+    html[data-theme="dark"] .wf-controls {
+      border-bottom-color: #1e293b;
+    }
+    html[data-theme="dark"] .wf-brand-title {
+      color: #f8fafc;
+    }
+    html[data-theme="dark"] .wf-brand-sub,
+    html[data-theme="dark"] .wf-group-title {
+      color: #94a3b8;
+    }
+    html[data-theme="dark"] .wf-ctrl-btn {
+      background: #131c31;
+      border-color: #26334d;
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] .wf-ctrl-btn:hover {
+      background: #1b2640;
+      border-color: #475569;
+    }
+    html[data-theme="dark"] .wf-ctrl-btn.is-on {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #6ee7b7;
+    }
+    html[data-theme="dark"] .wf-ctrl-btn.is-on .wf-ctrl-state {
+      background: #059669;
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .wf-ctrl-state {
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+    html[data-theme="dark"] .wf-toc-link,
+    html[data-theme="dark"] .wf-course-link {
+      color: #cbd5e1;
+    }
+    html[data-theme="dark"] .wf-toc-link:hover,
+    html[data-theme="dark"] .wf-course-link:hover {
+      background: #1b2640;
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .wf-toc-link.is-active {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+    html[data-theme="dark"] .wf-course-link.is-active {
+      background: rgba(99, 102, 241, 0.22);
+      color: #c7d2fe;
+    }
+    html[data-theme="dark"] .wf-expand-btn,
+    html[data-theme="dark"] .wf-float-theme {
+      background: rgba(15, 23, 42, 0.94);
+      border-color: #334155;
+      color: #f1f5f9;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    html[data-theme="dark"] .wf-expand-btn:hover,
+    html[data-theme="dark"] .wf-float-theme:hover {
+      background: #1e293b;
+      border-color: #64748b;
+    }
+
+    /* ===== 深色模式：頁尾與原本使用 var(--navy) 當底色的元件 ===== */
+    html[data-theme="dark"] .site-footer {
+      background: #070b14;
+      border-top: 1px solid #1e293b;
+      color: #cbd5e1;
+    }
+    html[data-theme="dark"] th,
+    html[data-theme="dark"] .compare-table thead th {
+      background: #1e293b;
+      color: #f8fafc;
+      border-bottom-color: #334155;
+    }
+    html[data-theme="dark"] .tl-stat-box,
+    html[data-theme="dark"] .book-quote,
+    html[data-theme="dark"] .inspect-bar {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #f1f5f9;
+    }
+    html[data-theme="dark"] .ctrl-btn.is-active,
+    html[data-theme="dark"] .ctrl-btn.active,
+    html[data-theme="dark"] .pill-btn.active,
+    html[data-theme="dark"] .pill-btn.on,
+    html[data-theme="dark"] .tl-pill.active,
+    html[data-theme="dark"] .region-pill.is-active,
+    html[data-theme="dark"] .region-pill:hover,
+    html[data-theme="dark"] .toggle-btn:hover,
+    html[data-theme="dark"] .mode-tab.active,
+    html[data-theme="dark"] .q-dot-btn.is-current,
+    html[data-theme="dark"] .fb-review-link:hover,
+    html[data-theme="dark"] .book-lesson-link:hover,
+    html[data-theme="dark"] .review-cta,
+    html[data-theme="dark"] .slider-val,
+    html[data-theme="dark"] .sum-check,
+    html[data-theme="dark"] .q-num-pill {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    /* ===== 深色模式：硬編碼淺色背景元件覆寫 ===== */
+    html[data-theme="dark"] table,
+    html[data-theme="dark"] .table-wrap,
+    html[data-theme="dark"] .pager-link,
+    html[data-theme="dark"] .math-firm,
+    html[data-theme="dark"] .crash-asset-box,
+    html[data-theme="dark"] .crash-insight,
+    html[data-theme="dark"] .tier-item,
+    html[data-theme="dark"] .split-stat,
+    html[data-theme="dark"] .region-pill,
+    html[data-theme="dark"] .pill-btn,
+    html[data-theme="dark"] .q-dot-btn,
+    html[data-theme="dark"] .opt-idx,
+    html[data-theme="dark"] .fb-review-link,
+    html[data-theme="dark"] .review-cta.sec,
+    html[data-theme="dark"] .ctrl-btn:hover {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    html[data-theme="dark"] .compare-table td:first-child,
+    html[data-theme="dark"] tr:hover td {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    html[data-theme="dark"] .alert-banner {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.16) 0%, rgba(245, 158, 11, 0.14) 100%);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+    html[data-theme="dark"] .alert-banner h2 {
+      color: #fca5a5;
+    }
+    html[data-theme="dark"] .alert-banner p {
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] .fun-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(16, 185, 129, 0.14));
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    html[data-theme="dark"] .alert-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(239, 68, 68, 0.16));
+      border-color: rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+    }
+    html[data-theme="dark"] .timeline-detail {
+      background: linear-gradient(135deg, #131c31 0%, #1b2640 100%);
+      border-color: var(--border);
+    }
+    html[data-theme="dark"] .crash-detail-panel {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.12) 0%, #131c31 55%, rgba(59, 130, 246, 0.14) 100%);
+      border-color: var(--border);
+    }
+    html[data-theme="dark"] .rank-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, #131c31 55%, rgba(16, 185, 129, 0.15) 100%);
+      border-color: var(--border);
+    }
+    html[data-theme="dark"] .book-card.ps-card {
+      background: linear-gradient(180deg, #131c31 0%, #18223d 100%);
+    }
+    html[data-theme="dark"] .book-card.coral {
+      background: linear-gradient(180deg, #131c31 0%, #241822 100%);
+    }
+    html[data-theme="dark"] .badge-indigo {
+      background: rgba(99, 102, 241, 0.2);
+      color: #c7d2fe;
+    }
+    html[data-theme="dark"] .notice-date {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+    }
+    html[data-theme="dark"] .q-topic-pill.tl {
+      background: rgba(20, 184, 166, 0.18);
+      color: #5eead4;
+    }
+    html[data-theme="dark"] .q-topic-pill.cy {
+      background: rgba(6, 182, 212, 0.18);
+      color: #67e8f9;
+    }
+    html[data-theme="dark"] .q-topic-pill.in {
+      background: rgba(139, 92, 246, 0.2);
+      color: #c4b5fd;
+    }
+    html[data-theme="dark"] .q-topic-pill.sk {
+      background: rgba(14, 165, 233, 0.18);
+      color: #7dd3fc;
+    }
+
+    /* ===== 深色模式：硬編碼深色語意文字提亮（確保高對比） ===== */
+    html[data-theme="dark"] .oneliner,
+    html[data-theme="dark"] .math-takeaway,
+    html[data-theme="dark"] .tier-item.active-tier,
+    html[data-theme="dark"] .callout-emerald,
+    html[data-theme="dark"] .section-kicker.emerald,
+    html[data-theme="dark"] .kpi-box.emerald .kpi-val,
+    html[data-theme="dark"] .hl-emerald,
+    html[data-theme="dark"] .opt-btn.opt-correct {
+      color: #6ee7b7;
+    }
+    html[data-theme="dark"] .oneliner.amber,
+    html[data-theme="dark"] .note-box,
+    html[data-theme="dark"] .callout.warn,
+    html[data-theme="dark"] .callout-amber,
+    html[data-theme="dark"] .risk-banner.level-warn,
+    html[data-theme="dark"] .notice-bar,
+    html[data-theme="dark"] .myth-card.amber .myth-tag,
+    html[data-theme="dark"] .section-kicker.amber,
+    html[data-theme="dark"] .badge-amber,
+    html[data-theme="dark"] .kpi-box.amber .kpi-val,
+    html[data-theme="dark"] .hl-amber {
+      color: #fde68a;
+    }
+    html[data-theme="dark"] .callout-coral,
+    html[data-theme="dark"] .risk-banner.level-high,
+    html[data-theme="dark"] .opt-btn.opt-wrong,
+    html[data-theme="dark"] .oneliner.coral,
+    html[data-theme="dark"] .kpi-box.coral .kpi-val,
+    html[data-theme="dark"] .hl-coral {
+      color: #fca5a5;
+    }
+    html[data-theme="dark"] .oneliner.blue,
+    html[data-theme="dark"] .callout-blue,
+    html[data-theme="dark"] .callout,
+    html[data-theme="dark"] .hl-blue {
+      color: #93c5fd;
+    }
+    html[data-theme="dark"] .ucits-box,
+    html[data-theme="dark"] .ucits-box strong {
+      color: #c7d2fe;
+    }
+
+    /* ===== 深色模式：少數 inline style 淺色橫幅／卡片適配 ===== */
+    html[data-theme="dark"] [style*="background:#ecfdf5"] {
+      background: rgba(16, 185, 129, 0.16) !important;
+      border-color: rgba(52, 211, 153, 0.45) !important;
+      color: #6ee7b7 !important;
+    }
+    html[data-theme="dark"] [style*="background:#fef2f2"] {
+      background: rgba(239, 68, 68, 0.16) !important;
+      border-color: rgba(248, 113, 113, 0.45) !important;
+      color: #fca5a5 !important;
+    }
+    html[data-theme="dark"] [style*="background:#fffbeb"] {
+      background: rgba(245, 158, 11, 0.16) !important;
+      border-color: rgba(251, 191, 36, 0.45) !important;
+      color: #fde68a !important;
+    }
+    html[data-theme="dark"] [style*="background:#f8fafc"],
+    html[data-theme="dark"] [style*="background:#ffffff"] {
+      background: var(--surface-soft) !important;
+      color: var(--ink) !important;
+    }
+
+    /* ===== 深色模式：淺色底 SVG 圖表精準適配（不影響原有深色底 SVG） ===== */
+    html[data-theme="dark"] svg rect[fill="#ffffff"],
+    html[data-theme="dark"] svg rect[fill="#fff"],
+    html[data-theme="dark"] svg rect[fill="#f8fafc"],
+    html[data-theme="dark"] svg rect[fill="#f4f7fb"],
+    html[data-theme="dark"] svg polygon[fill="#ffffff"],
+    html[data-theme="dark"] svg polygon[fill="#f8fafc"] {
+      fill: #131c31;
+    }
+    html[data-theme="dark"] svg rect[fill="#f1f5f9"],
+    html[data-theme="dark"] svg rect[fill="#e2e8f0"] {
+      fill: #1b2640;
+    }
+    html[data-theme="dark"] svg rect[fill="#ecfdf5"],
+    html[data-theme="dark"] svg rect[fill="#d1fae5"] {
+      fill: #0d2b22;
+    }
+    html[data-theme="dark"] svg rect[fill="#eff6ff"],
+    html[data-theme="dark"] svg rect[fill="#dbeafe"],
+    html[data-theme="dark"] svg rect[fill="#eef2ff"] {
+      fill: #132238;
+    }
+    html[data-theme="dark"] svg rect[fill="#fffbeb"],
+    html[data-theme="dark"] svg rect[fill="#fef3c7"],
+    html[data-theme="dark"] svg rect[fill="#fff7ed"] {
+      fill: #2b1f0e;
+    }
+    html[data-theme="dark"] svg rect[fill="#fef2f2"],
+    html[data-theme="dark"] svg rect[fill="#fee2e2"],
+    html[data-theme="dark"] svg rect[fill="#fff7f7"] {
+      fill: #2b1218;
+    }
+    html[data-theme="dark"] svg text[fill="#0f172a"],
+    html[data-theme="dark"] svg tspan[fill="#0f172a"],
+    html[data-theme="dark"] svg text[fill="#1e293b"],
+    html[data-theme="dark"] svg tspan[fill="#1e293b"] {
+      fill: #f1f5f9;
+    }
+    html[data-theme="dark"] svg text[fill="#334155"],
+    html[data-theme="dark"] svg tspan[fill="#334155"] {
+      fill: #cbd5e1;
+    }
+    html[data-theme="dark"] svg text[fill="#475569"],
+    html[data-theme="dark"] svg tspan[fill="#475569"],
+    html[data-theme="dark"] svg text[fill="#64748b"],
+    html[data-theme="dark"] svg tspan[fill="#64748b"] {
+      fill: #94a3b8;
+    }
+    html[data-theme="dark"] svg text[fill="#065f46"],
+    html[data-theme="dark"] svg text[fill="#047857"],
+    html[data-theme="dark"] svg text[fill="#059669"] {
+      fill: #6ee7b7;
+    }
+    html[data-theme="dark"] svg text[fill="#991b1b"],
+    html[data-theme="dark"] svg text[fill="#b91c1c"],
+    html[data-theme="dark"] svg text[fill="#dc2626"] {
+      fill: #fca5a5;
+    }
+    html[data-theme="dark"] svg text[fill="#92400e"],
+    html[data-theme="dark"] svg text[fill="#b45309"],
+    html[data-theme="dark"] svg text[fill="#d97706"] {
+      fill: #fde68a;
+    }
+    html[data-theme="dark"] svg text[fill="#1e40af"],
+    html[data-theme="dark"] svg text[fill="#1d4ed8"],
+    html[data-theme="dark"] svg text[fill="#2563eb"] {
+      fill: #93c5fd;
+    }
+    html[data-theme="dark"] svg [stroke="#e2e8f0"],
+    html[data-theme="dark"] svg [stroke="#f1f5f9"] {
+      stroke: #334155;
+    }
+    html[data-theme="dark"] svg [stroke="#cbd5e1"] {
+      stroke: #475569;
+    }
+    html[data-theme="dark"] svg [stroke="#d1fae5"] {
+      stroke: #1f4d3f;
+    }
+  </style>
+<!-- THEME_STYLE_END -->
+</head>
+<body>
+  <!-- 全站共用頂部導覽列 -->
+  <nav class="site-nav" aria-label="主要導覽">
+    <div class="nav-inner">
+      <a class="nav-brand" href="../index.html">
+        <span class="nav-brand-badge">指</span>
+        <span>投資教學・指數學派</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">🏠 首頁</a>
+        <a href="00_invest-basics.html">00 投資是什麼</a>
+        <a href="01_index-etf.html">01 什麼是指數ETF</a>
+        <a href="02_john-bogle.html">02 約翰・伯格</a>
+        <a href="03_voo-vs-brkb.html">03 VOO vs BRK.B</a>
+        <a href="04_etf-compare.html">04 0050 / VOO / VT</a>
+        <a href="05_asset-allocation.html">05 資產配置</a>
+        <a href="sso-vs-voo.html">⚡ SSO vs VOO</a>
+        <a href="00712-mreit.html">⚠️ 00712 陷阱</a>
+        <a href="quotes.html">💬 投資金句</a>
+        <a href="books.html" class="active">📚 推薦書單</a>
+        <a href="06_quiz.html" class="nav-quiz">⭐ 小測驗</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero 區塊 -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">📚 必讀書單・5＋1 本指數經典 ＆ 2 本震撼教育</div>
+        <h1>看懂 <span>5＋1 本指數正道</span><br>與 2 本交易修羅場</h1>
+        <p class="hero-lead">
+          5 本台美指數必讀＋P.S.《指數致富》打通正道，搭配李佛摩與巨人傑 2 本震撼教育，看清短線期貨的殘酷門檻。
+        </p>
+        <div class="hero-kpis">
+          <div class="hero-kpi">
+            <strong>📘 5 本正道</strong>
+            <span>心態・低費・0050</span>
+          </div>
+          <div class="hero-kpi amber">
+            <strong>📌 P.S. 1 本</strong>
+            <span>周岐原《指數致富》</span>
+          </div>
+          <div class="hero-kpi warn">
+            <strong>🔥 2 本警示</strong>
+            <span>李佛摩 ＆ 巨人傑</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG #1：Hero 書單架構全景圖 -->
+      <div class="hero-visual" aria-label="推薦書單全景架構圖：5 本指數經典、P.S. 1 本延伸對比 2 本個股與期貨實戰">
+        <svg viewBox="0 0 560 390" xmlns="http://www.w3.org/2000/svg" role="img">
+          <rect width="560" height="390" rx="14" fill="#0b1220"/>
+          <text x="24" y="34" fill="#f8fafc" font-size="17" font-weight="800">一圖秒懂：為什麼書單要「正反一起讀」？</text>
+
+          <!-- 上半部：5 本指數正道 -->
+          <rect x="20" y="54" width="520" height="132" rx="14" fill="#0d2b22" stroke="#10b981" stroke-width="1.8"/>
+          <text x="36" y="82" fill="#6ee7b7" font-size="15" font-weight="900">✅ 正道建基｜5 本指數學派必讀</text>
+          <g transform="translate(32, 98)">
+            <rect x="0" y="0" width="94" height="72" rx="9" fill="#132238" stroke="#34d399"/>
+            <text x="47" y="28" fill="#6ee7b7" font-size="13.5" font-weight="800" text-anchor="middle">① 心態</text>
+            <text x="47" y="54" fill="#f8fafc" font-size="14" font-weight="800" text-anchor="middle">致富心態</text>
+
+            <rect x="100" y="0" width="94" height="72" rx="9" fill="#132238" stroke="#34d399"/>
+            <text x="147" y="28" fill="#6ee7b7" font-size="13.5" font-weight="800" text-anchor="middle">② 聖經</text>
+            <text x="147" y="54" fill="#f8fafc" font-size="13.5" font-weight="800" text-anchor="middle">伯格常識</text>
+
+            <rect x="200" y="0" width="94" height="72" rx="9" fill="#132238" stroke="#60a5fa"/>
+            <text x="247" y="28" fill="#93c5fd" font-size="13.5" font-weight="800" text-anchor="middle">③ 實證</text>
+            <text x="247" y="54" fill="#f8fafc" font-size="13.5" font-weight="800" text-anchor="middle">漫步華街</text>
+
+            <rect x="300" y="0" width="94" height="72" rx="9" fill="#132238" stroke="#fbbf24"/>
+            <text x="347" y="28" fill="#fde68a" font-size="13.5" font-weight="800" text-anchor="middle">④ 執行</text>
+            <text x="347" y="54" fill="#f8fafc" font-size="14" font-weight="800" text-anchor="middle">持續買進</text>
+
+            <rect x="400" y="0" width="96" height="72" rx="9" fill="#132238" stroke="#2dd4bf"/>
+            <text x="448" y="28" fill="#5eead4" font-size="13.5" font-weight="800" text-anchor="middle">⑤ 0050</text>
+            <text x="448" y="54" fill="#f8fafc" font-size="14" font-weight="800" text-anchor="middle">長期買進</text>
+          </g>
+
+          <!-- 中段：P.S. 加碼 1 本 -->
+          <rect x="20" y="198" width="520" height="46" rx="11" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6" stroke-dasharray="6 4"/>
+          <text x="36" y="226" fill="#e0e7ff" font-size="14.5" font-weight="800">📌 P.S. 延伸｜《指數致富》（周岐原）17 位台灣實踐者紀錄</text>
+
+          <!-- 下半部：2 本高難度實戰 -->
+          <rect x="20" y="256" width="520" height="118" rx="14" fill="#2b1218" stroke="#ef4444" stroke-width="1.8"/>
+          <text x="36" y="284" fill="#fca5a5" font-size="15" font-weight="900">⚠️ 實戰警示｜看清「個股 ＆ 期貨」有多難</text>
+
+          <rect x="34" y="298" width="240" height="62" rx="10" fill="#1a121b" stroke="#f87171"/>
+          <text x="48" y="324" fill="#fecaca" font-size="14.5" font-weight="900">⑥ 股票作手回憶錄</text>
+          <text x="48" y="348" fill="#fca5a5" font-size="13.5" font-weight="700">李佛摩・人性與槓桿反噬</text>
+
+          <rect x="286" y="298" width="240" height="62" rx="10" fill="#1a121b" stroke="#fb923c"/>
+          <text x="300" y="324" fill="#fed7aa" font-size="14.5" font-weight="900">⑦ 巨人思維（巨人傑）</text>
+          <text x="300" y="348" fill="#fdba74" font-size="13.5" font-weight="700">期貨短線・職業極限競技</text>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ========== UNIT 01：互動選書與總覽 ========== -->
+    <section class="section" id="book-picker">
+      <div class="section-head">
+        <span class="kicker kicker-bl">UNIT 01・3 秒挑出你的第一本</span>
+        <h2>你現在最想解決哪個問題？點一下直接推薦</h2>
+      </div>
+
+      <div class="card">
+        <div class="btn-row" role="tablist" aria-label="閱讀情境快速推薦">
+          <button type="button" class="pill-btn active" data-pick="beginner">🌱 建立正確金錢觀</button>
+          <button type="button" class="pill-btn" data-pick="lowcost">✂️ 低費指數為何贏專家</button>
+          <button type="button" class="pill-btn" data-pick="action">📅 糾結該等低點還是買</button>
+          <button type="button" class="pill-btn" data-pick="tw0050">🇹🇼 台灣 0050 在地實戰</button>
+          <button type="button" class="pill-btn danger" data-pick="trading">🔥 想炒個股、當沖或期貨</button>
+        </div>
+
+        <div class="pick-result" id="pick-result" aria-live="polite">
+          <div>
+            <span class="pick-badge" id="pick-badge">首推入門・門檻最低</span>
+            <h3 id="pick-title">《致富心態》（The Psychology of Money）</h3>
+            <p id="pick-desc">全書 20 堂理財課（19 篇真實故事＋個人自白），沒複雜公式，讓你秒懂贏家靠的是「留在場內夠久」與情緒紀律。</p>
+          </div>
+          <div class="pick-action">
+            <div style="font-size: 0.92rem; color: #94a3b8; font-weight: 700;" id="pick-meta">摩根・豪瑟（2020）｜對應：第 00 課</div>
+            <a class="pick-jump" id="pick-jump" href="#book-1">看本書導讀 ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== UNIT 02：5 本指數學派推薦書單 ＋ P.S. 1 本 ========== -->
+    <section class="section" id="index-books">
+      <div class="section-head">
+        <span class="kicker kicker-em">UNIT 02・指數正道必讀（5 本 ＋ P.S. 1 本）</span>
+        <h2>打造穩健財富骨幹：5 本指數經典 ＋ P.S. 在地紀錄</h2>
+      </div>
+
+      <div class="oneliner">
+        <span class="oneliner-icon">📘</span>
+        <span>共通結論：一般人不必打敗市場，用極低成本買下整個大盤（0050 / VOO / VT）並長期持有，即可贏過多數專家。</span>
+      </div>
+
+      <!-- 篩選列 -->
+      <div class="btn-row" role="tablist" aria-label="書單篩選">
+        <button type="button" class="pill-btn active" data-filter="all">📚 全部（8 本）</button>
+        <button type="button" class="pill-btn" data-filter="index">✅ 指數正道（5＋1 本）</button>
+        <button type="button" class="pill-btn danger" data-filter="hard">⚠️ 個股／期貨警示（2 本）</button>
+      </div>
+
+      <div class="book-stack">
+        <!-- 書 1 -->
+        <article class="book-card" data-cat="index" id="book-1">
+          <div class="book-top">
+            <div class="book-title-wrap">
+              <div class="book-meta-row">
+                <span class="book-num">必讀 01・心態啟蒙</span>
+                <span class="book-level">★☆☆☆☆</span>
+              </div>
+              <h3>《致富心態》</h3>
+              <span class="book-en">The Psychology of Money（2020）｜摩根・豪瑟（Morgan Housel）</span>
+            </div>
+            <a class="book-lesson-link" href="00_invest-basics.html">🔗 00 投資是什麼</a>
+          </div>
+          <div class="book-quote">💬 「理財成果與智商關聯不大，關鍵在於如何控制行為。」</div>
+          <div class="mini-card em">
+            <h4>核心收穫（20 堂理財課）</h4>
+            <ul>
+              <li><strong>時間勝暴利</strong>：巴菲特逾 9 成財富於 65 歲後累積，重點是長期留在場內。</li>
+              <li><strong>留安全邊際</strong>：備妥急用金，股災才不必被迫砍在谷底。</li>
+              <li><strong>懂得「知足」</strong>：別為不需要的錢去冒槓桿歸零風險。</li>
+            </ul>
+          </div>
+          <div class="book-fit-tag">🎯 適合：零基礎新手、親子共讀、容易追高殺低者。</div>
+        </article>
+
+        <!-- 書 2 -->
+        <article class="book-card blue" data-cat="index" id="book-2">
+          <div class="book-top">
+            <div class="book-title-wrap">
+              <div class="book-meta-row">
+                <span class="book-num">必讀 02・指數聖經</span>
+                <span class="book-level">★★☆☆☆</span>
+              </div>
+              <h3>《約翰柏格投資常識》</h3>
+              <span class="book-en">The Little Book of Common Sense Investing（2007／2017 增訂）｜約翰・伯格（John C. Bogle）</span>
+            </div>
+            <a class="book-lesson-link" href="02_john-bogle.html">🔗 02 約翰・伯格</a>
+          </div>
+          <div class="book-quote">💬 「別在草堆裡找針，直接買下整座低費率草堆！」</div>
+          <div class="mini-card em">
+            <h4>核心收穫</h4>
+            <ul>
+              <li><strong>成本重要假說（CMH）</strong>：總報酬扣掉高費用後，投資人整體必輸大盤。</li>
+              <li><strong>內扣費殺傷力</strong>：年費 1%–2% 經 30 年複利，吃掉約四分之一至四成以上期末資產。</li>
+              <li><strong>分辨真指數</strong>：遠離高費主動基金、流行主題型與高週轉產品。</li>
+            </ul>
+          </div>
+          <div class="book-fit-tag">🎯 適合：好奇主動基金為何輸大盤、想讀指數創始人原著者。</div>
+        </article>
+
+        <!-- 書 3 -->
+        <article class="book-card indigo" data-cat="index" id="book-3">
+          <div class="book-top">
+            <div class="book-title-wrap">
+              <div class="book-meta-row">
+                <span class="book-num">必讀 03・經典實證</span>
+                <span class="book-level">★★★☆☆</span>
+              </div>
+              <h3>《漫步華爾街》</h3>
+              <span class="book-en">A Random Walk Down Wall Street（1973／2023 50 週年版）｜波頓・墨基爾（Burton G. Malkiel）</span>
+            </div>
+            <a class="book-lesson-link" href="01_index-etf.html">🔗 01 什麼是指數 ETF</a>
+          </div>
+          <div class="book-quote">💬 「矇眼猴子射飛鏢選股，表現常與華爾街專家不相上下。」</div>
+          <div class="mini-card em">
+            <h4>核心收穫</h4>
+            <ul>
+              <li><strong>百年泡沫史</strong>：從鬱金香、南海、2000 網泡到加密貨幣，看穿人性重演。</li>
+              <li><strong>實證檢驗</strong>：拆解技術線圖與明牌為何難以長期穩定打敗市場。</li>
+              <li><strong>生命週期配置</strong>：依 20、40、60 歲提供具體股債配置框架。</li>
+            </ul>
+          </div>
+          <div class="book-fit-tag">🎯 適合：對 K 線與明牌仍有幻想、想看紮實學術實證者。</div>
+        </article>
+
+        <!-- 書 4 -->
+        <article class="book-card amber" data-cat="index" id="book-4">
+          <div class="book-top">
+            <div class="book-title-wrap">
+              <div class="book-meta-row">
+                <span class="book-num">必讀 04・數據執行</span>
+                <span class="book-level">★★☆☆☆</span>
+              </div>
+              <h3>《持續買進》</h3>
+              <span class="book-en">Just Keep Buying（2022／繁中 2023）｜尼克・馬朱利（Nick Maggiulli）</span>
+            </div>
+            <a class="book-lesson-link" href="03_voo-vs-brkb.html">🔗 03 VOO vs BRK.B</a>
+          </div>
+          <div class="book-quote">💬 「就算上帝預知每次低點，空手等抄底也常輸給持續買進！」</div>
+          <div class="mini-card em">
+            <h4>核心收穫</h4>
+            <ul>
+              <li><strong>存錢 vs 投資</strong>：本金少時衝本業收入，資產滾大後交給市場複利。</li>
+              <li><strong>破除等低點迷思</strong>：百年回測證明，空手錯過漲幅與股息的代價遠大於買高。</li>
+              <li><strong>單筆 vs 分批</strong>：用統計數據解答資金到位時該如何安心進場。</li>
+            </ul>
+          </div>
+          <div class="book-fit-tag">🎯 適合：看到股市創高就不敢下單、想靠數據解焦慮的上班族。</div>
+        </article>
+
+        <!-- 書 5：0050 系列《長期買進》周冠男 -->
+        <article class="book-card teal" data-cat="index" id="book-5">
+          <div class="book-top">
+            <div class="book-title-wrap">
+              <div class="book-meta-row">
+                <span class="book-num">必讀 05・0050 台灣實戰</span>
+                <span class="book-level">★★☆☆☆</span>
+              </div>
+              <h3>《長期買進》</h3>
+              <span class="book-en">財金教授周冠男的 42 堂自制力投資課（2024）｜周冠男（政大財管特聘教授）</span>
+            </div>
+            <a class="book-lesson-link" href="04_etf-compare.html">🔗 04 0050/VOO/VT</a>
+          </div>
+          <div class="book-quote">💬 「正確投資很無聊：買進 0050，忘記密碼、管住想亂動的手！」</div>
+          <div class="mini-card em">
+            <h4>核心收穫</h4>
+            <ul>
+              <li><strong>0050 長抱實證</strong>：用台股數據與學術研究證明市值型大盤勝過多數選股。</li>
+              <li><strong>拆解高股息迷思</strong>：配息只是左手換右手，高殖利率不等於高總報酬。</li>
+              <li><strong>克服行為偏誤</strong>：42 堂短課直擊過度自信、處置效應與擇時幻覺。</li>
+            </ul>
+          </div>
+          <div class="book-fit-tag">🎯 適合：以 0050 / 006208 為主力、想看懂市值型 vs 高股息者。</div>
+        </article>
+
+        <!-- P.S. 加碼 1 本：《指數致富》周岐原 -->
+        <article class="book-card ps-card" data-cat="index" id="book-ps">
+          <div class="book-top">
+            <div class="book-title-wrap">
+              <div class="book-meta-row">
+                <span class="book-num">📌 P.S. 加碼・台灣實踐者紀錄</span>
+                <span class="book-level">★★☆☆☆</span>
+              </div>
+              <h3>P.S.《指數致富》</h3>
+              <span class="book-en">普通人也能複製的長期致富法則（2026）｜周岐原</span>
+            </div>
+            <a class="book-lesson-link" href="05_asset-allocation.html">🔗 05 資產配置</a>
+          </div>
+          <div class="book-quote">📌 「訪談 17 位台灣真實實踐者，見證普通人如何告別明牌、靠指數找回生活！」</div>
+          <div class="mini-card in">
+            <h4>為什麼特別推薦？</h4>
+            <ul>
+              <li><strong>17 位台灣素人實錄</strong>：收錄工程師、教師、醫師與家庭主婦從主動選股轉向台美 ETF 的真實心路。</li>
+              <li><strong>對抗人性與找回自由</strong>：補強外國翻譯書缺少的台灣語境，讓投資回歸提升生活品質。</li>
+            </ul>
+          </div>
+          <div class="book-fit-tag">🎯 適合：想看台灣普通人真實案例、送給親友入門指數投資者。</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== UNIT 03：特別加映 2 本——李佛摩與巨人傑（個股與期貨的難度） ========== -->
+    <section class="section" id="trading-reality">
+      <div class="section-head">
+        <span class="kicker kicker-co">UNIT 03・特別加映 2 本：個股與期貨的真實難度</span>
+        <h2>為什麼不建議一般人靠「選個股、做期貨」致富？</h2>
+      </div>
+
+      <div class="reality-banner">
+        <h3>⚠️ 閱讀目的：不是模仿他們，而是「敬畏市場」</h3>
+        <p>
+          買指數 ETF 是搭全球經濟順風車；做個股短線與期貨是走進奧運拳擊台，對手是量化機構與每天復盤 12 小時的頂尖高手。
+        </p>
+      </div>
+
+      <!-- SVG #2：指數投資 vs 個股/期貨競技場 核心難度對照圖 -->
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="svg-box" style="margin-bottom: 0;">
+          <svg viewBox="0 0 920 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="指數投資與個股期貨交易難度四維度對照圖">
+            <rect width="920" height="340" rx="12" fill="#0b1220"/>
+            <text x="24" y="36" fill="#f8fafc" font-size="18" font-weight="800">一場截然不同的遊戲：指數 ETF vs 個股／期貨短線</text>
+
+            <!-- 左欄：指數 ETF -->
+            <rect x="24" y="58" width="424" height="258" rx="14" fill="#0d2b22" stroke="#10b981" stroke-width="2"/>
+            <text x="44" y="90" fill="#6ee7b7" font-size="16.5" font-weight="900">✅ 指數 ETF（0050 / VOO / VT）</text>
+
+            <rect x="42" y="106" width="388" height="42" rx="9" fill="#132238" stroke="#10b981" stroke-opacity="0.45"/>
+            <text x="56" y="132" fill="#e2e8f0" font-size="14"><tspan fill="#6ee7b7" font-weight="800">① 正和遊戲：</tspan>共享企業獲利，餅越做越大</text>
+
+            <rect x="42" y="156" width="388" height="42" rx="9" fill="#132238" stroke="#10b981" stroke-opacity="0.45"/>
+            <text x="56" y="182" fill="#e2e8f0" font-size="14"><tspan fill="#6ee7b7" font-weight="800">② 不必勝對手：</tspan>直接拿走全市場平均報酬</text>
+
+            <rect x="42" y="206" width="388" height="42" rx="9" fill="#132238" stroke="#10b981" stroke-opacity="0.45"/>
+            <text x="56" y="232" fill="#e2e8f0" font-size="14"><tspan fill="#6ee7b7" font-weight="800">③ 無槓桿斷頭：</tspan>遇股災忍住不賣，時間換復原</text>
+
+            <rect x="42" y="256" width="388" height="42" rx="9" fill="#132238" stroke="#10b981" stroke-opacity="0.45"/>
+            <text x="56" y="282" fill="#e2e8f0" font-size="14"><tspan fill="#6ee7b7" font-weight="800">④ 時間極省：</tspan>自動扣款，專心本業與生活</text>
+
+            <!-- 中間 VS -->
+            <circle cx="460" cy="187" r="21" fill="#f59e0b" stroke="#0b1220" stroke-width="4"/>
+            <text x="460" y="193" fill="#0f172a" font-size="14" font-weight="900" text-anchor="middle">VS</text>
+
+            <!-- 右欄：個股短線與期貨 -->
+            <rect x="472" y="58" width="424" height="258" rx="14" fill="#2b1218" stroke="#ef4444" stroke-width="2"/>
+            <text x="492" y="90" fill="#fca5a5" font-size="16.5" font-weight="900">🔥 個股投機 ＆ 期貨（李佛摩／巨人傑）</text>
+
+            <rect x="490" y="106" width="388" height="42" rx="9" fill="#1a121b" stroke="#ef4444" stroke-opacity="0.5"/>
+            <text x="504" y="132" fill="#e2e8f0" font-size="14"><tspan fill="#fca5a5" font-weight="800">① 零和／負和：</tspan>扣稅費後，賺的都是別人虧的</text>
+
+            <rect x="490" y="156" width="388" height="42" rx="9" fill="#1a121b" stroke="#ef4444" stroke-opacity="0.5"/>
+            <text x="504" y="182" fill="#e2e8f0" font-size="14"><tspan fill="#fca5a5" font-weight="800">② 地獄對手：</tspan>量化機構、外資與專職高手</text>
+
+            <rect x="490" y="206" width="388" height="42" rx="9" fill="#1a121b" stroke="#ef4444" stroke-opacity="0.5"/>
+            <text x="504" y="232" fill="#e2e8f0" font-size="14"><tspan fill="#fca5a5" font-weight="800">③ 槓桿反噬：</tspan>一次凹單不停損即斷頭歸零</text>
+
+            <rect x="490" y="256" width="388" height="42" rx="9" fill="#1a121b" stroke="#ef4444" stroke-opacity="0.5"/>
+            <text x="504" y="282" fill="#e2e8f0" font-size="14"><tspan fill="#fca5a5" font-weight="800">④ 極限工時：</tspan>全天盯盤＋高強度復盤難兼職</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="book-stack">
+        <!-- 加映書 6：李佛摩 -->
+        <article class="book-card coral" data-cat="hard" id="book-6">
+          <div class="book-top">
+            <div class="book-title-wrap">
+              <div class="book-meta-row">
+                <span class="book-num">警示 01・個股與槓桿經典</span>
+                <span class="book-level">1923 初版</span>
+              </div>
+              <h3>《股票作手回憶錄》（傑西・李佛摩傳奇）</h3>
+              <span class="book-en">Reminiscences of a Stock Operator（1923）｜愛德溫・勒菲弗（Edwin Lefèvre）</span>
+            </div>
+            <a class="book-lesson-link" href="quotes.html">🔗 💬 投資金句</a>
+          </div>
+          <div class="book-quote">⚠️ 「連百年天才李佛摩一生都四度大起大落、多次破產——打敗他的往往是失控的人性與槓桿。」</div>
+          <div class="grid-3">
+            <div class="mini-card co">
+              <h4>1. 天賦頂天仍多次破產</h4>
+              <ul>
+                <li>書成於 1923 年；後續 1929 崩盤他放空狂賺 1 億美元，晚年仍因重倉槓桿與破戒再度破產（正式聲請兩次）。</li>
+              </ul>
+            </div>
+            <div class="mini-card am">
+              <h4>2. 個股投機有多難？</h4>
+              <ul>
+                <li>看對方向不夠，時機錯照樣被洗出；凹單、洗盤與人性弱點百年不變。</li>
+              </ul>
+            </div>
+            <div class="mini-card bl">
+              <h4>3. 指數人收穫</h4>
+              <ul>
+                <li>戒掉靠盤感翻十倍的幻覺，用制度化大盤 ETF 遠離融資斷頭。</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 加映書 7：巨人傑 -->
+        <article class="book-card coral" data-cat="hard" id="book-7">
+          <div class="book-top">
+            <div class="book-title-wrap">
+              <div class="book-meta-row">
+                <span class="book-num">警示 02・台股與期貨真相</span>
+                <span class="book-level">2024 出版</span>
+              </div>
+              <h3>《巨人思維》（台灣頂尖交易員・巨人傑）</h3>
+              <span class="book-en">2024｜巨人傑｜台股、海期、選擇權與當沖 14 年實戰紀實</span>
+            </div>
+            <a class="book-lesson-link" href="sso-vs-voo.html">🔗 ⚡ SSO 槓桿實證</a>
+          </div>
+          <div class="book-quote">⚠️ 「短線個股與期貨是職業級競技，沒投入上萬小時驗證策略，下場就是別人的提款機。」</div>
+          <div class="grid-3">
+            <div class="mini-card co">
+              <h4>1. 期貨負和戰場</h4>
+              <ul>
+                <li>多空相殺扣稅費且自帶高槓桿，看錯不秒砍停損，虧損瞬間失控。</li>
+              </ul>
+            </div>
+            <div class="mini-card am">
+              <h4>2. 頂尖背後的代價</h4>
+              <ul>
+                <li>靠每日極限工時、逐筆復盤對帳單與嚴守風控，絕非靠幾招指標。</li>
+              </ul>
+            </div>
+            <div class="mini-card bl">
+              <h4>3. 上班族收穫</h4>
+              <ul>
+                <li>別幻想下班滑手機就能贏專職選手；把心力留給本業、資金放進大盤！</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== UNIT 04：全書單總整理速查表 ========== -->
+    <section class="section" id="summary-table">
+      <div class="section-head">
+        <span class="kicker kicker-in">UNIT 04・全書單速查表</span>
+        <h2>5＋1 本指數正道 ＆ 2 本實戰警示總覽</h2>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>順序</th>
+                <th>書名／作者（年份）</th>
+                <th>定位</th>
+                <th>核心重點</th>
+                <th>對應課程</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>01</strong></td>
+                <td><strong>《致富心態》</strong><br><span style="color:var(--muted); font-size:0.9rem;">摩根・豪瑟（2020）</span></td>
+                <td><span class="tag-good">正道・心態</span></td>
+                <td>時間複利與安全邊際</td>
+                <td><a href="00_invest-basics.html" style="color:var(--blue); font-weight:700;">00 投資是什麼</a></td>
+              </tr>
+              <tr>
+                <td><strong>02</strong></td>
+                <td><strong>《約翰柏格投資常識》</strong><br><span style="color:var(--muted); font-size:0.9rem;">約翰・伯格（2007）</span></td>
+                <td><span class="tag-good">正道・聖經</span></td>
+                <td>算術證明低費大盤必勝</td>
+                <td><a href="02_john-bogle.html" style="color:var(--blue); font-weight:700;">02 約翰・伯格</a></td>
+              </tr>
+              <tr>
+                <td><strong>03</strong></td>
+                <td><strong>《漫步華爾街》</strong><br><span style="color:var(--muted); font-size:0.9rem;">波頓・墨基爾（1973）</span></td>
+                <td><span class="tag-good">正道・實證</span></td>
+                <td>破除線圖迷思與泡沫史</td>
+                <td><a href="01_index-etf.html" style="color:var(--blue); font-weight:700;">01 指數 ETF</a></td>
+              </tr>
+              <tr>
+                <td><strong>04</strong></td>
+                <td><strong>《持續買進》</strong><br><span style="color:var(--muted); font-size:0.9rem;">尼克・馬朱利（2022）</span></td>
+                <td><span class="tag-good">正道・執行</span></td>
+                <td>數據破解等低點迷思</td>
+                <td><a href="03_voo-vs-brkb.html" style="color:var(--blue); font-weight:700;">03 VOO/BRK.B</a></td>
+              </tr>
+              <tr>
+                <td><strong>05</strong></td>
+                <td><strong>《長期買進》</strong><br><span style="color:var(--muted); font-size:0.9rem;">周冠男（2024）</span></td>
+                <td><span class="tag-good">正道・0050</span></td>
+                <td>0050 實證與破高股息迷思</td>
+                <td><a href="04_etf-compare.html" style="color:var(--blue); font-weight:700;">04 ETF 比較</a></td>
+              </tr>
+              <tr>
+                <td><strong>P.S.</strong></td>
+                <td><strong>《指數致富》</strong><br><span style="color:var(--muted); font-size:0.9rem;">周岐原（2026）</span></td>
+                <td><span class="tag-ps">P.S. 在地實錄</span></td>
+                <td>17 位台灣實踐者轉型紀實</td>
+                <td><a href="05_asset-allocation.html" style="color:var(--indigo); font-weight:700;">05 資產配置</a></td>
+              </tr>
+              <tr>
+                <td><strong>警示 1</strong></td>
+                <td><strong>《股票作手回憶錄》</strong><br><span style="color:var(--muted); font-size:0.9rem;">勒菲弗（1923）</span></td>
+                <td><span class="tag-bad">警示・個股</span></td>
+                <td>天才多次破產，敬畏槓桿</td>
+                <td><a href="quotes.html" style="color:var(--coral); font-weight:700;">💬 投資金句</a></td>
+              </tr>
+              <tr>
+                <td><strong>警示 2</strong></td>
+                <td><strong>《巨人思維》</strong><br><span style="color:var(--muted); font-size:0.9rem;">巨人傑（2024）</span></td>
+                <td><span class="tag-bad">警示・期貨</span></td>
+                <td>期貨短線是職業極限競技</td>
+                <td><a href="sso-vs-voo.html" style="color:var(--coral); font-weight:700;">⚡ SSO vs VOO</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 底部課程導覽 -->
+      <nav class="lesson-pager" aria-label="課程前後頁切換">
+        <a class="pager-link" href="quotes.html">← 上一頁：💬 投資金句</a>
+        <a class="pager-link" href="../index.html">🏠 返回首頁</a>
+        <a class="pager-link next" href="06_quiz.html">下一頁：⭐ 綜合小測驗 →</a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-disclaimer">
+        ⚠️ 本站內容僅供投資理財教學參考，非買賣建議；歷史績效不代表未來報酬。
+      </div>
+      <div>投資教學・指數學派系列｜📚 推薦書單</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===== 1. 互動選書推薦器 ===== */
+      var PICKS = {
+        beginner: {
+          badge: '首推入門・門檻最低',
+          title: '《致富心態》（The Psychology of Money）',
+          desc: '全書 20 堂理財課（19 篇真實故事＋個人自白），沒複雜公式，讓你秒懂贏家靠的是「留在場內夠久」與情緒紀律。',
+          meta: '摩根・豪瑟（2020）｜對應：第 00 課',
+          href: '#book-1',
+          warn: false
+        },
+        lowcost: {
+          badge: '指數聖經・必讀經典',
+          title: '《約翰柏格投資常識》＋《漫步華爾街》',
+          desc: '先讀伯格看懂內扣費吃掉複利的數學，再讀墨基爾用半世紀實證破除線圖與主動基金迷思。',
+          meta: '約翰・伯格／波頓・墨基爾｜對應：第 01、02 課',
+          href: '#book-2',
+          warn: false
+        },
+        action: {
+          badge: '數據派・解下單焦慮',
+          title: '《持續買進》（Just Keep Buying）',
+          desc: '怕買高點想等崩盤？百年回測證明「有錢就買、持續買進」連上帝都難打敗。',
+          meta: '尼克・馬朱利（2022）｜對應：第 03、04 課',
+          href: '#book-4',
+          warn: false
+        },
+        tw0050: {
+          badge: '台灣在地・0050 組合',
+          title: '《長期買進》（周冠男）＋《指數致富》（周岐原）',
+          desc: '跟周冠男教授用 0050 實證破除高股息迷思，搭配周岐原訪談 17 位台灣實踐者強化信心。',
+          meta: '周冠男（2024）／周岐原（2026）｜對應：第 04 課',
+          href: '#book-5',
+          warn: false
+        },
+        trading: {
+          badge: '⚠️ 醒腦必讀・先看清戰場門檻',
+          title: '《股票作手回憶錄》＋《巨人思維》',
+          desc: '看懂百年天才為何多次破產、台灣頂尖高手付出多少極限復盤工時，再評估是否該下場！',
+          meta: '勒菲弗（1923）／巨人傑（2024）｜個股期貨警示',
+          href: '#book-6',
+          warn: true
+        }
+      };
+
+      var pickBtns = document.querySelectorAll('[data-pick]');
+      var pickBox = document.getElementById('pick-result');
+      var pickBadge = document.getElementById('pick-badge');
+      var pickTitle = document.getElementById('pick-title');
+      var pickDesc = document.getElementById('pick-desc');
+      var pickMeta = document.getElementById('pick-meta');
+      var pickJump = document.getElementById('pick-jump');
+
+      for (var i = 0; i < pickBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-pick');
+            var item = PICKS[key];
+            if (!item) return;
+            for (var j = 0; j < pickBtns.length; j++) pickBtns[j].classList.remove('active');
+            btn.classList.add('active');
+            pickBox.classList.toggle('is-warn', !!item.warn);
+            pickBadge.textContent = item.badge;
+            pickTitle.textContent = item.title;
+            pickDesc.textContent = item.desc;
+            pickMeta.textContent = item.meta;
+            pickJump.setAttribute('href', item.href);
+          });
+        })(pickBtns[i]);
+      }
+
+      /* ===== 2. 書單分類篩選與跳轉連動 ===== */
+      var filterBtns = document.querySelectorAll('[data-filter]');
+      var bookCards = document.querySelectorAll('.book-card');
+
+      function applyFilter(cat) {
+        for (var j = 0; j < filterBtns.length; j++) {
+          var isAct = filterBtns[j].getAttribute('data-filter') === cat;
+          filterBtns[j].classList.toggle('active', isAct);
+        }
+        for (var k = 0; k < bookCards.length; k++) {
+          var card = bookCards[k];
+          if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        }
+      }
+
+      for (var f = 0; f < filterBtns.length; f++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            applyFilter(btn.getAttribute('data-filter'));
+          });
+        })(filterBtns[f]);
+      }
+
+      if (pickJump) {
+        pickJump.addEventListener('click', function () {
+          var href = pickJump.getAttribute('href');
+          if (!href || href.charAt(0) !== '#') return;
+          var target = document.getElementById(href.slice(1));
+          if (target && target.classList.contains('hidden')) {
+            applyFilter('all');
+          }
+        });
+      }
+    })();
+  </script>
+<!-- WF_WIDESCREEN_SCRIPT_START -->
+  <script id="wf-widescreen-js">
+    (function () {
+      'use strict';
+      if (document.getElementById('wf-sidebar')) return;
+
+      var LS_FONT = 'agy_wf_large_font';
+      var LS_SIDEBAR = 'agy_wf_sidebar_collapsed';
+
+      // 預設關閉投影大字模式（除非使用者明確開啟過）
+      var savedFont = null;
+      try { savedFont = localStorage.getItem(LS_FONT); } catch (e) {}
+      var isLarge = (savedFont === '1');
+      document.documentElement.classList.toggle('wf-large-font', isLarge);
+
+      var savedCollapsed = false;
+      try { savedCollapsed = (localStorage.getItem(LS_SIDEBAR) === '1'); } catch (e) {}
+
+      document.body.classList.add('wf-wide-ready');
+      if (savedCollapsed && window.innerWidth > 1024) {
+        document.body.classList.add('wf-collapsed');
+      }
+
+      // 擷取既有導覽列連結（單一事實來源）
+      var navBrand = document.querySelector('.site-nav .nav-brand');
+      var homeHref = navBrand ? navBrand.getAttribute('href') : 'index.html';
+      var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.site-nav .nav-links a'));
+
+      // 收集本課章節
+      var tocItems = [];
+      var heroEl = document.querySelector('header.hero') || document.querySelector('header');
+      if (heroEl) {
+        if (!heroEl.id) heroEl.id = 'wf-top-hero';
+        var heroH1 = heroEl.querySelector('h1');
+        var heroTxt = heroH1 ? heroH1.textContent.replace(/\s+/g, ' ').trim() : '導論總覽';
+        if (heroTxt.length > 12) heroTxt = heroTxt.slice(0, 12) + '…';
+        tocItems.push({ id: heroEl.id, label: '00 導論・' + heroTxt, el: heroEl });
+      }
+
+      var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+      for (var i = 0; i < sections.length; i++) {
+        var sec = sections[i];
+        if (!sec.id) sec.id = 'wf-sec-' + (i + 1);
+        var label = '';
+        var kicker = sec.querySelector('.kicker, .section-kicker, .q-badge');
+        var h2 = sec.querySelector('h2');
+        var qText = sec.querySelector('.quote-text');
+        if (h2) {
+          var h2Txt = h2.textContent.replace(/\s+/g, ' ').trim();
+          var shortH2 = h2Txt.split('：')[0].split('？')[0].trim();
+          if (shortH2.length > 14) shortH2 = shortH2.slice(0, 14) + '…';
+          if (kicker) {
+            var kTxt = kicker.textContent.replace(/\s+/g, ' ').trim().split('・')[0].trim();
+            if (kTxt.length <= 10 && shortH2.indexOf(kTxt) === -1) {
+              label = kTxt + '・' + shortH2;
+            } else {
+              label = shortH2;
+            }
+          } else {
+            label = shortH2;
+          }
+        } else if (qText) {
+          var qt = qText.textContent.replace(/[「」\s]+/g, '').trim();
+          if (qt.length > 12) qt = qt.slice(0, 12) + '…';
+          var kq = kicker ? kicker.textContent.split('・')[0].trim() : ('金句 ' + (i + 1));
+          label = kq + '・' + qt;
+        } else {
+          var aria = sec.getAttribute('aria-label') || ('章節 ' + (i + 1));
+          label = aria.length > 15 ? aria.slice(0, 15) + '…' : aria;
+        }
+        if (label.length > 20) label = label.slice(0, 20) + '…';
+        tocItems.push({ id: sec.id, label: label, el: sec });
+      }
+
+      // 建立左欄 DOM
+      var aside = document.createElement('aside');
+      aside.id = 'wf-sidebar';
+      aside.className = 'wf-sidebar';
+      aside.setAttribute('aria-label', '寬螢幕課堂側邊導覽');
+
+      var tocHtml = tocItems.map(function (item, idx) {
+        return '<a class="wf-toc-link' + (idx === 0 ? ' is-active' : '') + '" href="#' + item.id + '" data-toc-id="' + item.id + '">' +
+               '<span class="wf-toc-dot"></span><span>' + item.label + '</span></a>';
+      }).join('');
+
+      var courseHtml = navAnchors.map(function (a) {
+        var isAct = a.classList.contains('active');
+        return '<a class="wf-course-link' + (isAct ? ' is-active' : '') + '" href="' + a.getAttribute('href') + '">' +
+               a.textContent.trim() + '</a>';
+      }).join('');
+
+      aside.innerHTML =
+        '<a class="wf-brand" href="' + homeHref + '">' +
+          '<span class="wf-brand-badge">指</span>' +
+          '<div>' +
+            '<div class="wf-brand-title">投資教學・指數學派</div>' +
+            '<div class="wf-brand-sub">寬螢幕課堂教學版</div>' +
+          '</div>' +
+        '</a>' +
+        '<div class="wf-controls">' +
+          '<button type="button" class="wf-ctrl-btn' + (isLarge ? ' is-on' : '') + '" id="wf-btn-font" aria-pressed="' + (isLarge ? 'true' : 'false') + '">' +
+            '<span>📽️ 投影大字模式</span>' +
+            '<span class="wf-ctrl-state" id="wf-font-state">' + (isLarge ? '開啟中' : '標準字') + '</span>' +
+          '</button>' +
+          '<button type="button" class="wf-ctrl-btn" id="wf-btn-toggle">' +
+            '<span>◧ 收合側欄</span>' +
+            '<span class="wf-ctrl-state">全寬畫布</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="wf-group">' +
+          '<div class="wf-group-title">本課章節導覽</div>' +
+          '<div class="wf-toc-list" id="wf-toc-list">' + tocHtml + '</div>' +
+        '</div>' +
+        '<div class="wf-group">' +
+          '<div class="wf-group-title">系列課程選單</div>' +
+          '<div class="wf-course-list" id="wf-course-list">' + courseHtml + '</div>' +
+        '</div>';
+
+      var expandBtn = document.createElement('button');
+      expandBtn.type = 'button';
+      expandBtn.id = 'wf-expand-btn';
+      expandBtn.className = 'wf-expand-btn';
+      expandBtn.innerHTML = '◨ 展開側欄';
+
+      var backdrop = document.createElement('div');
+      backdrop.className = 'wf-backdrop';
+      backdrop.id = 'wf-backdrop';
+
+      document.body.insertBefore(backdrop, document.body.firstChild);
+      document.body.insertBefore(expandBtn, document.body.firstChild);
+      document.body.insertBefore(aside, document.body.firstChild);
+
+      // 投影大字模式切換
+      var btnFont = document.getElementById('wf-btn-font');
+      var fontState = document.getElementById('wf-font-state');
+      btnFont.addEventListener('click', function () {
+        isLarge = !isLarge;
+        document.documentElement.classList.toggle('wf-large-font', isLarge);
+        btnFont.classList.toggle('is-on', isLarge);
+        btnFont.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+        fontState.textContent = isLarge ? '開啟中' : '標準字';
+        try { localStorage.setItem(LS_FONT, isLarge ? '1' : '0'); } catch (e) {}
+      });
+
+      // 收合／展開側欄
+      var btnToggle = document.getElementById('wf-btn-toggle');
+      btnToggle.addEventListener('click', function () {
+        if (window.innerWidth <= 1024) {
+          document.body.classList.remove('wf-mobile-open');
+        } else {
+          document.body.classList.add('wf-collapsed');
+          try { localStorage.setItem(LS_SIDEBAR, '1'); } catch (e) {}
+        }
+      });
+      expandBtn.addEventListener('click', function () {
+        if (window.innerWidth <= 1024) {
+          document.body.classList.add('wf-mobile-open');
+        } else {
+          document.body.classList.remove('wf-collapsed');
+          try { localStorage.setItem(LS_SIDEBAR, '0'); } catch (e) {}
+        }
+      });
+      backdrop.addEventListener('click', function () {
+        document.body.classList.remove('wf-mobile-open');
+      });
+
+      // 點擊章節連結（手機自動收起抽屜）
+      var tocLinks = Array.prototype.slice.call(aside.querySelectorAll('.wf-toc-link'));
+      function setActiveToc(id) {
+        for (var k = 0; k < tocLinks.length; k++) {
+          tocLinks[k].classList.toggle('is-active', tocLinks[k].getAttribute('data-toc-id') === id);
+        }
+      }
+      for (var t = 0; t < tocLinks.length; t++) {
+        (function (lnk) {
+          lnk.addEventListener('click', function () {
+            setActiveToc(lnk.getAttribute('data-toc-id'));
+            document.body.classList.remove('wf-mobile-open');
+          });
+        })(tocLinks[t]);
+      }
+
+      // ScrollSpy 自動追蹤目前章節
+      var ticking = false;
+      function updateScrollSpy() {
+        ticking = false;
+        var currentId = tocItems.length ? tocItems[0].id : '';
+        var offset = 140;
+        for (var s = 0; s < tocItems.length; s++) {
+          var rect = tocItems[s].el.getBoundingClientRect();
+          if (rect.top <= offset) {
+            currentId = tocItems[s].id;
+          }
+        }
+        if (currentId) setActiveToc(currentId);
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateScrollSpy);
+        }
+      }, { passive: true });
+    })();
+  </script>
+<!-- WF_WIDESCREEN_SCRIPT_END -->
+<!-- THEME_SCRIPT_START -->
+  <script id="site-theme-script">
+    (function () {
+      var LS_KEY = 'stock_index_theme';
+
+      function getCurrentTheme() {
+        return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      }
+
+      function syncThemeUI(theme) {
+        var isDark = theme === 'dark';
+        var wfBtn = document.getElementById('wf-btn-theme');
+        if (wfBtn) {
+          wfBtn.classList.toggle('is-on', isDark);
+          wfBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          var lbl = wfBtn.querySelector('.wf-theme-label');
+          var st = wfBtn.querySelector('.wf-ctrl-state');
+          if (lbl) lbl.textContent = isDark ? '🌙 深色模式' : '☀️ 淺色模式';
+          if (st) st.textContent = isDark ? '深色中' : '淺色中';
+        }
+        var navBtn = document.getElementById('nav-btn-theme');
+        if (navBtn) {
+          navBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          navBtn.textContent = isDark ? '☀️ 淺色' : '🌙 深色';
+          navBtn.title = isDark ? '切換為淺色版' : '切換為深色版';
+        }
+        var floatBtn = document.getElementById('wf-float-theme');
+        if (floatBtn) {
+          floatBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          floatBtn.textContent = isDark ? '☀️ 淺色' : '🌙 深色';
+          floatBtn.title = isDark ? '切換為淺色版' : '切換為深色版';
+        }
+      }
+
+      function applyTheme(theme, persist) {
+        var next = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        if (persist) {
+          try { localStorage.setItem(LS_KEY, next); } catch (e) {}
+        }
+        syncThemeUI(next);
+      }
+
+      function toggleTheme() {
+        applyTheme(getCurrentTheme() === 'dark' ? 'light' : 'dark', true);
+      }
+
+      // 1. 注入左側固定導覽欄的深淺色切換按鈕
+      var wfControls = document.querySelector('#wf-sidebar .wf-controls');
+      if (wfControls && !document.getElementById('wf-btn-theme')) {
+        var wfBtn = document.createElement('button');
+        wfBtn.type = 'button';
+        wfBtn.id = 'wf-btn-theme';
+        wfBtn.className = 'wf-ctrl-btn';
+        wfBtn.innerHTML = '<span class="wf-theme-label">☀️ 淺色模式</span><span class="wf-ctrl-state">淺色中</span>';
+        wfBtn.addEventListener('click', toggleTheme);
+        var wfToggle = document.getElementById('wf-btn-toggle');
+        if (wfToggle && wfToggle.parentNode === wfControls) {
+          wfControls.insertBefore(wfBtn, wfToggle);
+        } else {
+          wfControls.appendChild(wfBtn);
+        }
+      }
+
+      // 2. 注入頂部導覽列的主題切換按鈕（手機／平板／窄視窗）
+      var navLinks = document.querySelector('.site-nav .nav-links');
+      if (navLinks && !document.getElementById('nav-btn-theme')) {
+        var navBtn = document.createElement('button');
+        navBtn.type = 'button';
+        navBtn.id = 'nav-btn-theme';
+        navBtn.className = 'nav-theme-btn';
+        navBtn.addEventListener('click', toggleTheme);
+        navLinks.appendChild(navBtn);
+      }
+
+      // 3. 注入側欄收合時的浮動主題切換按鈕
+      var expandBtn = document.getElementById('wf-expand-btn');
+      if (expandBtn && !document.getElementById('wf-float-theme')) {
+        var floatBtn = document.createElement('button');
+        floatBtn.type = 'button';
+        floatBtn.id = 'wf-float-theme';
+        floatBtn.className = 'wf-float-theme';
+        floatBtn.addEventListener('click', toggleTheme);
+        expandBtn.parentNode.insertBefore(floatBtn, expandBtn.nextSibling);
+      }
+
+      // 初始化按鈕文字與跨分頁同步
+      syncThemeUI(getCurrentTheme());
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === LS_KEY && (ev.newValue === 'dark' || ev.newValue === 'light')) {
+          applyTheme(ev.newValue, false);
+        }
+      });
+    })();
+  </script>
+<!-- THEME_SCRIPT_END -->
+</body>
+</html>
