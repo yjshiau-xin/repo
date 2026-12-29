@@ -211,6 +211,48 @@ body.theme-dark .card-num { background: rgba(143,227,245,.12); border-color: rgb
 .card-desc { font-size: 15px; color: var(--muted); margin: 0; }
 .card-cta { margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 700; color: var(--ok); }
 
+/* === 科普動畫短片區 === */
+.video-card {
+  display: flex; flex-direction: column; gap: 14px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px; box-shadow: 0 4px 20px rgba(15, 23, 42, .05);
+}
+body.theme-dark .video-card { box-shadow: none; }
+.video-frame {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  border-radius: 14px; overflow: hidden; background: #070b1a;
+  border: 1px solid rgba(15, 23, 42, .16);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .14);
+}
+body.theme-dark .video-frame {
+  border-color: rgba(143, 227, 245, .32);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .45);
+}
+.video-player {
+  display: block; width: 100%; height: 100%; object-fit: cover; background: #070b1a;
+}
+.video-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.video-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.video-tag {
+  font-size: 12.5px; font-weight: 700; color: var(--ink);
+  background: rgba(15, 23, 42, .05); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 999px;
+}
+body.theme-dark .video-tag { background: rgba(255, 255, 255, .07); }
+.video-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 15px; border-radius: 12px;
+  font-size: 14px; font-weight: 800; text-decoration: none;
+  color: #ffffff; background: #0369a1; border: 1px solid transparent;
+  transition: transform .14s ease, background .14s ease;
+}
+.video-cta:hover { transform: translateY(-1px); background: #0284c7; }
+body.theme-dark .video-cta { color: #0a0f24; background: var(--cyan); }
+body.theme-dark .video-cta:hover { background: #a8ecfa; }
+@media (max-width: 640px) { .video-card { padding: 14px; } }
+
 footer { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 28px; }
 @media (max-width: 640px) { h1 { font-size: 28px; } .wrap { padding: 12px 14px 36px; } .hero { padding: 18px 16px; } }
 </style>
@@ -290,6 +332,25 @@ footer { text-align: center; color: var(--muted); font-size: 13.5px; margin-top:
       <div class="card-cta">進入互動實驗室 →</div>
     </a>
   </div>
+
+  <h2 id="sec-videos">科普動畫短片</h2>
+  <section class="video-card" aria-label="輻射到底可不可怕科普動畫">
+    <div class="video-frame">
+      <video class="video-player" controls playsinline preload="metadata">
+        <source src="radiation-for-students-kurzgesagt.mp4" type="video/mp4">
+        你的瀏覽器不支援 MP4 影片播放，請改用新版瀏覽器開啟。
+      </video>
+    </div>
+    <div class="video-foot">
+      <div class="video-tags">
+        <span class="video-tag">🌊 非游離 vs. 游離</span>
+        <span class="video-tag">🪢 甩跳繩波譜</span>
+        <span class="video-tag">⚛️ 粒子 ≠ 電磁波</span>
+        <span class="video-tag">📏 距離平方反比</span>
+      </div>
+      <a class="video-cta" href="html/03_radiation_map.html">看完影片？去玩互動輻射地圖 →</a>
+    </div>
+  </section>
 
   <footer>兒童科學教室｜單檔 HTML 互動教學網站</footer>
 </div>
