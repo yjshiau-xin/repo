@@ -913,7 +913,7 @@
       </div>
 
       <div class="stage-box">
-        <svg id="circuitSvg" class="circuit-svg" viewBox="0 0 620 360" role="img" aria-label="電池與燈泡自由組合電路圖"></svg>
+        <svg id="circuitSvg" class="circuit-svg" viewBox="0 0 620 400" role="img" aria-label="電池與燈泡自由組合電路圖"></svg>
       </div>
 
       <div id="statusBanner" class="status-banner info">
@@ -992,7 +992,7 @@
               <td><strong>🥇 第 1 名（最亮）</strong></td>
               <td><span class="pill pill-series">2 顆電池串聯</span></td>
               <td><span class="pill pill-parallel">2 顆燈泡並聯</span></td>
-              <td><strong>超級亮 ⭐⭐⭐</strong>（每顆分到 <strong>2 份</strong>電力，但電池最快沒電！）</td>
+              <td><strong>超級亮 ⭐⭐⭐</strong>（每顆分到 <strong>2 份</strong>電力，和「2 顆電池串聯＋1 顆燈泡」一樣超級亮，但電池最快沒電！）</td>
             </tr>
             <tr>
               <td><strong>🥈 並列第 2 名</strong></td>
@@ -1340,9 +1340,10 @@
       const b1State = bulb1Broken ? 'off' : voltToState(unitsPerActiveBulb * 1.5);
       const b2State = bulb2Broken ? 'off' : voltToState(unitsPerActiveBulb * 1.5);
       const mainFlow = flowClassForState(b1State);
+      const stateLabel = (s) => s === 'bright' ? '超級亮 ⭐⭐⭐' : s === 'normal' ? '普通亮 ⭐' : s === 'dim' ? '變暗了 🌙' : '熄滅 ❌';
 
-      const topMainY = bulbMode === 'parallel' ? 105 : 120;
-      const botMainY = 262;
+      const topMainY = bulbMode === 'parallel' ? 140 : 128;
+      const botMainY = 300;
 
       let wires = `
         <path d="M 80 ${topMainY} L 80 ${botMainY}" fill="none" stroke="var(--svg-wire)" stroke-width="6" stroke-linecap="round" />
@@ -1359,122 +1360,122 @@
       let bulbsSvg = '';
       if (bulbMode === 'single') {
         wires += `
-          <line x1="80" y1="120" x2="306" y2="120" stroke="var(--svg-wire)" stroke-width="6" />
-          <line x1="314" y1="120" x2="540" y2="120" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="80" y1="128" x2="306" y2="128" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="314" y1="128" x2="540" y2="128" stroke="var(--svg-wire)" stroke-width="6" />
         `;
         if (mainFlow) {
           flows += `
-            <line x1="540" y1="120" x2="314" y2="120" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
-            <line x1="306" y1="120" x2="80" y2="120" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="540" y1="128" x2="314" y2="128" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="306" y1="128" x2="80" y2="128" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
           `;
         }
-        bulbsSvg = drawBulb(310, 78, b1State);
+        bulbsSvg = drawBulb(310, 86, b1State);
       } else if (bulbMode === 'series') {
         wires += `
-          <line x1="80" y1="120" x2="211" y2="120" stroke="var(--svg-wire)" stroke-width="6" />
-          <line x1="219" y1="120" x2="401" y2="120" stroke="var(--svg-wire)" stroke-width="6" />
-          <line x1="409" y1="120" x2="540" y2="120" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="80" y1="128" x2="211" y2="128" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="219" y1="128" x2="401" y2="128" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="409" y1="128" x2="540" y2="128" stroke="var(--svg-wire)" stroke-width="6" />
         `;
         if (mainFlow) {
           flows += `
-            <line x1="540" y1="120" x2="409" y2="120" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
-            <line x1="401" y1="120" x2="219" y2="120" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
-            <line x1="211" y1="120" x2="80" y2="120" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="540" y1="128" x2="409" y2="128" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="401" y1="128" x2="219" y2="128" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="211" y1="128" x2="80" y2="128" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
           `;
         }
         bulbsSvg = `
-          ${drawBulb(215, 78, b1State, { scale: 0.9, bottomLabel: '燈泡 1' })}
-          ${drawBulb(405, 78, b2State, { scale: 0.9, ghost: removeBulb, bottomLabel: '燈泡 2' })}
+          ${drawBulb(215, 86, b1State, { scale: 0.9, bottomLabel: '燈泡 1' })}
+          ${drawBulb(405, 86, b2State, { scale: 0.9, ghost: removeBulb, bottomLabel: '燈泡 2' })}
         `;
       } else {
         wires += `
-          <line x1="80" y1="105" x2="145" y2="105" stroke="var(--svg-wire)" stroke-width="6" />
-          <line x1="475" y1="105" x2="540" y2="105" stroke="var(--svg-wire)" stroke-width="6" />
-          <path d="M 145 105 L 145 72 L 306 72" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
-          <path d="M 314 72 L 475 72 L 475 105" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
-          <path d="M 145 105 L 145 154 L 306 154" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
-          <path d="M 314 154 L 475 154 L 475 105" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+          <line x1="80" y1="140" x2="145" y2="140" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="475" y1="140" x2="540" y2="140" stroke="var(--svg-wire)" stroke-width="6" />
+          <path d="M 145 140 L 145 94 L 306 94" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+          <path d="M 314 94 L 475 94 L 475 140" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+          <path d="M 145 140 L 145 188 L 306 188" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+          <path d="M 314 188 L 475 188 L 475 140" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
         `;
         if (mainFlow) {
           flows += `
-            <line x1="540" y1="105" x2="475" y2="105" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
-            <line x1="145" y1="105" x2="80" y2="105" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
-            <path d="M 475 105 L 475 72 L 314 72" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
-            <path d="M 306 72 L 145 72 L 145 105" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="540" y1="140" x2="475" y2="140" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="145" y1="140" x2="80" y2="140" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <path d="M 475 140 L 475 94 L 314 94" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <path d="M 306 94 L 145 94 L 145 140" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
           `;
           if (!removeBulb) {
             flows += `
-              <path d="M 475 105 L 475 154 L 314 154" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
-              <path d="M 306 154 L 145 154 L 145 105" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+              <path d="M 475 140 L 475 188 L 314 188" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+              <path d="M 306 188 L 145 188 L 145 140" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
             `;
           }
         }
         bulbsSvg = `
-          <circle cx="145" cy="105" r="5.5" fill="#2563eb" />
-          <circle cx="475" cy="105" r="5.5" fill="#ef4444" />
-          ${drawBulb(310, 40, b1State, { scale: 0.68, topLabel: '', bottomLabel: '燈泡 1' })}
-          ${drawBulb(310, 122, b2State, { scale: 0.68, ghost: removeBulb, topLabel: '', bottomLabel: '燈泡 2' })}
+          <circle cx="145" cy="140" r="5.5" fill="#2563eb" />
+          <circle cx="475" cy="140" r="5.5" fill="#ef4444" />
+          ${drawBulb(310, 60, b1State, { scale: 0.85, topLabel: '', bottomLabel: '燈泡 1（' + stateLabel(b1State) + '）' })}
+          ${drawBulb(310, 154, b2State, { scale: 0.85, ghost: removeBulb, topLabel: '', bottomLabel: '燈泡 2（' + stateLabel(b2State) + '）' })}
         `;
       }
 
       let batsSvg = '';
       if (batMode === 'single') {
         wires += `
-          <line x1="80" y1="262" x2="268" y2="262" stroke="var(--svg-wire)" stroke-width="6" />
-          <line x1="360" y1="262" x2="540" y2="262" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="80" y1="300" x2="268" y2="300" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="360" y1="300" x2="540" y2="300" stroke="var(--svg-wire)" stroke-width="6" />
         `;
         if (mainFlow) {
           flows += `
-            <line x1="80" y1="262" x2="268" y2="262" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
-            <line x1="360" y1="262" x2="540" y2="262" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="80" y1="300" x2="268" y2="300" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="360" y1="300" x2="540" y2="300" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
           `;
         }
-        batsSvg = drawBattery(268, 242, '1.5V');
+        batsSvg = drawBattery(268, 280, '1.5V');
       } else if (batMode === 'series') {
         wires += `
-          <line x1="80" y1="262" x2="190" y2="262" stroke="var(--svg-wire)" stroke-width="6" />
-          <line x1="282" y1="262" x2="338" y2="262" stroke="var(--svg-wire)" stroke-width="6" />
-          <line x1="430" y1="262" x2="540" y2="262" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="80" y1="300" x2="190" y2="300" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="282" y1="300" x2="338" y2="300" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="430" y1="300" x2="540" y2="300" stroke="var(--svg-wire)" stroke-width="6" />
         `;
         if (mainFlow) {
           flows += `
-            <line x1="80" y1="262" x2="190" y2="262" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
-            <line x1="282" y1="262" x2="338" y2="262" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
-            <line x1="430" y1="262" x2="540" y2="262" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="80" y1="300" x2="190" y2="300" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="282" y1="300" x2="338" y2="300" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="430" y1="300" x2="540" y2="300" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
           `;
         }
         batsSvg = `
-          ${drawBattery(190, 242, '電池1')}
-          ${drawBattery(338, 242, '電池2', removeBat)}
+          ${drawBattery(190, 280, '電池1')}
+          ${drawBattery(338, 280, '電池2', removeBat)}
         `;
       } else {
         wires += `
-          <line x1="80" y1="262" x2="170" y2="262" stroke="var(--svg-wire)" stroke-width="6" />
-          <line x1="450" y1="262" x2="540" y2="262" stroke="var(--svg-wire)" stroke-width="6" />
-          <path d="M 170 262 L 170 230 L 268 230" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
-          <path d="M 360 230 L 450 230 L 450 262" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
-          <path d="M 170 262 L 170 294 L 268 294" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
-          <path d="M 360 294 L 450 294 L 450 262" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+          <line x1="80" y1="300" x2="170" y2="300" stroke="var(--svg-wire)" stroke-width="6" />
+          <line x1="450" y1="300" x2="540" y2="300" stroke="var(--svg-wire)" stroke-width="6" />
+          <path d="M 170 300 L 170 268 L 268 268" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+          <path d="M 360 268 L 450 268 L 450 300" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+          <path d="M 170 300 L 170 332 L 268 332" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
+          <path d="M 360 332 L 450 332 L 450 300" fill="none" stroke="var(--svg-wire)" stroke-width="5" stroke-linejoin="round" />
         `;
         if (mainFlow) {
           flows += `
-            <line x1="80" y1="262" x2="170" y2="262" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
-            <line x1="450" y1="262" x2="540" y2="262" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
-            <path d="M 170 262 L 170 230 L 268 230" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
-            <path d="M 360 230 L 450 230 L 450 262" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="80" y1="300" x2="170" y2="300" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <line x1="450" y1="300" x2="540" y2="300" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <path d="M 170 300 L 170 268 L 268 268" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+            <path d="M 360 268 L 450 268 L 450 300" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
           `;
           if (!removeBat) {
             flows += `
-              <path d="M 170 262 L 170 294 L 268 294" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
-              <path d="M 360 294 L 450 294 L 450 262" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+              <path d="M 170 300 L 170 332 L 268 332" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
+              <path d="M 360 332 L 450 332 L 450 300" fill="none" stroke="#facc15" stroke-width="4" class="${mainFlow}" />
             `;
           }
         }
         batsSvg = `
-          <circle cx="170" cy="262" r="5.5" fill="#2563eb" />
-          <circle cx="450" cy="262" r="5.5" fill="#ef4444" />
-          ${drawBattery(268, 210, '電池1')}
-          ${drawBattery(268, 274, '電池2', removeBat)}
+          <circle cx="170" cy="300" r="5.5" fill="#2563eb" />
+          <circle cx="450" cy="300" r="5.5" fill="#ef4444" />
+          ${drawBattery(268, 248, '電池1')}
+          ${drawBattery(268, 312, '電池2', removeBat)}
         `;
       }
 
@@ -1486,7 +1487,7 @@
         ${flows}
         ${bulbsSvg}
         ${batsSvg}
-        <text x="310" y="344" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-ink)">
+        <text x="310" y="386" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-ink)">
           目前組合：${batLabelMap[batMode]} ＋ ${bulbLabelMap[bulbMode]}
         </text>
       `;
@@ -1509,7 +1510,7 @@
           statusBanner.className = 'status-banner bright';
           statusIcon.textContent = '✨';
           obsBrightness.textContent = '超級亮 ⭐⭐⭐';
-          obsBrightnessSub.textContent = '每顆分到 2 份電力！';
+          obsBrightnessSub.textContent = '每顆分到 2 份電力（與 1 顆燈泡一樣超級亮！）';
         } else if (b1State === 'normal') {
           statusBanner.className = 'status-banner success';
           statusIcon.textContent = '⭐';
@@ -1547,9 +1548,9 @@
           discoveryBox.innerHTML = '<strong>🤯 驚喜發現：</strong>2 顆電池串聯（2 份電力）÷ 2 顆燈泡串聯 ＝ 每顆燈泡還是分到 <strong>1 份電力</strong>，所以是「普通亮 ⭐」喔！';
         } else if (batMode === 'series' && bulbMode === 'parallel') {
           statusText.textContent = removeBulb
-            ? '【電池串聯 ＋ 燈泡並聯】拿掉燈泡 2，燈泡 1 依然超級亮！'
-            : '【電池串聯 ＋ 燈泡並聯】兩顆燈泡各自都拿到 2 份電力 → 兩顆都超級亮！';
-          discoveryBox.innerHTML = '<strong>🏆 亮度冠軍：</strong>「電池串聯 ＋ 燈泡並聯」是 4 種雙顆組合中最亮的，兩顆都超級亮 ⭐⭐⭐，不過電池也會最快沒電喔！';
+            ? '【電池串聯 ＋ 燈泡並聯】拿掉燈泡 2，燈泡 1 依然和 1 顆燈泡一樣超級亮！'
+            : '【電池串聯 ＋ 燈泡並聯】兩顆燈泡各自都拿到 2 份電力 → 和只接 1 顆燈泡一樣超級亮！';
+          discoveryBox.innerHTML = '<strong>🏆 亮度冠軍：</strong>「電池串聯 ＋ 燈泡並聯」每顆燈泡都拿到完整 <strong>2 份電力</strong>，所以<strong>和「2 顆電池串聯 ＋ 1 顆燈泡」一樣超級亮 ⭐⭐⭐</strong>，不過電池也會最快沒電喔！';
         } else if (batMode === 'parallel' && bulbMode === 'series') {
           statusText.textContent = '【電池並聯 ＋ 燈泡串聯】電池只有 1 份電力，又要分給兩顆燈泡 → 兩顆都變暗了！';
           discoveryBox.innerHTML = '<strong>🌙 省電慢跑組：</strong>電池並聯只給出 1 份電力，再被 2 顆串聯燈泡平分，每顆只有 <strong>0.5 份電力</strong>，所以最暗但能亮很久！';
