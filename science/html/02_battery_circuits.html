@@ -483,6 +483,34 @@
       display: block;
     }
 
+    #circuitSvg { max-height: 410px; }
+    #trapSvg { max-height: 300px; }
+
+    .lab-two {
+      display: grid;
+      grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .lab-two > div { min-width: 0; }
+
+    .compare-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .compare-two > div { min-width: 0; }
+    .compare-two .table-wrap { margin-bottom: 0; }
+    .compare-two .table-wrap table { min-width: 0; }
+
+    @media (min-width: 1041px) {
+      .apps-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 1040px) {
+      .lab-two, .compare-two { grid-template-columns: 1fr; }
+    }
+
     @keyframes flowDash {
       to { stroke-dashoffset: -36; }
     }
@@ -836,12 +864,100 @@
       .control-label { width: 100%; }
       .mode-btn { flex: 1; min-width: 120px; }
     }
-  </style>
+  
+/* === 寬螢幕課堂教學版 ＋ 投影大字模式 ＋ 收合浮動控制列 === */
+:root { --sb-w: 280px; }
+html.wf-large-font body { font-size: 20px !important; }
+html.wf-large-font .wrap h1 { font-size: 40px !important; }
+html.wf-large-font .wrap h2 { font-size: 28px !important; }
+html.wf-large-font .wrap h3,
+html.wf-large-font .wrap h4 { font-size: 22px !important; }
+html.wf-large-font .wrap p,
+html.wf-large-font .wrap li,
+html.wf-large-font .wrap td,
+html.wf-large-font .wrap th,
+html.wf-large-font .wrap label,
+html.wf-large-font .wrap .lead-txt,
+html.wf-large-font .wrap .card-desc,
+html.wf-large-font .wrap .note,
+html.wf-large-font .wrap .cap,
+html.wf-large-font .wrap .status-banner,
+html.wf-large-font .wrap .discovery-box,
+html.wf-large-font .wrap .feedback-box,
+html.wf-large-font .wrap .trap-desc,
+html.wf-large-font .wrap .quiz-fb,
+html.wf-large-font .wrap .quiz-ans,
+html.wf-large-font .wrap .story-summary,
+html.wf-large-font .wrap .fact-v,
+html.wf-large-font .wrap .pen-desc,
+html.wf-large-font .wrap .mech-ex,
+html.wf-large-font .wrap .formula-box { font-size: 20px !important; line-height: 1.75; }
+html.wf-large-font .wrap button,
+html.wf-large-font .wrap select,
+html.wf-large-font .wrap .mode-btn,
+html.wf-large-font .wrap .remove-btn,
+html.wf-large-font .wrap .option-btn,
+html.wf-large-font .wrap .quiz-opt,
+html.wf-large-font .wrap .qbtn,
+html.wf-large-font .wrap .trap-tab,
+html.wf-large-font .wrap .btn,
+html.wf-large-font .wrap .item-chip,
+html.wf-large-font .wrap .chip-title { font-size: 18px !important; }
+html.wf-large-font .wrap .obs-value,
+html.wf-large-font .wrap .stat .v,
+html.wf-large-font .wrap .quiz-question,
+html.wf-large-font .wrap .quiz-title,
+html.wf-large-font .wrap .quiz-q,
+html.wf-large-font .wrap .trap-title,
+html.wf-large-font .wrap .card-title,
+html.wf-large-font .wrap .mech-title { font-size: 23px !important; }
+html.wf-large-font .wrap .obs-label,
+html.wf-large-font .wrap .obs-sub,
+html.wf-large-font .wrap .stat .k,
+html.wf-large-font .wrap .fact-k,
+html.wf-large-font .wrap .pill,
+html.wf-large-font .wrap .video-tag,
+html.wf-large-font .wrap .card-num,
+html.wf-large-font .wrap .chip-sub,
+html.wf-large-font .wrap .control-label { font-size: 16px !important; }
+html.wf-large-font .sb-aside { font-size: 14px; }
+.wrap { max-width: 1620px !important; width: 100%; margin: 0 auto; padding: 20px 36px 48px !important; }
+body.sb-collapsed .wrap { max-width: 1620px !important; padding-top: 62px !important; }
+.sb-toggle.is-on {
+  background: rgba(15, 118, 110, 0.14);
+  border-color: #0f766e;
+  color: #0f766e;
+}
+body.theme-dark .sb-toggle.is-on {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #6ee7b7;
+}
+.sb-open { top: 14px !important; left: 14px !important; display: none; }
+.theme-fab { top: 14px !important; left: 136px !important; right: auto !important; display: none !important; }
+body.sb-collapsed .sb-open { display: inline-flex !important; }
+body.sb-collapsed .theme-fab { display: inline-flex !important; }
+@media (max-width: 1024px) {
+  body, body.sb-collapsed { padding-left: 0 !important; }
+  .sb-aside { transform: translateX(-100%); }
+  body.sb-mobile-open .sb-aside { transform: translateX(0); }
+  body.sb-mobile-open .sb-backdrop { display: block; }
+  .sb-open { display: inline-flex !important; }
+  .theme-fab { display: inline-flex !important; }
+  body.sb-mobile-open .sb-open,
+  body.sb-mobile-open .theme-fab { display: none !important; }
+  .wrap, body.sb-collapsed .wrap { padding: 58px 18px 40px !important; }
+}
+@media (max-width: 640px) {
+  .wrap, body.sb-collapsed .wrap { padding: 56px 14px 36px !important; }
+}
+
+</style>
 </head>
 <body>
-  <script>try{if(localStorage.getItem('science_theme_v1')==='dark')document.body.classList.add('theme-dark');}catch(e){}</script>
+  <script>try{if(localStorage.getItem('science_theme_v1')==='dark')document.body.classList.add('theme-dark');localStorage.removeItem('science_large_font_v1');if(localStorage.getItem('science_large_font_v2')==='1')document.documentElement.classList.add('wf-large-font');}catch(e){}</script>
 
-  <button type="button" class="sb-open" id="sbOpenBtn" aria-label="展開側欄">☰ 選單</button>
+  <button type="button" class="sb-open" id="sbOpenBtn" aria-label="展開側欄">◨ 展開側欄</button>
   <button type="button" class="theme-fab" id="themeFabBtn" aria-label="切換桌布主題">🌙 切換黑桌布</button>
   <div class="sb-backdrop" id="sbBackdrop"></div>
 
@@ -854,6 +970,10 @@
       </div>
     </a>
     <div class="sb-tools">
+    <button type="button" class="sb-toggle" id="wfFontBtn" aria-pressed="false">
+      <span class="sb-t-left">📽️ 投影大字模式</span>
+      <span class="sb-t-right" id="wfFontState">標準字</span>
+    </button>
       <button type="button" class="sb-toggle" id="sbCloseBtn">
         <span class="sb-t-left">◧ 收合側欄</span>
         <span class="sb-t-right">全寬畫布</span>
@@ -889,57 +1009,62 @@
     <section class="panel" id="sec-lab">
       <h2 class="section-title">⚡ 自由組合實驗室（電池 × 燈泡 9 種玩法）</h2>
 
-      <div class="control-row">
-        <div class="control-label">🔋 電池接法</div>
-        <div id="batGroup" class="btn-group">
-          <button type="button" class="mode-btn active" data-bat="single">1 顆電池</button>
-          <button type="button" class="mode-btn" data-bat="series">2 顆電池串聯</button>
-          <button type="button" class="mode-btn" data-bat="parallel">2 顆電池並聯</button>
+      <div class="lab-two">
+        <div>
+          <div class="stage-box">
+            <svg id="circuitSvg" class="circuit-svg" viewBox="0 0 620 400" role="img" aria-label="電池與燈泡自由組合電路圖"></svg>
+          </div>
+          <div id="statusBanner" class="status-banner info" style="margin-bottom: 0;">
+            <span id="statusIcon">💡</span>
+            <span id="statusText"></span>
+          </div>
+        </div>
+
+        <div>
+          <div class="control-row">
+            <div class="control-label">🔋 電池接法</div>
+            <div id="batGroup" class="btn-group">
+              <button type="button" class="mode-btn active" data-bat="single">1 顆電池</button>
+              <button type="button" class="mode-btn" data-bat="series">2 顆電池串聯</button>
+              <button type="button" class="mode-btn" data-bat="parallel">2 顆電池並聯</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-label">💡 燈泡接法</div>
+            <div id="bulbGroup" class="btn-group">
+              <button type="button" class="mode-btn active" data-bulb="single">1 顆燈泡</button>
+              <button type="button" class="mode-btn" data-bulb="series">2 顆燈泡串聯</button>
+              <button type="button" class="mode-btn" data-bulb="parallel">2 顆燈泡並聯</button>
+            </div>
+          </div>
+
+          <div class="remove-row">
+            <button type="button" id="removeBatBtn" class="remove-btn" disabled>🧪 拿掉 1 顆電池（需 2 顆）</button>
+            <button type="button" id="removeBulbBtn" class="remove-btn" disabled>🧪 拿掉（壞掉）1 顆燈泡（需 2 顆）</button>
+          </div>
+
+          <div class="obs-grid">
+            <div class="obs-card">
+              <div class="obs-label">💡 每顆燈泡亮度</div>
+              <div id="obsBrightness" class="obs-value"></div>
+              <div id="obsBrightnessSub" class="obs-sub"></div>
+            </div>
+            <div class="obs-card">
+              <div class="obs-label">⏳ 電池續航力</div>
+              <div id="obsDuration" class="obs-value"></div>
+              <div id="obsDurationSub" class="obs-sub"></div>
+            </div>
+            <div class="obs-card">
+              <div class="obs-label">🔌 通路狀態</div>
+              <div id="obsCircuit" class="obs-value"></div>
+              <div id="obsCircuitSub" class="obs-sub"></div>
+            </div>
+          </div>
+
+          <div id="discoveryBox" class="discovery-box"></div>
         </div>
       </div>
-
-      <div class="control-row">
-        <div class="control-label">💡 燈泡接法</div>
-        <div id="bulbGroup" class="btn-group">
-          <button type="button" class="mode-btn active" data-bulb="single">1 顆燈泡</button>
-          <button type="button" class="mode-btn" data-bulb="series">2 顆燈泡串聯</button>
-          <button type="button" class="mode-btn" data-bulb="parallel">2 顆燈泡並聯</button>
-        </div>
-      </div>
-
-      <div class="remove-row">
-        <button type="button" id="removeBatBtn" class="remove-btn" disabled>🧪 拿掉 1 顆電池（需 2 顆）</button>
-        <button type="button" id="removeBulbBtn" class="remove-btn" disabled>🧪 拿掉（壞掉）1 顆燈泡（需 2 顆）</button>
-      </div>
-
-      <div class="stage-box">
-        <svg id="circuitSvg" class="circuit-svg" viewBox="0 0 620 400" role="img" aria-label="電池與燈泡自由組合電路圖"></svg>
-      </div>
-
-      <div id="statusBanner" class="status-banner info">
-        <span id="statusIcon">💡</span>
-        <span id="statusText"></span>
-      </div>
-
-      <div class="obs-grid">
-        <div class="obs-card">
-          <div class="obs-label">💡 每顆燈泡亮度</div>
-          <div id="obsBrightness" class="obs-value"></div>
-          <div id="obsBrightnessSub" class="obs-sub"></div>
-        </div>
-        <div class="obs-card">
-          <div class="obs-label">⏳ 電池續航力</div>
-          <div id="obsDuration" class="obs-value"></div>
-          <div id="obsDurationSub" class="obs-sub"></div>
-        </div>
-        <div class="obs-card">
-          <div class="obs-label">🔌 通路狀態</div>
-          <div id="obsCircuit" class="obs-value"></div>
-          <div id="obsCircuitSub" class="obs-sub"></div>
-        </div>
-      </div>
-
-      <div id="discoveryBox" class="discovery-box"></div>
     </section>
 
     <!-- 章節二：電線彎曲陷阱大挑戰 -->
@@ -951,16 +1076,19 @@
 
       <div id="trapNav" class="trap-nav"></div>
 
-      <h3 id="trapTitle" class="trap-title"></h3>
-      <p id="trapDesc" class="trap-desc"></p>
-
-      <div class="stage-box">
-        <svg id="trapSvg" class="circuit-svg" viewBox="0 0 600 280" role="img" aria-label="電線彎曲陷阱電路圖"></svg>
+      <div class="lab-two">
+        <div>
+          <div class="stage-box" style="margin-bottom: 0;">
+            <svg id="trapSvg" class="circuit-svg" viewBox="0 0 600 280" role="img" aria-label="電線彎曲陷阱電路圖"></svg>
+          </div>
+        </div>
+        <div>
+          <h3 id="trapTitle" class="trap-title"></h3>
+          <p id="trapDesc" class="trap-desc"></p>
+          <div id="trapOptions" class="options-list"></div>
+          <div id="trapFeedback" class="feedback-box" style="margin-bottom: 0;"></div>
+        </div>
       </div>
-
-      <div id="trapOptions" class="options-list"></div>
-
-      <div id="trapFeedback" class="feedback-box"></div>
     </section>
 
     <!-- 章節三：超級比一比與破案秘訣 -->
@@ -1016,54 +1144,60 @@
         </table>
       </div>
 
-      <h3 class="sub-title">🔋 電池串聯 vs. 電池並聯</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>比較項目</th>
-              <th><span class="pill pill-series">⚡ 電池串聯</span></th>
-              <th><span class="pill pill-parallel">🔋🔋 電池並聯</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>接法</strong></td>
-              <td>負極（-）接正極（+），沒有岔路口。</td>
-              <td>正極接正極、負極接負極，有分叉節點。</td>
-            </tr>
-            <tr>
-              <td><strong>效果</strong></td>
-              <td>電力相加變強（更亮），少一顆就斷路不亮。</td>
-              <td>電力不變但撐更久，少一顆照樣通路發亮。</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <div class="compare-two">
+        <div>
+          <h3 class="sub-title">🔋 電池串聯 vs. 電池並聯</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>比較項目</th>
+                  <th><span class="pill pill-series">⚡ 電池串聯</span></th>
+                  <th><span class="pill pill-parallel">🔋🔋 電池並聯</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>接法</strong></td>
+                  <td>負極（-）接正極（+），沒有岔路口。</td>
+                  <td>正極接正極、負極接負極，有分叉節點。</td>
+                </tr>
+                <tr>
+                  <td><strong>效果</strong></td>
+                  <td>電力相加變強（更亮），少一顆就斷路不亮。</td>
+                  <td>電力不變但撐更久，少一顆照樣通路發亮。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
 
-      <h3 class="sub-title">💡 燈泡串聯 vs. 燈泡並聯</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>比較項目</th>
-              <th><span class="pill pill-series">🔗 燈泡串聯</span></th>
-              <th><span class="pill pill-parallel">🌿 燈泡並聯</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>接法</strong></td>
-              <td>兩顆排在同一條電線上，沒有岔路口。</td>
-              <td>電線分叉成兩條路，一顆燈泡走一條路。</td>
-            </tr>
-            <tr>
-              <td><strong>效果</strong></td>
-              <td>電力被分走變暗，壞一顆全部熄滅。</td>
-              <td>每顆亮度不變，壞一顆另一顆照樣亮。</td>
-            </tr>
-          </tbody>
-        </table>
+        <div>
+          <h3 class="sub-title">💡 燈泡串聯 vs. 燈泡並聯</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>比較項目</th>
+                  <th><span class="pill pill-series">🔗 燈泡串聯</span></th>
+                  <th><span class="pill pill-parallel">🌿 燈泡並聯</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>接法</strong></td>
+                  <td>兩顆排在同一條電線上，沒有岔路口。</td>
+                  <td>電線分叉成兩條路，一顆燈泡走一條路。</td>
+                </tr>
+                <tr>
+                  <td><strong>效果</strong></td>
+                  <td>電力被分走變暗，壞一顆全部熄滅。</td>
+                  <td>每顆亮度不變，壞一顆另一顆照樣亮。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
       <h3 class="sub-title">🏠 生活裡的串聯與並聯</h3>
@@ -2100,7 +2234,7 @@
     var tocEl = document.getElementById('sbToc');
     var themeToggleBtn = document.getElementById('themeToggleBtn');
     var themeFabBtn = document.getElementById('themeFabBtn');
-    var mq = window.matchMedia('(max-width: 980px)');
+    var mq = window.matchMedia('(max-width: 1024px)');
 
     function syncThemeButtons() {
       var isDark = body.classList.contains('theme-dark');
@@ -2196,5 +2330,28 @@
     }
   })();
   </script>
+
+<script id="wf-font-js">
+(function(){
+  var FONT_KEY = 'science_large_font_v2';
+  var btn = document.getElementById('wfFontBtn');
+  var stateEl = document.getElementById('wfFontState');
+  function syncFontUI(){
+    var on = document.documentElement.classList.contains('wf-large-font');
+    if (btn) {
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    if (stateEl) stateEl.textContent = on ? '開啟中' : '標準字';
+  }
+  syncFontUI();
+  if (btn) btn.addEventListener('click', function(){
+    var on = document.documentElement.classList.toggle('wf-large-font');
+    try { localStorage.setItem(FONT_KEY, on ? '1' : '0'); } catch(e){}
+    syncFontUI();
+  });
+})();
+</script>
+
 </body>
 </html>

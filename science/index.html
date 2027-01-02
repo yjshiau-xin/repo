@@ -255,12 +255,100 @@ body.theme-dark .video-cta:hover { background: #a8ecfa; }
 
 footer { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 28px; }
 @media (max-width: 640px) { h1 { font-size: 28px; } .wrap { padding: 12px 14px 36px; } .hero { padding: 18px 16px; } }
+
+/* === 寬螢幕課堂教學版 ＋ 投影大字模式 ＋ 收合浮動控制列 === */
+:root { --sb-w: 280px; }
+html.wf-large-font body { font-size: 20px !important; }
+html.wf-large-font .wrap h1 { font-size: 40px !important; }
+html.wf-large-font .wrap h2 { font-size: 28px !important; }
+html.wf-large-font .wrap h3,
+html.wf-large-font .wrap h4 { font-size: 22px !important; }
+html.wf-large-font .wrap p,
+html.wf-large-font .wrap li,
+html.wf-large-font .wrap td,
+html.wf-large-font .wrap th,
+html.wf-large-font .wrap label,
+html.wf-large-font .wrap .lead-txt,
+html.wf-large-font .wrap .card-desc,
+html.wf-large-font .wrap .note,
+html.wf-large-font .wrap .cap,
+html.wf-large-font .wrap .status-banner,
+html.wf-large-font .wrap .discovery-box,
+html.wf-large-font .wrap .feedback-box,
+html.wf-large-font .wrap .trap-desc,
+html.wf-large-font .wrap .quiz-fb,
+html.wf-large-font .wrap .quiz-ans,
+html.wf-large-font .wrap .story-summary,
+html.wf-large-font .wrap .fact-v,
+html.wf-large-font .wrap .pen-desc,
+html.wf-large-font .wrap .mech-ex,
+html.wf-large-font .wrap .formula-box { font-size: 20px !important; line-height: 1.75; }
+html.wf-large-font .wrap button,
+html.wf-large-font .wrap select,
+html.wf-large-font .wrap .mode-btn,
+html.wf-large-font .wrap .remove-btn,
+html.wf-large-font .wrap .option-btn,
+html.wf-large-font .wrap .quiz-opt,
+html.wf-large-font .wrap .qbtn,
+html.wf-large-font .wrap .trap-tab,
+html.wf-large-font .wrap .btn,
+html.wf-large-font .wrap .item-chip,
+html.wf-large-font .wrap .chip-title { font-size: 18px !important; }
+html.wf-large-font .wrap .obs-value,
+html.wf-large-font .wrap .stat .v,
+html.wf-large-font .wrap .quiz-question,
+html.wf-large-font .wrap .quiz-title,
+html.wf-large-font .wrap .quiz-q,
+html.wf-large-font .wrap .trap-title,
+html.wf-large-font .wrap .card-title,
+html.wf-large-font .wrap .mech-title { font-size: 23px !important; }
+html.wf-large-font .wrap .obs-label,
+html.wf-large-font .wrap .obs-sub,
+html.wf-large-font .wrap .stat .k,
+html.wf-large-font .wrap .fact-k,
+html.wf-large-font .wrap .pill,
+html.wf-large-font .wrap .video-tag,
+html.wf-large-font .wrap .card-num,
+html.wf-large-font .wrap .chip-sub,
+html.wf-large-font .wrap .control-label { font-size: 16px !important; }
+html.wf-large-font .sb-aside { font-size: 14px; }
+.wrap { max-width: 1620px !important; width: 100%; margin: 0 auto; padding: 20px 36px 48px !important; }
+body.sb-collapsed .wrap { max-width: 1620px !important; padding-top: 62px !important; }
+.sb-toggle.is-on {
+  background: rgba(15, 118, 110, 0.14);
+  border-color: #0f766e;
+  color: #0f766e;
+}
+body.theme-dark .sb-toggle.is-on {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #6ee7b7;
+}
+.sb-open { top: 14px !important; left: 14px !important; display: none; }
+.theme-fab { top: 14px !important; left: 136px !important; right: auto !important; display: none !important; }
+body.sb-collapsed .sb-open { display: inline-flex !important; }
+body.sb-collapsed .theme-fab { display: inline-flex !important; }
+@media (max-width: 1024px) {
+  body, body.sb-collapsed { padding-left: 0 !important; }
+  .sb-aside { transform: translateX(-100%); }
+  body.sb-mobile-open .sb-aside { transform: translateX(0); }
+  body.sb-mobile-open .sb-backdrop { display: block; }
+  .sb-open { display: inline-flex !important; }
+  .theme-fab { display: inline-flex !important; }
+  body.sb-mobile-open .sb-open,
+  body.sb-mobile-open .theme-fab { display: none !important; }
+  .wrap, body.sb-collapsed .wrap { padding: 58px 18px 40px !important; }
+}
+@media (max-width: 640px) {
+  .wrap, body.sb-collapsed .wrap { padding: 56px 14px 36px !important; }
+}
+
 </style>
 </head>
 <body>
-<script>try{if(localStorage.getItem('science_theme_v1')==='dark')document.body.classList.add('theme-dark');}catch(e){}</script>
+<script>try{if(localStorage.getItem('science_theme_v1')==='dark')document.body.classList.add('theme-dark');localStorage.removeItem('science_large_font_v1');if(localStorage.getItem('science_large_font_v2')==='1')document.documentElement.classList.add('wf-large-font');}catch(e){}</script>
 
-<button type="button" class="sb-open" id="sbOpenBtn" aria-label="展開側欄">☰ 選單</button>
+<button type="button" class="sb-open" id="sbOpenBtn" aria-label="展開側欄">◨ 展開側欄</button>
 <button type="button" class="theme-fab" id="themeFabBtn" aria-label="切換桌布主題">🌙 切換黑桌布</button>
 <div class="sb-backdrop" id="sbBackdrop"></div>
 <aside class="sb-aside" id="sbAside" aria-label="課程導覽側欄">
@@ -272,6 +360,10 @@ footer { text-align: center; color: var(--muted); font-size: 13.5px; margin-top:
     </div>
   </a>
   <div class="sb-tools">
+    <button type="button" class="sb-toggle" id="wfFontBtn" aria-pressed="false">
+      <span class="sb-t-left">📽️ 投影大字模式</span>
+      <span class="sb-t-right" id="wfFontState">標準字</span>
+    </button>
     <button type="button" class="sb-toggle" id="sbCloseBtn">
       <span class="sb-t-left">◧ 收合側欄</span>
       <span class="sb-t-right">全寬畫布</span>
@@ -368,7 +460,7 @@ footer { text-align: center; color: var(--muted); font-size: 13.5px; margin-top:
   var themeTxt = document.getElementById('themeToggleTxt');
   var themeHint = document.getElementById('themeToggleHint');
   var themeFab = document.getElementById('themeFabBtn');
-  var mq = window.matchMedia('(max-width: 980px)');
+  var mq = window.matchMedia('(max-width: 1024px)');
 
   function syncThemeUI(){
     var isDark = body.classList.contains('theme-dark');
@@ -429,5 +521,28 @@ footer { text-align: center; color: var(--muted); font-size: 13.5px; margin-top:
   }
 })();
 </script>
+
+<script id="wf-font-js">
+(function(){
+  var FONT_KEY = 'science_large_font_v2';
+  var btn = document.getElementById('wfFontBtn');
+  var stateEl = document.getElementById('wfFontState');
+  function syncFontUI(){
+    var on = document.documentElement.classList.contains('wf-large-font');
+    if (btn) {
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    if (stateEl) stateEl.textContent = on ? '開啟中' : '標準字';
+  }
+  syncFontUI();
+  if (btn) btn.addEventListener('click', function(){
+    var on = document.documentElement.classList.toggle('wf-large-font');
+    try { localStorage.setItem(FONT_KEY, on ? '1' : '0'); } catch(e){}
+    syncFontUI();
+  });
+})();
+</script>
+
 </body>
 </html>
